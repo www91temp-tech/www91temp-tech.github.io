@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>脂肪酸與脂質生合成</title><style>
+:root{color-scheme:light dark;--bg:#f5f6f8;--card:#fff;--fg:#1f2933;--mute:#627083;--line:#d9dee6;--acc:#1d4ed8;--term:#fff3a3;--exam:#ffd9d6;--examl:#d92d20;--gist:#e3f4e8;--gistl:#16844a;--crit:#7a22c9;--th:#e8eefc}
+@media(prefers-color-scheme:dark){:root{--bg:#12151b;--card:#1b2029;--fg:#e6e9ef;--mute:#9aa6b8;--line:#343c49;--acc:#8ab4ff;--term:#5c4d00;--exam:#57201d;--examl:#ff8a80;--gist:#163826;--gistl:#5fd394;--crit:#d6a4ff;--th:#27324a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.85 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:1240px;margin:auto;padding:24px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px}
+nav{position:sticky;top:12px;align-self:start;max-height:95vh;overflow:auto;font-size:14px;line-height:1.5}
+nav a{display:block;padding:4px 8px;color:var(--fg);text-decoration:none}nav a.h3{padding-left:22px;color:var(--mute)}nav a.t{color:var(--examl);font-weight:700}
+main{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:32px;overflow-wrap:anywhere}
+h1{margin:0 0 12px;font-size:30px;line-height:1.35}h2{border-bottom:3px solid var(--acc);padding-bottom:6px;margin-top:44px}h3{border-left:5px solid var(--acc);padding-left:10px;margin-top:32px}
+h4{display:inline-block;background:var(--acc);color:var(--card);border-radius:6px;padding:1px 14px;margin:28px 0 4px}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+strong{background:linear-gradient(transparent 55%,var(--term) 55%);padding:0 2px}
+.exam{background:var(--exam);border-bottom:2px solid var(--examl);padding:1px 4px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.exam::before{content:"★ ";color:var(--examl);font-weight:700}
+.gist{display:block;background:var(--gist);border-left:5px solid var(--gistl);padding:8px 14px;border-radius:6px;margin:6px 0}
+.crit{color:var(--crit);font-weight:700}
+.trapbox{border:2px solid var(--examl);border-radius:10px;padding:0 18px 12px;margin:28px 0}.trapbox>h2,.trapbox>h3{color:var(--examl);border-color:var(--examl)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;min-width:6em}th{background:var(--th)}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0}
+@media(max-width:860px){.wrap{display:block;padding:8px}nav{position:static;max-height:220px;border:1px solid var(--line);border-radius:8px;margin-bottom:10px}main{padding:16px}}
+@media print{nav{display:none}.wrap{display:block;padding:0}main{border:0;padding:0}}
+</style></head><body><div class="wrap"><nav><a class="h2" href="#s0">講義鳥瞰與跨頁核心觀念</a><a class="h3" href="#s1">一、章節鳥瞰圖（共 66 頁）</a><a class="h3" href="#s2">二、跨頁核心觀念整合</a><a class="h3" href="#s3">補充提醒</a><a class="h2" href="#s4">第 3–21 頁解析</a><a class="h2" href="#s5">第 22–39 頁解析</a><a class="h2" href="#s6">第 40–56 頁解析</a><a class="h2" href="#s7">第 57–66 頁解析</a><a class="h3" href="#s8">全份講義解析完成</a><a class="h2" href="#s9">生化關鍵對照表</a><a class="h3" href="#s10">表 1：脂肪酸「合成 vs 氧化」</a><a class="h3" href="#s11">表 2：脂肪酸合成相關的關鍵調控酵素</a><a class="h3" href="#s12">表 3：脂解與 TG 再酯化的酵素與調控</a><a class="h3" href="#s13">表 4：甘油新生（PEPCK）在不同組織的調控</a><a class="h3" href="#s14">表 5：磷脂酸（PA）的三個來源與分岔</a><a class="h3" href="#s15">表 6：磷脂頭基接上的兩種策略</a><a class="h3" href="#s16">表 7：PS、PE、PC 的互換</a><a class="h3" href="#s17">表 8：磷脂酶切位</a><a class="h3" href="#s18">表 9：不飽和化與必需脂肪酸</a><a class="h3" href="#s19">表 10：醚脂家族</a><a class="h3" href="#s20">表 11：鞘脂與糖鞘脂的供體</a><a class="h3" href="#s21">表 12：溶小體儲積症（缺陷酵素 → 堆積物）</a><a class="h3 t" href="#s22">考前最容易混淆的 6 組</a></nav><main><h1>脂肪酸與脂質生合成</h1>
+<div class="legend"><span class="exam">考點與提醒</span><span class="gist" style="margin:0">本頁精華</span><strong>關鍵名詞</strong><span class="crit">限速／抑制／缺陷</span><span style="color:var(--examl)">紅框：易混淆與考前整理</span></div>
+
+<h2 id="s0">講義鳥瞰與跨頁核心觀念</h2>
+<h3 id="s1">一、章節鳥瞰圖（共 66 頁）</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>頁數</th>
+<th>大主題</th>
+<th>子主題</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>p.1–3</td>
+<td>封面、大綱、代謝總覽</td>
+<td>p.3 標示脂質合成在整體代謝中的位置</td>
+</tr>
+<tr>
+<td><strong>p.4–26</strong></td>
+<td><strong>脂肪酸生合成</strong></td>
+<td>p.4–7 與氧化的比較；p.8–10 檸檬酸穿梭與 NADPH；p.11–14 丙二醯CoA 與 ACC；p.15–21 FAS 反應循環；p.22–24 不飽和與多不飽和脂肪酸；p.25–26 調控</td>
+</tr>
+<tr>
+<td>p.27–28</td>
+<td>聚酮類生合成</td>
+<td>紅黴素、土黴素、DEBS 巨型合成酶</td>
+</tr>
+<tr>
+<td><strong>p.29–39</strong></td>
+<td><strong>三醯甘油（TG）生合成</strong></td>
+<td>p.29–33 磷脂酸（PA）與 TG；p.34 胰島素；p.35–37 TG/游離脂肪酸循環；p.38–39 甘油新生</td>
+</tr>
+<tr>
+<td><strong>p.40–60</strong></td>
+<td><strong>甘油磷脂代謝</strong></td>
+<td>p.40–45 磷脂合成策略與細菌路徑；p.46–51 真核 PC/PE 與 AdoMet；p.52–54 磷脂酶與重塑；p.55–56 陰離子磷脂與 PI 訊號；p.57–60 醚脂、縮醛磷脂、PAF</td>
+</tr>
+<tr>
+<td><strong>p.61–66</strong></td>
+<td><strong>鞘脂代謝</strong></td>
+<td>p.61–63 神經醯胺與糖鞘脂合成；p.64 髓鞘；p.65–66 溶小體儲積症</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="exam"><strong>注意：</strong> p.2 大綱列有「類固醇代謝」與「其他異戊二烯化合物」，但這份 PDF 只到 p.66，沒有這兩部分，可能在下一份講義。</span></p>
+<h3 id="s2">二、跨頁核心觀念整合</h3>
+<p><strong>1. 乙醯CoA 出粒線體與 NADPH 供應（p.7–10）</strong></p>
+<ul>
+<li>乙醯CoA 與 OAA 在粒線體縮合成檸檬酸並出膜。胞質檸檬酸裂解酶再生乙醯CoA 與 OAA。OAA 經蘋果酸、蘋果酸酶變成丙酮酸，同時產生 NADPH。PPP 是另一個 NADPH 來源，每圈耗 2 ATP。</li>
+</ul>
+<p><strong>2. 從 ACC 到棕櫚酸（p.11–21）</strong></p>
+<ul>
+<li>ACC 的生物素攜帶 CO₂，耗 ATP 把乙醯CoA 變成丙二醯CoA，這是承諾步驟。MAT 把乙醯和丙二醯分別裝到 KS 與 ACP。縮合時釋出 CO₂，推動 C–C 鍵形成。每圈經 KR、DH、ER，共耗 2 NADPH。7 圈後 TE 水解釋出棕櫚酸。</li>
+</ul>
+<p><strong>3. 合成與氧化的對照（p.5–6）</strong></p>
+<ul>
+<li>兩者中間物相似，但路徑完全分開。氧化在粒線體，用 CoA 攜帶，產生 NADH/FADH₂，羥基為 L 型。合成在胞質，用 ACP 攜帶，消耗 NADPH，羥基為 D 型。</li>
+</ul>
+<p><strong>4. 脂肪酸合成的調控（p.25–26，延伸至 p.34）</strong></p>
+<ul>
+<li>胰島素經 Glut4 增加葡萄糖進入細胞，並活化 PDH 去磷酸化形式，使乙醯CoA 增加。檸檬酸活化 ACC，長鏈脂醯CoA 抑制它。升糖素經 cAMP 活化 PKA，AMPK 也會磷酸化，兩者都使 ACC 失活。</li>
+</ul>
+<p><strong>5. 不飽和與必需脂肪酸（p.22–24）</strong></p>
+<ul>
+<li>Δ9 去飽和酶需要 O₂、細胞色素 b₅ 與 NADH。脊椎動物無法在 C10 以後再引入雙鍵，所以亞麻油酸與 α-次亞麻油酸是必需脂肪酸。哺乳類再經 Δ6、延長、Δ5 等步驟，生成花生四烯酸、EPA、DHA。</li>
+</ul>
+<p><strong>6. 磷脂酸（PA）是分岔點（p.29–33、41–42）</strong></p>
+<ul>
+<li>G3P、DHAP 經兩次醯基轉移酶生成 PA，或由 DAG 加磷酸（挽救路徑）生成。PA 去磷酸成 DAG 後走向 TG；PA 也可帶上頭基，走向磷脂與 PI。</li>
+</ul>
+<p><strong>7. TG 循環與甘油新生（p.35–39）</strong></p>
+<ul>
+<li>脂肪組織水解 TG，約 75% 的游離脂肪酸又被再酯化，耗 ATP，屬於無效循環。再酯化需要 G3P，由丙酮酸經丙酮酸羧化酶與 PEPCK 的甘油新生提供。AMPK 抑制 GPAT 與 HSL。糖皮質素抑制脂肪組織 PEPCK，TZD 經 PPARγ 則提高它。</li>
+</ul>
+<p><strong>8. 磷脂頭基的兩種活化策略（p.41–42、46–48）</strong></p>
+<ul>
+<li>策略一是 DAG 先被 CDP 活化，再接上頭基。策略二是頭基先被活化，再接到 DAG。哺乳類的 PC、PE 走策略二：膽鹼或乙醇胺先磷酸化，再與 CTP 形成 CDP-膽鹼或 CDP-乙醇胺，最後與 DAG 結合。</li>
+</ul>
+<p><strong>9. 細菌磷脂與 PS/PE/PC 互換（p.43–51）</strong></p>
+<ul>
+<li>細菌的 CDP-DAG 加絲胺酸，形成 PS，再脫羧成 PE。CDP-DAG 加 G3P 則形成 PG，再生成心磷脂。哺乳類的 PE 經 PEMT 用 3 個 AdoMet 甲基化成 PC。AdoMet 由甲硫胺酸加 ATP 合成。</li>
+</ul>
+<p><strong>10. 磷脂的降解、重塑與訊號（p.37、52–56）</strong></p>
+<ul>
+<li>PLA₂ 切 sn-2 脂肪酸，產生溶血磷脂，再由醯基轉移酶接上新脂肪酸（重塑），例如肺表面活性劑 dipalmitoyl-PC。PI 逐步磷酸化成 PIP₂，PIP₂ 水解產生 DAG 與 IP₃ 這兩個第二傳訊者。LPA、PA、DAG 也有傳訊功能。</li>
+</ul>
+<p><strong>11. 醚脂、縮醛磷脂與 PAF（p.57–60）</strong></p>
+<ul>
+<li>醚脂由 DHAP 開始：先醯化，再與長鏈醇交換，產生烷基醚鍵，然後以 NADPH 還原。Δ¹-烷基去飽和酶把烷基醚變成縮醛磷脂（plasmalogen）。PAF 是在 sn-2 接上乙醯基的烷基磷脂膽鹼。</li>
+</ul>
+<p><strong>12. 鞘脂合成與降解缺陷（p.61–66）</strong></p>
+<ul>
+<li>棕櫚醯CoA 與絲胺酸縮合，經 NADPH 還原與醯化，得到神經醯胺，去飽和後成為含鞘胺醇的神經醯胺。接上磷酸膽鹼成鞘磷脂，接上 UDP-糖成腦苷脂與神經節苷脂。降解酶<span class="crit">缺陷</span>會造成溶小體儲積症，如 Tay–Sachs、Gaucher、Niemann–Pick。</li>
+</ul>
+<p><strong>13. 聚酮類與 FAS 的類比（p.27–28）</strong></p>
+<ul>
+<li>聚酮合成酶的模組式組裝線，每個模組的反應類似 FAS 一圈延長兩個碳。DEBS 以丙醯基與甲基丙二醯基為單元，TE 最後環化釋出 6-脫氧紅黴內酯 B。</li>
+</ul>
+<h3 id="s3">補充提醒</h3>
+<ul>
+<li>p.10 的「Maleic enzyme」應為 <strong>Malic enzyme</strong>（蘋果酸酶）。</li>
+<li>p.25 說磷酸化使 ACC 失活，p.26 圖則畫出磷酸化 ACC 在高檸檬酸時仍可被活化，<span class="exam">考試時以磷酸化抑制為主，檸檬酸可部分逆轉。</span></li>
+<li>棕櫚酸的淨化學計量（8 乙醯CoA、7 ATP、14 NADPH）是教科書常見<span class="exam">考點，講義沒有明寫，此為補充。</span></li>
+</ul>
+<hr/>
+<h2 id="s4">第 3–21 頁解析</h2>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 3 頁</h4>
+<p>脂質代謝總覽<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 脂肪酸合成（Lipogenesis）的原料是乙醯CoA，乙醯CoA 來自糖解、胺基酸與脂肪酸氧化。乙醯CoA 位於代謝樞紐，可進入檸檬酸循環，也可合成脂肪酸與脂質。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 黃色箭頭是脂質路徑，從乙醯CoA 出發往右上走到脂肪酸，再連到脂質。<span class="exam">考點是乙醯CoA 把醣類與脂肪代謝連在一起。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 4 頁</h4>
+<p>脂肪酸生合成：概論<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 醣類不足時，乙醯CoA 轉為酮體（乙醯乙酸、β-羥丁酸）當燃料。動物能把醣轉成脂肪，但不能把脂肪淨轉成醣。脂肪酸合成與氧化的中間物相似，但電子載體、羧基活化、立體化學與細胞位置都不同。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 5 頁</h4>
+<p>氧化與合成的化學對照<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 合成是氧化的逆向化學步驟，但用不同的酵素與輔因子。合成的縮合步驟需要丙二醯CoA，並釋出 CO₂。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 左側粉紅色是氧化（FAD、NAD⁺，L 型羥基，硫解切出乙醯CoA），右側藍色是合成（兩次還原都用 NADPH，D 型羥基，一次脫水）。<span class="exam">考點是氧化的羥基為 <strong>L 型</strong>、合成為 <strong>D 型</strong>，且合成的兩次還原都用 <strong>NADPH</strong>。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 6 頁</h4>
+<p>脂肪酸分解與合成的差異<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 分解在粒線體，用 CoASH 攜帶，產生乙醯CoA 與 NADH/FADH₂。合成在動物的胞質（植物在葉綠體），用 ACP 攜帶，原料是乙醯CoA 與丙二醯CoA，還原力是 NADPH。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 7 頁</h4>
+<p>脂肪酸合成：場所與原料<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 哺乳類主要在肝臟與脂肪細胞合成脂肪酸，合成與分解是兩條完全分開的路徑。葡萄糖充足時，糖解產生大量乙醯CoA，PPP 與蘋果酸酶提供 NADPH。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 8 頁</h4>
+<p>檸檬酸運輸系統<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 乙醯CoA 無法直接穿過粒線體內膜，所以先與 OAA 形成檸檬酸，由檸檬酸帶出粒線體，到胞質再裂解釋出乙醯CoA。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 重點看粒線體內乙醯CoA → 檸檬酸 → 出膜 → 胞質乙醯CoA（再接脂肪酸合成）這條箭頭。右側的脂醯肉鹼箭頭是 β-氧化進入粒線體的路徑。<span class="exam">考點是檸檬酸是運送乙醯基的載體。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 9 頁</h4>
+<p>乙醯CoA 運出與 NADPH 產生<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 檸檬酸運輸系統把粒線體的乙醯CoA 送到胞質。胞質 NADH 經蘋果酸脫氫酶與蘋果酸酶轉成 NADPH。這個循環每圈消耗 2 ATP。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 10 頁</h4>
+<p>乙醯單元與還原當量的運輸<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 胞質檸檬酸被 ATP-檸檬酸裂解酶切成乙醯CoA 與 OAA。OAA 經蘋果酸脫氫酶變成蘋果酸，再由蘋果酸酶氧化脫羧成丙酮酸，同時產生 NADPH。丙酮酸回粒線體，由丙酮酸羧化酶（耗 ATP）變回 OAA。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 圖中編號 ① 檸檬酸合酶（粒線體）、② 檸檬酸裂解酶（耗 ATP，產乙醯CoA）、③ 蘋果酸脫氫酶（NADH → NAD⁺）、④ <strong>蘋果酸酶</strong>（產生 NADPH 與 CO₂）、⑤ 丙酮酸羧化酶（耗 ATP）。<span class="exam">考點是步驟 ④ 提供 NADPH。</span></li>
+<li>註：投影片寫成「Maleic enzyme」，正確名稱是 <strong>Malic enzyme</strong>。</li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 11 頁</h4>
+<p>脂肪酸合成概述<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 脂肪酸每一輪延長一個二碳單元，二碳來自丙二醯CoA。每一輪都把羰基碳還原成亞甲基（–CH₂–）。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 圖是丙二醯CoA 的結構（三碳，一端是羧基，一端是硫酯）。<span class="exam">考點是羧基在縮合時以 CO₂ 形式離開。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 12 頁</h4>
+<p>丙二醯CoA 的合成<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 乙醯CoA 羧化酶（ACC）以乙醯CoA 與 CO₂（HCO₃⁻）合成丙二醯CoA。ACC 含生物素，生物素是 CO₂ 的載體，在生物素羧化酶與轉羧酶兩個活性位點間來回擺動。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 13 頁</h4>
+<p>乙醯CoA 羧化酶（ACC）<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 丙二醯CoA 的合成是脂肪酸合成的<strong>第一個承諾步驟</strong>。反應分兩步：生物素用 ATP 把 HCO₃⁻ 接成羧基生物素，再把羧基轉給乙醯CoA。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 上方是總反應（乙醯CoA + ATP + HCO₃⁻ → 丙二醯CoA + ADP + Pᵢ），下方是兩個半反應（E-biotin → E-N-carboxybiotin → 轉給乙醯CoA）。<span class="exam">考點是 ATP 用在第一個半反應。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 14 頁</h4>
+<p>ACC 的作用機轉<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 生物素羧化酶用 ATP 活化 HCO₃⁻，形成羧基磷酸中間物，再釋出 CO₂ 與生物素結合。生物素的長臂擺到轉羧酶位點，把羧基轉給乙醯CoA 形成丙二醯CoA。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 左上圖用丙酮酸羧化酶示範 HCO₃⁻ → 羧基磷酸 → CO₂ → 羧基生物素三步。右側圖看生物素臂如何由生物素羧化酶位點擺到轉羧酶位點。<span class="exam">考點是生物素臂把 CO₂ 從一個活性位點帶到另一個。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 15 頁</h4>
+<p>脂肪酸合成：四步驟循環<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 每圈循環包含縮合、還原（羰基變羥基）、脫水（變反式烯）、還原（變烷）四個步驟。生長中的醯基鏈先以硫酯接在 KS 酵素上，縮合後接在 ACP 上，第二次還原後再轉回 KS。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 16 頁</h4>
+<p>磷酸泛醯巰基乙胺（ACP 與 CoA 的反應基團）<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> ACP 與 CoA 都用磷酸泛醯巰基乙胺的 –SH 攜帶醯基。ACP 的磷酸泛醯巰基乙胺接在蛋白質的 Ser 上，CoA 則連接核苷酸（腺苷）。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 兩個結構的上半部相同（–SH 端是反應基團），下半部不同（ACP 連 Ser 蛋白，CoA 連 ADP 部分）。<span class="exam">考點是兩者都靠 –SH 形成硫酯。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 17 頁</h4>
+<p>ACP 與 FAS 的裝載<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 縮合前兩個硫醇都必須裝載。乙醯基從乙醯CoA 轉給 ACP，再轉給 KS 的 Cys–SH，然後 ACP 重新裝載丙二醯基。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 18 頁</h4>
+<p>MAT 裝載底物<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 丙二醯/乙醯CoA-ACP 轉醯酶（MAT）把乙醯基與丙二醯基從 CoA 轉到 ACP。乙醯基再轉給 KS，產生縮合所需的乙醯-KS 與丙二醯-ACP。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 上排是乙醯CoA → 乙醯-ACP → 乙醯-KS（步驟 1a、1b），下排是丙二醯CoA → 丙二醯-ACP（步驟 2）。<span class="exam">考點是 MAT 負責兩種底物的裝載，裝載完成後才能縮合。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 19 頁</h4>
+<p>棕櫚酸的合成循環<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 乙醯-KS 與丙二醯-ACP 縮合，釋出 CO₂，生成 β-酮脂醯-ACP。經 KR 還原、DH 脫水、ER 還原，產生丁醯-ACP。重複 7 圈得到棕櫚醯-ACP，再由硫酯酶（TE）水解釋出棕櫚酸。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 由上往下：① 縮合（KS，放出 CO₂）→ ② 還原（KR，NADPH）→ D-3-羥脂醯-ACP → ③ 脫水（DH）→ trans-Δ²-烯脂醯-ACP → ④ 還原（ER，NADPH）→ 丁醯-ACP。右下是移位、第 2–7 圈與 TE 水解。<span class="exam">考點是每圈共 2 個 NADPH，縮合放出 CO₂，產物由 TE 釋放。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 20 頁</h4>
+<p>哺乳類 FAS 的結構與擺臂機制<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 哺乳類 FAS 是由多個功能區塊組成的多功能蛋白，並以同源二聚體運作。ACP 的磷酸泛醯巰基乙胺長臂像擺臂，把中間物依序送到各個催化區塊。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 圖（a）是功能區塊排列（KS–LD–MAT–DH–ψME–ψKR–ER–KR–ACP–TE），圖（b）（c）是三維結構與 ACP 擺動範圍，圖（d）是循環流程（乙醯CoA + 丙二醯CoA → … → 棕櫚酸）。<span class="exam">考點是各區塊的順序與 ACP 擺臂把中間物帶到每個酵素。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 21 頁</h4>
+<p>丙二醯CoA 與 FAS 類型<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 丙二醯CoA 是活化的二碳單元，脫羧（失去 CO₂）驅動 C–C 鍵形成。真核生物的脂肪酸合成由 I 型 FAS（巨型多酵素複合體）完成。</span></li>
+</ul>
+<hr/>
+<h2 id="s5">第 22–39 頁解析</h2>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 22 頁</h4>
+<p>不飽和脂肪酸的合成<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 動物可在棕櫚酸與硬脂酸上引入第一個雙鍵（Δ9）。脊椎動物無法在 C10 與甲基端之間再加雙鍵，所以亞麻油酸與 α-次亞麻油酸必須由飲食取得，屬於必需脂肪酸。植物、藻類與部分昆蟲可由油酸合成亞麻油酸。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 23 頁</h4>
+<p>脂肪酸去飽和系統<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 去飽和酶用 O₂ 與電子，把硬脂醯CoA 氧化成 Δ9 油醯CoA，並產生 2 H₂O。電子由 NADH 經細胞色素 b₅ 還原酶（FAD）傳給細胞色素 b₅，再傳給去飽和酶。Δ5 與 Δ6 去飽和酶機制相同。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 看電子流向：NADH → cyt b₅ 還原酶（FAD）→ cyt b₅（Fe²⁺）→ 去飽和酶 → O₂ 還原成水。<span class="exam">考點是這是混合功能氧化酶系統，<strong>O₂ 是最終電子受體，NADH 是電子供體</strong>。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 24 頁</h4>
+<p>多不飽和脂肪酸（PUFA）合成路徑<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 植物用 Δ12 與 Δ15 去飽和酶，由油酸做出亞麻油酸（18:2）與次亞麻油酸（18:3）。哺乳類只能以這兩者為起點，經 Δ6 去飽和、延長、Δ5 去飽和，合成花生四烯酸（ω-6 系列）與 EPA、DHA（ω-3 系列）。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 圖中上方綠色區是植物（Δ12、Δ15），下方紅色區是哺乳類（Δ6、延長、Δ5）。左欄是亞麻油酸 → 花生四烯酸，右欄是次亞麻油酸 → EPA → DHA。DHA 的最後一步是 Δ6 去飽和後進<strong>過氧化體做 β-氧化</strong>縮短兩碳。<span class="exam">考點是哺乳類沒有 Δ12、Δ15 去飽和酶。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 25 頁</h4>
+<p>脂肪酸合成的調控<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 限速酶是 ACC，受別構調控（檸檬酸活化，長鏈脂醯CoA 抑制）與共價修飾。AMPK 或 PKA 磷酸化使 ACC 失活。胰島素經 Glut4 增加葡萄糖進入細胞，並活化 PDH 去磷酸化形式，增加乙醯CoA，促進脂肪酸合成。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 看三個重點：① 胰島素（綠箭頭）促進葡萄糖進入與 PDH 去磷酸化；② ACC 受檸檬酸正向調控；③ AMPK、PKA 與脂醯CoA 對 ACC 的抑制（紅色圓圈）。<span class="exam">考點是 <strong>ACC 是限速酶，磷酸化＝失活，PDH 去磷酸化＝活化</strong>。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 26 頁</h4>
+<p>共價修飾<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 升糖素經 cAMP 活化蛋白激酶，磷酸化 ACC 與三醯甘油脂肪酶。胰島素的作用相反，使 ACC 去磷酸化。去磷酸 ACC 活性高，磷酸化 ACC 只有在高檸檬酸時才有活性。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 左圖看升糖素與胰島素兩條訊息的拮抗：升糖素 → 腺苷酸環化酶 → cAMP → 蛋白激酶（活化）；胰島素 → 磷酸二酯酶（降低 cAMP）。右圖是 ACC 去磷酸（低檸檬酸活化、高脂醯CoA 抑制）與磷酸化（高檸檬酸才活化）的比較。<span class="exam">考點是同一組激素同時<strong>抑制合成、促進脂解</strong>。</span></li>
+<li>註：這頁與 p.25 的「磷酸化使 ACC 失活」並不矛盾，p.26 強調磷酸化 ACC 需要高濃度檸檬酸才會有活性，所以考試以「磷酸化抑制」為主。</li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 27 頁</h4>
+<p>聚酮類生合成<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 細菌與真菌用類似 FAS 的路徑合成聚酮類抗生素，例如紅黴素與土黴素，這些藥抑制細菌蛋白質合成。洛伐他汀與辛伐他汀也屬聚酮類，抑制 HMG-CoA 還原酶來降膽固醇。聚酮由巨型酶以組裝線方式合成，每個模組加兩個碳，類似 FAS 一圈。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 圖是紅黴素 A（大環內酯）與土黴素（四環）的結構。<span class="exam">考點是這兩類藥的類別與作用標靶不同：大環內酯與四環素抑制細菌核糖體，他汀抑制 HMG-CoA 還原酶。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 28 頁</h4>
+<p>聚酮類合成：DEBS<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 6-脫氧紅黴內酯 B 合成酶（DEBS）由 DEBS1、2、3 三個蛋白質、6 個模組組成。起始單元是丙醯基，延長單元是甲基丙二醯基，TE 最後把產物環化並釋出。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 圖（a）由左至右，每個模組各含 KS、AT、ACP 與不同數量的還原區塊（KR、DH、ER），<strong>模組決定該位置的還原程度</strong>。圖（b）是 DEBS3 的 X 光結構。<span class="exam">考點是模組式組裝線，一個模組加一次碳。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 29 頁</h4>
+<p>醯基甘油的生合成<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 甘油-3-磷酸與 DHAP 生成磷脂酸（PA），PA 是分岔點，往下可去 DAG（走向 TG、PC、PE）、心磷脂與磷脂醯肌醇。DHAP 也可走向縮醛磷脂與 PAF。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 重點是紅圈圈出的 <strong>磷脂酸（Phosphatidate）</strong>，它是 TG 與各類磷脂共同的中間物。</li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 30 頁</h4>
+<p>甘油磷脂代謝總圖<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> PA 是 TG 生合成與磷脂生合成的分岔代謝物。PA 與 CTP 反應生成 CDP-DAG，CDP-DAG 再接絲胺酸形成 PS、接甘油-3-磷酸形成 PG（再成心磷脂），在真核生物則接肌醇形成 PI。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 淡紫色區是原核與真核共有路徑，其餘是僅真核有的路徑（如 DAG 回到 PA、PC 與 PE 的挽救路徑、醚磷脂）。<span class="exam">考點是 <strong>PA → CDP-DAG 這步用 CTP</strong>。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 31 頁</h4>
+<p>PA 的三個來源（真核）<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 真核生物的 PA 有三個來源：甘油-3-磷酸、DHAP 與 DAG。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 32 頁</h4>
+<p>通往 PA 的三條路<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 甘油-3-磷酸經兩次醯基轉移酶得到 PA（紅路徑，所有真核細胞都有）。DHAP 先被醯化成 1-醯基-DHAP，經 NADPH 還原成 1-醯基甘油-3-磷酸，再醯化成 PA（藍路徑，酵母與哺乳類有）。DAG 被 ATP 磷酸化回 PA（綠路徑，回收 TG 或磷脂轉換的 DAG）。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 三色箭頭匯聚到框起來的磷脂酸。<span class="exam">考點是 DHAP 路徑<strong>用 NADPH 還原</strong>，DAG 路徑<strong>用 ATP 磷酸化</strong>。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 33 頁</h4>
+<p>TG 的生合成<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> PA 被磷脂酸磷酸酶去磷酸化成 1,2-DAG，DAG 再由醯基轉移酶接上第 3 條醯基，形成 TG。PA 若改接頭基（絲胺酸、膽鹼、乙醇胺等）則形成甘油磷脂。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 左分支是 PA → <strong>磷脂酸磷酸酶</strong> → DAG → TG，右分支是 PA → 接頭基 → 磷脂。<span class="exam">考點是<strong>磷脂酸磷酸酶</strong>決定 PA 走向 TG 還是磷脂。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 34 頁</h4>
+<p>胰島素與 TG 合成的調控<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 飲食的醣類與蛋白質產生乙醯CoA，胰島素促進乙醯CoA 的生成與轉成脂肪酸，進而合成 TG。糖尿病時，乙醯CoA 轉向酮體生成。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 兩個綠色三角形是胰島素的促進點：葡萄糖/胺基酸 → 乙醯CoA，以及乙醯CoA → 脂肪酸。<span class="exam">考點是缺乏胰島素（糖尿病）時，乙醯CoA 轉向酮體。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 35 頁</h4>
+<p>TG 循環<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 脂肪組織的 TG 被水解成脂肪酸與甘油，脂肪酸一部分送到血液當燃料，約 75% 在脂肪組織再酯化回 TG。再酯化需要甘油-3-磷酸。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 圖上有脂肪組織、血液、肝臟三區，脂蛋白脂酶在血管壁水解血中的 TG。<span class="exam">考點是 <strong>75% 的脂肪酸被再酯化</strong>，這是消耗 ATP 的無效循環。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 36 頁</h4>
+<p>甘油脂質/游離脂肪酸循環（GL/FFA 循環）<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 脂肪酸被 ATGL、HSL、MGL 依序從 TG 釋放，約 75% 重新酯化。每次再酯化要先把 FFA 活化成脂醯CoA，用 ATP（生成 AMP + PPᵢ），所以是無效循環。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 圓圈是 TG → DAG → MAG → FFA（脂解），再由 FFA → FA-CoA → LPA → PA → DAG → TG（重新酯化）。紅色的 ATP 水解是無效循環的耗能點，AMPK 抑制 GPAT 與 HSL。<span class="exam">考點是 <strong>AMPK 抑制再酯化與脂解兩端</strong>。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 37 頁</h4>
+<p>甘油新生與循環調控<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 甘油骨架由甘油新生提供：丙酮酸經丙酮酸羧化酶與 PEPCK 產生磷酸烯醇丙酮酸，再逆糖解到 DHAP，DHAP 被還原成甘油-3-磷酸。AMPK 磷酸化 GPAT 與 HSL，抑制這兩步。LPA、PA、DAG 也是脂質傳訊分子。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 左下是甘油新生的路徑（丙酮酸 → OAA → PEP → DHAP → G3P），注意 <strong>PEPCK</strong> 與丙酮酸羧化酶。<span class="exam">考點是脂肪組織缺少甘油激酶，需要靠甘油新生來取得 G3P。</span></li>
+<li>註：「脂肪組織缺少甘油激酶」為補充的教科書知識，講義沒有直接寫。</li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 38 頁</h4>
+<p>甘油新生<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 丙酮酸經丙酮酸羧化酶變成 OAA，OAA 經 PEPCK（紅星號）變成 PEP，經多步反應到 DHAP，再由甘油-3-磷酸脫氫酶還原成甘油-3-磷酸，供 TG 合成。右側的皮質醇與地塞米松是糖皮質素，羅格列酮與吡格列酮是 TZD（噻唑烷二酮）類藥物。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 重點是紅星號的 <strong>PEPCK，它是甘油新生的關鍵酶</strong>。右側四個結構是調控 PEPCK 的藥物與荷爾蒙，下一頁說明它們的作用。</li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 39 頁</h4>
+<p>甘油代謝：糖皮質素與 TZD 的調控<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 糖皮質素抑制脂肪組織的 PEPCK 基因、活化肝臟的 PEPCK 基因，使脂肪組織的甘油新生下降，TG 再酯化減少，脂肪酸釋放增加。TZD（PPARγ 的促效劑）則提高脂肪組織的 PEPCK，增加甘油新生與再酯化，降低血中游離脂肪酸。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 左圖是糖皮質素：脂肪組織 PEPCK 被抑制（紅叉），肝臟 PEPCK 被活化（綠三角）。右圖是 TZD：脂肪組織 PEPCK 被活化（綠三角）。<span class="exam">考點是 <strong>糖皮質素與 TZD 對脂肪組織 PEPCK 的作用相反</strong>，TZD 經 <strong>PPARγ</strong> 發揮作用。</span></li>
+</ul>
+<hr/>
+<h2 id="s6">第 40–56 頁解析</h2>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 40 頁</h4>
+<p>甘油磷脂的細胞內合成與運輸<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 甘油磷脂是最豐富的磷脂，主要是膜的成分。磷脂在平滑內質網合成，由運輸小泡送到高基氏體，再由其他小泡送到質膜、溶小體等位置，部分粒線體磷脂在粒線體內合成。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 看箭頭方向：平滑內質網（合成）→ 運輸小泡 → 高基氏體 → 分泌小泡或送往各膜。<span class="exam">考點是<strong>磷脂在 ER 合成，靠小泡運輸組裝膜</strong>。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 41 頁</h4>
+<p>磷脂的磷酸二酯鍵<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 磷酸分別與 DAG 的 sn-3 羥基與頭基的醇基脫水縮合，形成兩個酯鍵，也就是磷酸二酯鍵，得到甘油磷脂。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> DAG 的 –OH 與頭基的 –OH 各與磷酸脫去一分子水。<span class="exam">考點是磷酸二酯鍵由<strong>兩次脫水</strong>形成。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 42 頁</h4>
+<p>頭基接上的兩種策略<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 策略 1 是 DAG 先被 CDP 活化成 CDP-DAG，頭基的 –OH 再攻擊，釋出 CMP。策略 2 是頭基先被 CDP 活化，DAG 的 –OH 再攻擊，同樣釋出 CMP。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 左側 CDP 接在 DAG 上，右側 CDP 接在頭基上，產物都是甘油磷脂加 CMP。<span class="exam">考點是<strong>誰被 CDP 活化</strong>：策略 1 是 DAG（原核、PI、PG、心磷脂），策略 2 是頭基（哺乳類 PC、PE）。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 43 頁</h4>
+<p>細菌 PA 與 CDP-DAG 的合成<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 細菌中，G3P 經兩個醯基轉移酶依序接上來自 ACP 的醯基，生成 PA。CDP-DAG 合酶用 CTP 把 PA 變成 CDP-DAG，並釋出 PPᵢ，PPᵢ 被焦磷酸酶水解成 2 Pᵢ。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 重點是步驟 ③ CDP-DAG 合酶與步驟 ④ 焦磷酸酶。<span class="exam">考點是<strong>水解 PPᵢ 讓反應往前進行</strong>，細菌的醯基供體是 <strong>ACP</strong>（不是 CoA）。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 44 頁</h4>
+<p>細菌磷脂的頭基合成<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> CDP-DAG 分成兩條路。左邊經 PssA 接絲胺酸成 PS，再由 Psd 脫羧成 PE。右邊經 PgsA 接 G3P 成磷脂醯甘油磷酸，PgpP 去磷酸成 PG，再縮合成心磷脂。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 左分支（PssA → Psd）產生<strong>兩性離子</strong>的 PS、PE，右分支（PgsA → PgpP → 心磷脂合酶）產生<strong>陰離子</strong>的 PG、心磷脂。<span class="exam">考點是 PS → PE 靠脫羧（釋出 CO₂）。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 45 頁</h4>
+<p>細菌膜磷脂組成的調控<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> PssA 在活性與非活性形式間轉換，隨膜中陰離子磷脂（PG）的含量調節，藉此維持膜上 PE 與 PG 的比例。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 看 PssA 活性（上）與非活性（下）之間的雙向箭頭。膜中 PG 多時，PssA 被活化，產生更多 PS 與 PE。<span class="exam">考點是 <strong>PssA 是調控細菌膜組成的關鍵酶</strong>，由膜中陰離子磷脂活化。</span></li>
+<li>註：這句的調控方向（PG 活化 PssA）是依圖中 PG 靠近 PssA 的畫法與教科書內容判斷，講義沒有寫明文字。</li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 46 頁</h4>
+<p>磷酸膽鹼的代謝活化<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 真核細胞中，從膽鹼或乙醇胺出發的挽救路徑量很大。CTP：磷酸膽鹼胞苷轉移酶讓磷酸膽鹼的磷醯氧攻擊 CTP 的 α-磷酸，釋出焦磷酸，形成 CDP-膽鹼。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 圖是 CTP 的 α-磷酸被磷酸膽鹼攻擊，β、γ 磷酸（PPᵢ）離去。<span class="exam">考點是這步是<strong>哺乳類 PC 合成的調控步驟</strong>，產物是 CDP-膽鹼。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 47 頁</h4>
+<p>哺乳類 PC 與 PE 的合成（CDP-膽鹼/乙醇胺路徑）<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 膽鹼或乙醇胺先被激酶（E1）用 ATP 磷酸化，再被胞苷轉移酶（E2）與 CTP 反應成 CDP-膽鹼或 CDP-乙醇胺，最後與 DAG 反應（E3）生成 PC 或 PE，並釋出 CMP。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 左側膽鹼 → PC，右側乙醇胺 → PE，兩邊三步完全平行（激酶、胞苷轉移酶、磷酸轉移酶）。<span class="exam">考點是 <strong>CTP：磷酸膽鹼胞苷轉移酶（E2）</strong> 是限速步驟，屬於教科書補充，講義沒有寫。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 48 頁</h4>
+<p>PS、PE、PC 的互換<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 第二條 PE/PC 路徑從 PS 開始。PS 去羧酶（粒線體）把 PS 脫羧成 PE。PE 絲胺酸轉移酶（PSS1、PSS2）在鈣活化下，把頭基的乙醇胺與絲胺酸交換，PSS1 也能交換膽鹼與絲胺酸。PE 再經 PEMT 用 3 個 AdoMet 甲基化成 PC。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 中央是 PS ⇄ PE 的互換（脫羧單向，絲胺酸交換雙向），下方是 PE → PC 的三次甲基化，AdoMet 變成 AdoHcy。<span class="exam">考點是 <strong>PS → PE 脫羧在粒線體</strong>，<strong>PE → PC 需要 3 個 AdoMet</strong>。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 49 頁</h4>
+<p>AdoMet 是甲基供體<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> S-腺苷甲硫胺酸（AdoMet，又稱 SAM）是 PC 合成與許多其他甲基化反應的甲基供體。甲基轉給親核基後，AdoMet 變成 S-腺苷同半胱胺酸（AdoHcy）。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 左邊 AdoMet 的硫上有正電的甲基（紅色），轉給 Nuc 後變成 AdoHcy。<span class="exam">考點是<strong>帶正電的硫鎓離子</strong>讓甲基容易被轉移。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 50 頁</h4>
+<p>AdoMet 的合成<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 甲硫胺酸腺苷轉移酶把 ATP 的腺苷（由核糖 C5）接到甲硫胺酸的硫上，同時釋出三磷酸（PPPᵢ）。酵素再把 PPPᵢ 水解成 PPᵢ 與 Pᵢ，使反應完全進行。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 甲硫胺酸的硫攻擊 ATP 的 C5，離去基團是三磷酸，三磷酸接著被水解。<span class="exam">考點是 <strong>ATP 被切成三磷酸，而非常見的 PPᵢ 或 Pᵢ</strong>。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 51 頁</h4>
+<p>甘油磷脂代謝總整理（哺乳類 vs 細菌/酵母）<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 哺乳類由乙醇胺與膽鹼經 CDP 衍生物與 DAG 合成 PE、PC。PE 可經 3 個 AdoMet 變成 PC。PS 可由 PE 或 PC 經 PSS1、PSS2 的交換反應生成，PS 脫羧得 PE。細菌與酵母由 CDP-DAG 加絲胺酸合成 PS。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 這是 p.44–50 的全圖整合。重點是三個核心：<strong>CDP 路徑（上）、PS 脫羧（中）、PSS1/PSS2 交換（下）</strong>。<span class="exam">考點是<strong>哺乳類 PS 不由 CDP-DAG 合成</strong>，是靠頭基交換。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 52 頁</h4>
+<p>磷脂酶的切位<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 磷脂的脂肪酸組成靠磷脂酶與溶血磷脂醯基轉移酶共同作用來重塑。PLA₁ 切 sn-1 酯鍵，PLA₂ 切 sn-2 酯鍵，PLC 切甘油與磷酸之間的鍵，PLD 切磷酸與頭基之間的鍵。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 粉紅箭頭標出四個切點，由上而下分別是 A₁、A₂、C、D。<span class="exam">考點是 <strong>C 切在磷酸的甘油側（產生 DAG + 磷酸頭基），D 切在頭基側（產生 PA + 頭基）</strong>。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 53 頁</h4>
+<p>磷脂酶 A₂ 的結構<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> PLA₂ 在膜與水的界面代謝磷脂，可改變膜結構，也產生第二傳訊者與調節分子。豬胰 PLA₂ 的催化中心是 D99-H48-水分子的催化三聯體，並含活性位 Ca²⁺。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 圖上標出 D99、H48、水（W1）、Ca²⁺ 與第二個水（W2）。<span class="exam">考點是 PLA₂ 是 <strong>Ca²⁺ 依賴性</strong>的酵素。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 54 頁</h4>
+<p>磷脂代謝：重塑與降解<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> PC 被 PLA₂ 切掉 sn-2 脂肪酸，產生溶血磷脂醯膽鹼，再由醯基轉移酶用新的醯基CoA 接回去，完成重塑。若走降解，溶血磷脂酶再切掉 sn-1 脂肪酸，甘油磷酸膽鹼水解酶最後切出膽鹼與 sn-甘油-3-磷酸。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 圖上方的弧形箭頭是重塑循環（PLA₂ → 醯基轉移酶），往下是降解路徑（溶血磷脂酶 → 水解酶）。左上標示肺表面活性劑（dipalmitoyl-PC）是靠重塑形成的。<span class="exam">考點是<strong>重塑讓 PC 的 sn-2 位置換成指定的脂肪酸</strong>，例如棕櫚酸。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 55 頁</h4>
+<p>陰離子磷脂：心磷脂與磷脂醯肌醇<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 真核生物中，CDP-DAG 與磷脂醯甘油反應形成心磷脂，與肌醇反應形成磷脂醯肌醇（PI）。PI 再被兩次 ATP 磷酸化，形成 PI-4-磷酸與 PI-4,5-雙磷酸（PIP₂）。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 左邊 CDP-DAG + 磷脂醯甘油 → 心磷脂（放出 CMP），中間 CDP-DAG + 肌醇 → PI（磷脂醯肌醇合酶，放出 CMP），右邊 PI → PIP → PIP₂（兩次耗 ATP 的激酶）。<span class="exam">考點是 <strong>PIP₂ 由 PI 逐步磷酸化而來</strong>。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 56 頁</h4>
+<p>磷酸肌醇的訊號功能<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> PI 與其磷酸化衍生物（磷酸肌醇）是第二傳訊者的前驅物。DAG 與 IP₃ 是跨膜訊號傳遞的重要第二傳訊者，把細胞外訊號傳到細胞內代謝機制。</span></li>
+<li>註：講義沒寫 PIP₂ 被 PLC 水解成 DAG 與 IP₃，這是教科書補充。結合 p.52 的 PLC 切位，可以這樣串起來：<strong>PLC 水解 PIP₂ → DAG（活化 PKC）+ IP₃（釋放內質網 Ca²⁺）</strong>。</li>
+</ul>
+<hr/>
+<h2 id="s7">第 57–66 頁解析</h2>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 57 頁</h4>
+<p>醚脂的生合成<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> DHAP 先被脂醯CoA 醯化成 1-醯基-DHAP。1-烷基DHAP 合酶用長鏈脂肪醇取代醯基，形成烷基醚鍵。1-烷基DHAP 經 NADPH 還原成 1-烷基甘油-3-磷酸，再醯化成 1-烷基-2-醯基甘油-3-磷酸。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 重點看中間的 <strong>1-烷基DHAP 合酶</strong>：它把脂肪酸（R¹COO⁻）換成長鏈醇，形成醚鍵（粉紅框）。左下顯示脂肪醇由脂醯CoA 經 2 NADPH 還原而來。<span class="exam">考點是<strong>醚鍵在 DHAP 階段形成</strong>，不是在甘油-3-磷酸階段，且需要 NADPH 兩次（脂肪醇生成與 DHAP 還原）。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 58 頁</h4>
+<p>烷基醚與縮醛磷脂的結構<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> sn-1 位置為烷基醚（–O–CH₂–CH₂–R）的磷脂是醚磷脂。sn-1 位置為烯基醚（–O–CH=CH–R）的是縮醛磷脂（plasmalogen）。兩者的 sn-2 位置仍是酯鍵。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 兩個結構只差 sn-1 側鏈的一個雙鍵（藍色 C=C，靠近氧的位置）。<span class="exam">考點是<strong>縮醛磷脂 = sn-1 有乙烯基醚鍵</strong>。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 59 頁</h4>
+<p>縮醛磷脂的合成<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> Δ¹-烷基去飽和酶把 1-烷基-2-醯基甘油磷酸乙醇胺（PE 的烷基類似物）去飽和，形成乙烯基醚，也就是縮醛磷脂。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 箭頭上的反應物是 O₂、NADH + H⁺，產物是 2 H₂O 與 NAD⁺，和 p.23 的脂肪酸去飽和酶一樣是<strong>需氧的混合功能氧化反應</strong>。<span class="exam">考點是縮醛磷脂由<strong>已帶頭基的烷基醚 PE</strong> 去飽和而來，不是在前驅物階段。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 60 頁</h4>
+<p>血小板活化因子（PAF）<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> PAF 是 1-烷基-2-乙醯甘油磷酸膽鹼。乙醯基轉移酶把乙醯CoA 的乙醯基接到 1-烷基甘油磷酸膽鹼的 sn-2 羥基上。講義稱它可能是已知生理活性最強的化合物之一。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 左邊 1-烷基甘油磷酸膽鹼（sn-2 是 –OH）+ 乙醯CoA → 右邊 PAF（sn-2 是乙醯基）。<span class="exam">考點是 PAF 的特徵是 <strong>sn-1 烷基醚 + sn-2 乙醯基（短鏈）+ 膽鹼頭基</strong>。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 61 頁</h4>
+<p>鞘脂代謝：鞘胺醇與植物鞘胺醇<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 膜由來自內質網與高基氏體的小泡融合到既有的膜上而組裝。鞘脂的骨架是鞘胺醇（動物）或植物鞘胺醇（植物與酵母）。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 兩者都是 18 碳的胺基醇。<strong>鞘胺醇在 C4–C5 有一個反式雙鍵，植物鞘胺醇在 C4 多一個羥基而沒有雙鍵</strong>。<span class="exam">考點是辨認兩者結構差異。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 62 頁</h4>
+<p>鞘脂的生合成：神經醯胺、腦苷脂、鞘磷脂<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 棕櫚醯CoA 與絲胺酸縮合（合酶），放出 CO₂ 與 CoA，生成 3-酮鞘氨醇。3-酮鞘氨醇經還原酶（NADPH）變成鞘氨醇，再被醯化成神經醯胺（以鞘氨醇為長鏈鹼基）。動物中神經醯胺去飽和，形成含鞘胺醇的神經醯胺。神經醯胺加 UDP-葡萄糖成腦苷脂，與磷脂醯膽鹼反應（釋出 DAG）成鞘磷脂。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 左側主線：棕櫚醯CoA + 絲胺酸 → 3-酮鞘氨醇 → 鞘氨醇 → 神經醯胺 → 去飽和（紅圈雙鍵）。往下分兩支：加葡萄糖成<strong>腦苷脂</strong>，加磷酸膽鹼成<strong>鞘磷脂</strong>。右側是神經節苷脂的逐步加糖路徑。<span class="exam">考點是<strong>第一步的縮合酶（絲胺酸棕櫚醯轉移酶）</strong>，以及<strong>鞘磷脂的磷酸膽鹼來自 PC</strong>，同時產生 DAG。</span></li>
+<li>註：「絲胺酸棕櫚醯轉移酶」這個名稱與其為<span class="crit">限速酶</span>，是教科書補充，講義只寫「synthase」。</li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 63 頁</h4>
+<p>糖鞘脂的合成路徑<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 神經醯胺在高基氏體腔內逐步由 UDP-糖（UDP-Glc、UDP-Gal、UDP-GalNAc）與 CMP-唾液酸（CMP-Sia）加上糖基，形成各類糖鞘脂，包括半乳糖腦苷脂、葡萄糖腦苷脂、乳糖神經醯胺、神經節苷脂與球苷脂。硫酸基由 PAPS 提供，生成 3-硫酸半乳糖神經醯胺。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 神經醯胺是起點，<strong>往左接 Gal 走半乳糖腦苷脂，往右接 Glc 走葡萄糖腦苷脂</strong>。葡萄糖腦苷脂 → 乳糖神經醯胺，再分支：加唾液酸（CMP-Sia）→ GM₃ → GM₂ → GM₁；加 Gal 與 GalNAc → 球苷脂。<span class="exam">考點是<strong>糖供體是 UDP-糖，唾液酸供體是 CMP-Sia，硫酸供體是 PAPS</strong>。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 64 頁</h4>
+<p>髓鞘<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 髓鞘是包在軸突外的絕緣層，富含鞘磷脂。</span></li>
+</ul>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 65 頁</h4>
+<p>溶小體儲積症：酵素<span class="crit">缺陷</span>位置<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 神經節苷脂與球苷脂在溶小體內被糖苷酶逐一切除糖基。某一個酵素缺陷，其受質就會堆積，造成儲積症。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 由上往下看降解順序。重點對應如下：</li>
+</ul>
+<ul>
+<li><strong>β-半乳糖苷酶</strong> <span class="crit">缺陷</span> → GM₁ 神經節苷脂<span class="crit">堆積</span>（全身性神經節苷脂症）</li>
+<li><strong>己糖胺酶 A</strong> <span class="crit">缺陷</span> → GM₂ <span class="crit">堆積</span>（<strong>Tay–Sachs 病</strong>）</li>
+<li><strong>己糖胺酶 A 與 B</strong> <span class="crit">缺陷</span> → GM₂ 與球苷脂<span class="crit">堆積</span>（Sandhoff 病）</li>
+<li><strong>α-半乳糖苷酶 A</strong> <span class="crit">缺陷</span> → 三己糖神經醯胺<span class="crit">堆積</span>（Fabry 病）</li>
+<li><strong>葡萄糖腦苷脂酶</strong> <span class="crit">缺陷</span> → 葡萄糖腦苷脂<span class="crit">堆積</span>（<strong>Gaucher 病</strong>）</li>
+<li><strong>鞘磷脂酶</strong> <span class="crit">缺陷</span> → 鞘磷脂<span class="crit">堆積</span>（<strong>Niemann–Pick 病</strong>）</li>
+</ul>
+<p><span class="exam">考點是<strong>缺陷酵素 → 堆積物 → 疾病名</strong>這個對應。</span></p>
+<hr/>
+<p><em></em>頁碼與主題：</p>
+<h4>第 66 頁</h4>
+<p>鞘脂分解代謝的遺傳疾病（Table 19.1）<em></em></p>
+<ul>
+<li><span class="gist"><strong>本頁精華：</strong> 表格列出 9 種鞘脂儲積症的缺陷酵素與堆積中間物。</span></li>
+<li><strong>圖片/機轉圖解碼：</strong> 整理如下：</li>
+</ul>
+<div class="tw"><table>
+<thead><tr>
+<th>疾病</th>
+<th>缺陷酵素</th>
+<th>堆積物</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>GM₁ 神經節苷脂症</td>
+<td>β-半乳糖苷酶</td>
+<td>GM₁</td>
+</tr>
+<tr>
+<td>Tay–Sachs</td>
+<td>β-N-乙醯己糖胺酶 A</td>
+<td>GM₂</td>
+</tr>
+<tr>
+<td>Fabry</td>
+<td>α-半乳糖苷酶 A</td>
+<td>三己糖神經醯胺</td>
+</tr>
+<tr>
+<td>Gaucher</td>
+<td>β-葡萄糖苷酶</td>
+<td>葡萄糖腦苷脂</td>
+</tr>
+<tr>
+<td>Niemann–Pick (A, B)</td>
+<td>鞘磷脂酶</td>
+<td>鞘磷脂</td>
+</tr>
+<tr>
+<td>Farber 脂肉芽腫症</td>
+<td>神經醯胺酶</td>
+<td>神經醯胺</td>
+</tr>
+<tr>
+<td>Krabbe（球狀細胞腦白質失養症）</td>
+<td>β-半乳糖苷酶</td>
+<td>半乳糖腦苷脂</td>
+</tr>
+<tr>
+<td>異染性腦白質失養症</td>
+<td>芳基硫酸酯酶 A</td>
+<td>3-硫酸半乳糖腦苷脂</td>
+</tr>
+<tr>
+<td>Sandhoff</td>
+<td>N-乙醯己糖胺酶 A 與 B</td>
+<td>GM₂ 與球苷脂</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="exam">考點是 <strong>GM₁ 症與 Krabbe 的缺陷酵素都叫 β-半乳糖苷酶，但受質不同</strong>（GM₁ 神經節苷脂 vs. 半乳糖腦苷脂），Sandhoff 的堆積物在講義表中寫 GM₁ 與球苷脂，但依 p.65 圖與一般教科書，Sandhoff 堆積的是 <strong>GM₂ 與球苷脂</strong>，考試請以 GM₂ 為準。</span></p>
+<hr/>
+<h3 id="s8">全份講義解析完成</h3>
+<p>p.57–66 的<span class="exam">考試重點：</span></p>
+<ol>
+<li><strong>醚脂</strong>：醚鍵在 DHAP 階段由烷基DHAP 合酶形成；縮醛磷脂靠 Δ¹ 去飽和酶；PAF 的 sn-2 是乙醯基。</li>
+<li><strong>鞘脂</strong>：棕櫚醯CoA + 絲胺酸起始，UDP-糖、CMP-Sia、PAPS 分別是糖基、唾液酸、硫酸的供體。</li>
+<li><strong>儲積症</strong>：背熟「<span class="crit">缺陷</span>酵素 → <span class="crit">堆積</span>物 → 疾病」對照表。</li>
+</ol>
+<hr/>
+<h2 id="s9">生化關鍵對照表</h2>
+<p>標 ★ 的是講義沒寫、依教科書補充的內容，考前請對照課本確認。</p>
+<hr/>
+<h3 id="s10">表 1：脂肪酸「合成 vs 氧化」</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>項目</th>
+<th>脂肪酸合成</th>
+<th>脂肪酸氧化</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>發生位置</td>
+<td>動物胞質，植物葉綠體</td>
+<td>粒線體</td>
+</tr>
+<tr>
+<td>關鍵酵素</td>
+<td>ACC（限速、承諾步驟）、FAS</td>
+<td>脂醯肉鹼運輸系統、β-氧化酶系 ★</td>
+</tr>
+<tr>
+<td>載體</td>
+<td>ACP（磷酸泛醯巰基乙胺）</td>
+<td>CoASH</td>
+</tr>
+<tr>
+<td>還原力</td>
+<td>消耗 NADPH（兩次還原）</td>
+<td>產生 FADH₂、NADH</td>
+</tr>
+<tr>
+<td>羥基立體構型</td>
+<td>D 型</td>
+<td>L 型</td>
+</tr>
+<tr>
+<td>促進條件</td>
+<td>葡萄糖充足、胰島素、高檸檬酸</td>
+<td>醣類不足、升糖素 ★</td>
+</tr>
+<tr>
+<td>抑制條件</td>
+<td>長鏈脂醯CoA、AMPK/PKA 磷酸化</td>
+<td>丙二醯CoA 抑制肉鹼運輸 ★</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h3 id="s11">表 2：脂肪酸合成相關的關鍵調控酵素</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>酵素</th>
+<th>發生位置</th>
+<th>促進條件</th>
+<th>抑制條件</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>ACC</strong></td>
+<td>胞質</td>
+<td>檸檬酸（別構）、胰島素（去磷酸化）</td>
+<td>長鏈脂醯CoA（別構）、AMPK/PKA 磷酸化（升糖素 → cAMP → PKA）</td>
+</tr>
+<tr>
+<td><strong>PDH</strong></td>
+<td>粒線體</td>
+<td>胰島素、Ca²⁺（經 PDH 磷酸酶），去磷酸形式有活性</td>
+<td>磷酸化形式無活性</td>
+</tr>
+<tr>
+<td><strong>ATP-檸檬酸裂解酶</strong></td>
+<td>胞質</td>
+<td>高檸檬酸、胰島素（圖中綠箭頭）</td>
+<td>講義未寫</td>
+</tr>
+<tr>
+<td><strong>蘋果酸酶</strong></td>
+<td>胞質</td>
+<td>蘋果酸供應（來自 OAA 經蘋果酸脫氫酶）</td>
+<td>講義未寫</td>
+</tr>
+<tr>
+<td><strong>PPP（G6PD）</strong></td>
+<td>胞質</td>
+<td>需要 NADPH 時 ★</td>
+<td>NADPH 過高 ★（圖 p.25 中 NADPH 對 G6P 的抑制）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>易混點：胞質 NADPH 有三個來源：<strong>蘋果酸酶、PPP</strong>，以及檸檬酸穿梭過程中伴隨產生。蘋果酸酶那一步同時放出 CO₂。</blockquote>
+<hr/>
+<h3 id="s12">表 3：脂解與 TG 再酯化的酵素與調控</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>酵素/步驟</th>
+<th>發生位置</th>
+<th>促進條件</th>
+<th>抑制條件</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>ATGL、HSL、MGL</strong>（脂解）</td>
+<td>脂肪組織脂滴</td>
+<td>升糖素 → cAMP → PKA（p.26 圖：TG 脂肪酶被磷酸化而活化）</td>
+<td>AMPK 磷酸化 HSL（p.37）；胰島素 ★</td>
+</tr>
+<tr>
+<td><strong>GPAT</strong>（再酯化第一步）</td>
+<td>內質網/脂肪組織</td>
+<td>提供 G3P 與脂醯CoA</td>
+<td>AMPK 磷酸化</td>
+</tr>
+<tr>
+<td><strong>脂蛋白脂酶</strong></td>
+<td>血管內皮</td>
+<td>水解血中 TG（講義 p.35 圖）</td>
+<td>講義未寫</td>
+</tr>
+<tr>
+<td><strong>脂醯CoA 合成</strong>（再酯化前）</td>
+<td>胞質</td>
+<td>耗 ATP（產生 AMP + PPᵢ），所以是無效循環</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>磷脂酸磷酸酶</strong></td>
+<td>內質網</td>
+<td>決定 PA 走向 TG</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>易混點：PKA 與 AMPK 對 <strong>ACC 都是抑制</strong>，但對<strong>脂解酶方向不同</strong>。PKA 使脂解增加，AMPK 使脂解減少。</blockquote>
+<hr/>
+<h3 id="s13">表 4：甘油新生（PEPCK）在不同組織的調控</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>條件</th>
+<th>脂肪組織 PEPCK</th>
+<th>肝臟 PEPCK</th>
+<th>結果</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>糖皮質素</strong>（皮質醇、地塞米松）</td>
+<td>抑制（紅叉）</td>
+<td>活化（綠三角）</td>
+<td>脂肪組織 G3P 少，再酯化下降，脂肪酸釋出增加</td>
+</tr>
+<tr>
+<td><strong>TZD</strong>（羅格列酮、吡格列酮）</td>
+<td>活化（經 PPARγ）</td>
+<td>講義未畫</td>
+<td>脂肪組織 G3P 增加，再酯化增加，血中 FFA 下降</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>發生位置：脂肪組織（路徑：丙酮酸 → OAA → PEP → DHAP → G3P）</li>
+<li>關鍵酵素：丙酮酸羧化酶、<strong>PEPCK</strong>、G3P 脫氫酶</li>
+<li>★ 脂肪組織缺少甘油激酶，所以必須靠甘油新生取得 G3P。</li>
+</ul>
+<hr/>
+<h3 id="s14">表 5：磷脂酸（PA）的三個來源與分岔</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>來源/去向</th>
+<th>發生位置</th>
+<th>關鍵酵素</th>
+<th>條件</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>G3P → PA</td>
+<td>所有真核細胞、細菌</td>
+<td>兩次醯基轉移酶（GPAT 等）</td>
+<td>以脂醯CoA（真核）或脂醯ACP（細菌）為供體</td>
+</tr>
+<tr>
+<td>DHAP → PA</td>
+<td>酵母、哺乳類</td>
+<td>醯基轉移酶 + <strong>NADPH 還原酶</strong></td>
+<td>需要 NADPH</td>
+</tr>
+<tr>
+<td>DAG → PA</td>
+<td>真核</td>
+<td>DAG 激酶 ★</td>
+<td><strong>消耗 ATP</strong>，回收 TG/磷脂轉換產物</td>
+</tr>
+<tr>
+<td>PA → DAG → TG</td>
+<td>內質網</td>
+<td><strong>磷脂酸磷酸酶</strong>、DAG 醯基轉移酶</td>
+<td>脂肪酸充足</td>
+</tr>
+<tr>
+<td>PA → CDP-DAG → 磷脂</td>
+<td>內質網、細菌膜</td>
+<td><strong>CDP-DAG 合酶</strong></td>
+<td>需要 <strong>CTP</strong>，PPᵢ 被焦磷酸酶水解以拉動反應</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h3 id="s15">表 6：磷脂頭基接上的兩種策略</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>項目</th>
+<th>策略 1：DAG 被活化</th>
+<th>策略 2：頭基被活化</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>活化物</td>
+<td>CDP-DAG</td>
+<td>CDP-膽鹼、CDP-乙醇胺</td>
+</tr>
+<tr>
+<td>發生位置</td>
+<td>原核生物全部；真核的 PI、PG、心磷脂 ★</td>
+<td>哺乳類的 PC、PE</td>
+</tr>
+<tr>
+<td>關鍵酵素</td>
+<td>PssA、PgsA、PI 合酶</td>
+<td>激酶 → <strong>CTP：磷酸膽鹼胞苷轉移酶</strong> → 磷酸轉移酶</td>
+</tr>
+<tr>
+<td>能量/載體</td>
+<td>CTP</td>
+<td>ATP（磷酸化）+ CTP</td>
+</tr>
+<tr>
+<td>副產物</td>
+<td>CMP</td>
+<td>CMP</td>
+</tr>
+<tr>
+<td>調控</td>
+<td>PssA 活性受膜陰離子磷脂影響（圖推斷）</td>
+<td>胞苷轉移酶（E2）是調控點 ★</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h3 id="s16">表 7：PS、PE、PC 的互換</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>轉換</th>
+<th>發生位置</th>
+<th>關鍵酵素</th>
+<th>條件/供體</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>CDP-DAG → PS</td>
+<td>細菌、酵母</td>
+<td>PssA</td>
+<td>絲胺酸，放出 CMP</td>
+</tr>
+<tr>
+<td>PS → PE</td>
+<td>粒線體（真核）、細菌膜</td>
+<td>PS 脫羧酶（Psd）</td>
+<td>脫羧放出 CO₂，不可逆</td>
+</tr>
+<tr>
+<td>PS ⇄ PE（交換）</td>
+<td>內質網 ★</td>
+<td>PSS2（PE 的乙醇胺 ⇄ 絲胺酸）</td>
+<td><strong>Ca²⁺ 活化</strong></td>
+</tr>
+<tr>
+<td>PS ⇄ PC（交換）</td>
+<td>內質網 ★</td>
+<td>PSS1（PC 的膽鹼 ⇄ 絲胺酸，也可處理 PE）</td>
+<td><strong>Ca²⁺ 活化</strong></td>
+</tr>
+<tr>
+<td>PE → PC</td>
+<td>肝臟為主 ★</td>
+<td><strong>PEMT</strong></td>
+<td><strong>3 個 AdoMet → 3 AdoHcy</strong></td>
+</tr>
+<tr>
+<td>甲硫胺酸 → AdoMet</td>
+<td>胞質</td>
+<td>甲硫胺酸腺苷轉移酶</td>
+<td>ATP 被切成 PPPᵢ，PPPᵢ 再水解</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>易混點：哺乳類的 PS <strong>不是</strong>由 CDP-DAG 合成，是靠 PSS1/PSS2 做頭基交換。</blockquote>
+<hr/>
+<h3 id="s17">表 8：磷脂酶切位</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>酵素</th>
+<th>切位</th>
+<th>產物</th>
+<th>備註</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>PLA₁</strong></td>
+<td>sn-1 酯鍵</td>
+<td>溶血磷脂 + 脂肪酸</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>PLA₂</strong></td>
+<td>sn-2 酯鍵</td>
+<td>溶血磷脂 + 脂肪酸（常為花生四烯酸 ★）</td>
+<td>Ca²⁺ 依賴，催化三聯體 D99-H48-水</td>
+</tr>
+<tr>
+<td><strong>PLC</strong></td>
+<td>甘油–磷酸之間</td>
+<td><strong>DAG</strong> + 磷酸頭基</td>
+<td>水解 PIP₂ 得 DAG 與 IP₃ ★</td>
+</tr>
+<tr>
+<td><strong>PLD</strong></td>
+<td>磷酸–頭基之間</td>
+<td><strong>PA</strong> + 頭基</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h3 id="s18">表 9：不飽和化與必需脂肪酸</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>酵素</th>
+<th>發生位置</th>
+<th>受質 → 產物</th>
+<th>動物有嗎</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>Δ9 去飽和酶</strong></td>
+<td>內質網</td>
+<td>硬脂酸 → 油酸</td>
+<td>有</td>
+</tr>
+<tr>
+<td><strong>Δ12、Δ15 去飽和酶</strong></td>
+<td>植物</td>
+<td>油酸 → 亞麻油酸 → α-次亞麻油酸</td>
+<td><strong>沒有</strong> → 必需脂肪酸</td>
+</tr>
+<tr>
+<td><strong>Δ6、Δ5 去飽和酶 + 延長酶</strong></td>
+<td>哺乳類</td>
+<td>亞麻油酸 → 花生四烯酸；次亞麻油酸 → EPA → DHA</td>
+<td>有</td>
+</tr>
+<tr>
+<td>DHA 最後一步</td>
+<td><strong>過氧化體</strong></td>
+<td>24:6 經 β-氧化縮成 22:6</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>電子流：NADH → cyt b₅ 還原酶（FAD）→ cyt b₅ → 去飽和酶 → O₂ → 2 H₂O。</li>
+</ul>
+<hr/>
+<h3 id="s19">表 10：醚脂家族</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>脂質</th>
+<th>sn-1</th>
+<th>sn-2</th>
+<th>頭基</th>
+<th>關鍵酵素/特徵</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>一般甘油磷脂</td>
+<td>酯鍵</td>
+<td>酯鍵</td>
+<td>多種</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>烷基醚磷脂</strong></td>
+<td>烷基醚（–O–CH₂–CH₂–R）</td>
+<td>酯鍵</td>
+<td>多種</td>
+<td><strong>1-烷基DHAP 合酶</strong>（長鏈醇取代醯基），在 <strong>DHAP 階段</strong>形成；NADPH 還原</td>
+</tr>
+<tr>
+<td><strong>縮醛磷脂</strong></td>
+<td>烯基醚（–O–CH=CH–R）</td>
+<td>酯鍵</td>
+<td>常為乙醇胺</td>
+<td><strong>Δ¹-烷基去飽和酶</strong>（O₂、NADH），作用於已有頭基的烷基醚 PE</td>
+</tr>
+<tr>
+<td><strong>PAF</strong></td>
+<td>烷基醚</td>
+<td><strong>乙醯基</strong></td>
+<td>膽鹼</td>
+<td>乙醯基轉移酶（乙醯CoA）</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h3 id="s20">表 11：鞘脂與糖鞘脂的供體</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>步驟</th>
+<th>發生位置</th>
+<th>關鍵酵素/供體</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>棕櫚醯CoA + 絲胺酸 → 3-酮鞘氨醇</td>
+<td>內質網細胞質面</td>
+<td>合酶（放出 CO₂）；★ 絲胺酸棕櫚醯轉移酶，限速</td>
+</tr>
+<tr>
+<td>3-酮鞘氨醇 → 鞘氨醇</td>
+<td>內質網</td>
+<td>還原酶（NADPH）</td>
+</tr>
+<tr>
+<td>鞘氨醇 → 神經醯胺</td>
+<td>內質網</td>
+<td>醯基轉移酶（脂醯CoA）</td>
+</tr>
+<tr>
+<td>神經醯胺 → 鞘磷脂</td>
+<td>高基氏體</td>
+<td>供體是 <strong>PC</strong>，副產物 <strong>DAG</strong></td>
+</tr>
+<tr>
+<td>神經醯胺 → 腦苷脂</td>
+<td>高基氏體</td>
+<td>供體是 <strong>UDP-葡萄糖/UDP-半乳糖</strong></td>
+</tr>
+<tr>
+<td>加唾液酸（GM₃…）</td>
+<td>高基氏體腔</td>
+<td>供體是 <strong>CMP-Sia</strong></td>
+</tr>
+<tr>
+<td>加硫酸基</td>
+<td>高基氏體</td>
+<td>供體是 <strong>PAPS</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h3 id="s21">表 12：溶小體儲積症（缺陷酵素 → 堆積物）</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>疾病</th>
+<th>缺陷酵素</th>
+<th>堆積物</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>GM₁ 神經節苷脂症</td>
+<td>β-半乳糖苷酶</td>
+<td>GM₁</td>
+</tr>
+<tr>
+<td>Tay–Sachs</td>
+<td>己糖胺酶 A</td>
+<td>GM₂</td>
+</tr>
+<tr>
+<td>Sandhoff</td>
+<td>己糖胺酶 A 與 B</td>
+<td>GM₂ 與球苷脂（講義表寫 GM₁，應為 GM₂）</td>
+</tr>
+<tr>
+<td>Fabry</td>
+<td>α-半乳糖苷酶 A</td>
+<td>三己糖神經醯胺</td>
+</tr>
+<tr>
+<td>Gaucher</td>
+<td>β-葡萄糖苷酶</td>
+<td>葡萄糖腦苷脂</td>
+</tr>
+<tr>
+<td>Niemann–Pick A/B</td>
+<td>鞘磷脂酶</td>
+<td>鞘磷脂</td>
+</tr>
+<tr>
+<td>Krabbe</td>
+<td>β-半乳糖苷酶（半乳糖腦苷脂特異）</td>
+<td>半乳糖腦苷脂</td>
+</tr>
+<tr>
+<td>異染性腦白質失養症</td>
+<td>芳基硫酸酯酶 A</td>
+<td>3-硫酸半乳糖腦苷脂</td>
+</tr>
+<tr>
+<td>Farber</td>
+<td>神經醯胺酶</td>
+<td>神經醯胺</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<section class="trapbox"><h3 class="trap" id="s22">考前最容易混淆的 6 組</h3>
+<ol>
+<li><strong>PKA vs AMPK</strong>：兩者都磷酸化並抑制 ACC，但 PKA 促進脂解，AMPK 抑制脂解與再酯化。</li>
+<li><strong>PEPCK 的組織差異</strong>：糖皮質素抑制脂肪組織、活化肝臟；TZD 活化脂肪組織。</li>
+<li><strong>策略 1 vs 策略 2</strong>：看 CDP 接在誰身上（DAG 或頭基）。</li>
+<li><strong>PS 的來源</strong>：細菌/酵母由 CDP-DAG + 絲胺酸，哺乳類靠頭基交換（PSS1/2）。</li>
+<li><strong>PLC vs PLD</strong>：PLC 產生 DAG，PLD 產生 PA。</li>
+<li><strong>氧化 vs 合成</strong>：L 型 vs D 型羥基、FAD/NAD⁺ vs NADPH、CoA vs ACP。</li>
+</ol>
+</section></main></div></body></html>

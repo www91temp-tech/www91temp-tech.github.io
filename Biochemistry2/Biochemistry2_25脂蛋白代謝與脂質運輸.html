@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>脂蛋白代謝與脂質運輸</title><style>
+:root{color-scheme:light dark;--bg:#f5f6f8;--card:#fff;--fg:#1f2933;--mute:#627083;--line:#d9dee6;--acc:#1d4ed8;--term:#fff3a3;--exam:#ffd9d6;--examl:#d92d20;--gist:#e3f4e8;--gistl:#16844a;--crit:#7a22c9;--th:#e8eefc}
+@media(prefers-color-scheme:dark){:root{--bg:#12151b;--card:#1b2029;--fg:#e6e9ef;--mute:#9aa6b8;--line:#343c49;--acc:#8ab4ff;--term:#5c4d00;--exam:#57201d;--examl:#ff8a80;--gist:#163826;--gistl:#5fd394;--crit:#d6a4ff;--th:#27324a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.85 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:1240px;margin:auto;padding:24px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px}
+nav{position:sticky;top:12px;align-self:start;max-height:95vh;overflow:auto;font-size:14px;line-height:1.5}
+nav a{display:block;padding:4px 8px;color:var(--fg);text-decoration:none}nav a.h3{padding-left:22px;color:var(--mute)}nav a.t{color:var(--examl);font-weight:700}
+main{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:32px;overflow-wrap:anywhere}
+h1{margin:0 0 12px;font-size:30px;line-height:1.35}h2{border-bottom:3px solid var(--acc);padding-bottom:6px;margin-top:44px}h3{border-left:5px solid var(--acc);padding-left:10px;margin-top:32px}
+h4{display:inline-block;background:var(--acc);color:var(--card);border-radius:6px;padding:1px 14px;margin:28px 0 4px}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+strong{background:linear-gradient(transparent 55%,var(--term) 55%);padding:0 2px}
+.exam{background:var(--exam);border-bottom:2px solid var(--examl);padding:1px 4px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.exam::before{content:"★ ";color:var(--examl);font-weight:700}
+.gist{display:block;background:var(--gist);border-left:5px solid var(--gistl);padding:8px 14px;border-radius:6px;margin:6px 0}
+.crit{color:var(--crit);font-weight:700}
+.trapbox{border:2px solid var(--examl);border-radius:10px;padding:0 18px 12px;margin:28px 0}.trapbox>h2,.trapbox>h3{color:var(--examl);border-color:var(--examl)}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;min-width:6em}th{background:var(--th)}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0}
+@media(max-width:860px){.wrap{display:block;padding:8px}nav{position:static;max-height:220px;border:1px solid var(--line);border-radius:8px;margin-bottom:10px}main{padding:16px}}
+@media print{nav{display:none}.wrap{display:block;padding:0}main{border:0;padding:0}}
+</style></head><body><div class="wrap"><nav><a class="h2" href="#s0">第一部分：章節鳥瞰圖</a><a class="h2" href="#s1">第二部分：跨頁核心觀念整合</a><a class="h3" href="#s2">① 脂蛋白「身分」如何決定命運（P3–6、9–10）</a><a class="h3" href="#s3">② 乳糜微粒/VLDL 的完整代謝鏈（P8–14）</a><a class="h3" href="#s4">③ LPL 活性調控（P11–13、32）</a><a class="h3" href="#s5">④ LDL 清除與 FH 的三種缺陷（P15–16）</a><a class="h3" href="#s6">⑤ 逆向膽固醇運輸（RCT）全流程（P17–23）</a><a class="h3" href="#s7">⑥ CETP 如何改變脂蛋白膽固醇分布（P23）</a><a class="h3" href="#s8">⑦ 肝臟 VLDL 組裝到分泌的兩階段（P24–27）</a><a class="h3" href="#s9">⑧ 脂肪肝的成因：TAG 生成與輸出失衡（P27–29）</a><a class="h3" href="#s10">⑨ 脂肪組織「儲存 vs. 釋放」的荷爾蒙開關（P30–35）</a><a class="h3" href="#s11">⑩ BAT 產熱的因果鏈（P36–38）</a><a class="h3 t" href="#s12">考試提示</a><a class="h2" href="#s13">生化關鍵對照表</a><a class="h3 t" href="#s14">表 1：三種容易混淆的脂酶</a><a class="h3" href="#s15">表 2：三種脂解酶的先後順序（P35）</a><a class="h3" href="#s16">表 3：脂蛋白相關受體/轉運蛋白</a><a class="h3" href="#s17">表 4：FH 三種突變</a><a class="h3" href="#s18">表 5：載脂蛋白的功能與來源</a><a class="h3" href="#s19">表 6：VLDL 肝臟分泌的促進與抑制</a><a class="h3" href="#s20">表 7：脂肪組織的儲存與釋放</a><a class="h3" href="#s21">表 8：兩種脂肪肝</a><a class="h3" href="#s22">表 9：UCP1 與 ATP 合成酶</a><a class="h3" href="#s23">表 10：三種脂肪細胞</a><a class="h3 t" href="#s24">最易混淆的三組</a></nav><main><h1>脂蛋白代謝與脂質運輸</h1>
+<div class="legend"><span class="exam">考點與提醒</span><span class="gist" style="margin:0">本頁精華</span><strong>關鍵名詞</strong><span class="crit">限速／抑制／缺陷</span><span style="color:var(--examl)">紅框：易混淆與考前整理</span></div>
+
+<h2 id="s0">第一部分：章節鳥瞰圖</h2>
+<div class="tw"><table>
+<thead><tr>
+<th>頁數</th>
+<th>大主題</th>
+<th>重點</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>P1–2</td>
+<td>前言與生醫重要性</td>
+<td>脂質不溶於水，須組成脂蛋白運輸；與脂毒性、NAFLD、動脈硬化相關</td>
+</tr>
+<tr>
+<td>P3–6</td>
+<td>脂蛋白的結構與分類</td>
+<td>四大脂質組成、核心（TAG/CE）與表面單層（PL/C）、五類脂蛋白、載脂蛋白三大功能</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>游離脂肪酸（FFA）運輸</td>
+<td>與白蛋白結合、FABP 帶入細胞後的去向</td>
+</tr>
+<tr>
+<td>P8–14</td>
+<td>TAG 運輸：乳糜微粒與 VLDL</td>
+<td>來源與分泌路徑、成熟、LPL 水解、殘餘物由肝臟攝取</td>
+</tr>
+<tr>
+<td>P15–16</td>
+<td>LDL 代謝</td>
+<td>LDL 受體路徑、家族性高膽固醇血症、PCSK9 與其抑制劑</td>
+</tr>
+<tr>
+<td>P17–23</td>
+<td>HDL 與逆向膽固醇運輸</td>
+<td>合成、LCAT、SR-B1、ABCA1/ABCG1、肝脂酶、CETP</td>
+</tr>
+<tr>
+<td>P24–27</td>
+<td>肝臟 VLDL 形成與調控</td>
+<td>ER 組裝、Golgi 脂化、分泌的飲食與荷爾蒙調控</td>
+</tr>
+<tr>
+<td>P28–29</td>
+<td>臨床：脂肪肝</td>
+<td>NAFLD（脂質合成與輸出失衡）、酒精性脂肪肝</td>
+</tr>
+<tr>
+<td>P30–35</td>
+<td>脂肪組織儲存與脂解調控</td>
+<td>G3P 與酯化、HSL 的荷爾蒙調控、perilipin/ATGL</td>
+</tr>
+<tr>
+<td>P36–38</td>
+<td>棕色脂肪與產熱</td>
+<td>BAT 特徵、UCP1 機轉、正腎上腺素調控</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="s1">第二部分：跨頁核心觀念整合</h2>
+<h3 id="s2">① 脂蛋白「身分」如何決定命運（P3–6、9–10）</h3>
+<ul>
+<li>核心為 TAG/CE，表面為 PL/C 單層，載脂蛋白決定其功能。</li>
+<li>apo B 為整合型，不可移除；apo C、E 為表面型，可在脂蛋白間轉移。</li>
+<li>新生 CM 與 VLDL 只帶少量 C、E，須在血中向 HDL 取得，才算成熟。</li>
+<li>載脂蛋白三功能：結構（B-48/B-100）、輔因子（C-II 活化 LPL）、配體（B-100/E 結合受體）。</li>
+</ul>
+<h3 id="s3">② 乳糜微粒/VLDL 的完整代謝鏈（P8–14）</h3>
+<ul>
+<li>CM 由腸道細胞以胞吐釋出，經淋巴進入胸管；VLDL 由肝分泌，經狄氏腔進入肝竇。</li>
+<li>成熟後以 apo C-II 活化微血管壁上的 LPL，水解 TAG 產生 FFA 與甘油。</li>
+<li>LPL 由脂肪細胞/肌細胞合成，經 GPIHBP1 運送並錨定於內皮細胞表面。</li>
+<li>水解後形成殘餘物（CM remnant、IDL），經 apo E 與肝脂酶協助被肝臟攝取。</li>
+<li>部分 IDL 經肝脂酶失去 TAG 與 apo E，變成富含 CE 的 LDL。</li>
+</ul>
+<h3 id="s4">③ LPL 活性調控（P11–13、32）</h3>
+<ul>
+<li>LPL 靠帶負電的硫酸乙醯肝素（HSPG）錨定內皮，肝素可競爭取代而使其釋出。</li>
+<li>活化者：apo C-II、胰島素；抑制者：ANGPTL3/4/8、apo C-I、C-III。</li>
+<li>進食後胰島素提升脂肪組織 LPL，使 TAG 被拆解後存入脂肪細胞。</li>
+</ul>
+<h3 id="s5">④ LDL 清除與 FH 的三種缺陷（P15–16）</h3>
+<ul>
+<li>正常：apo B-100 結合 LDLR，內吞入內體，低 pH 使 LDL 解離，受體回收，溶酶體水解 CE 釋出膽固醇。</li>
+<li>LDLR 突變：受體<span class="crit">缺陷</span>。APOB 突變：配體無法結合。PCSK9 功能增強：LDLR 被導向降解。</li>
+<li>三者皆使 LDL 清除下降、LDL-C 上升，增加動脈粥狀硬化風險。</li>
+<li>PCSK9 單株抗體可阻止 LDLR 降解，增加其回收與 LDL 攝取。</li>
+</ul>
+<h3 id="s6">⑤ 逆向膽固醇運輸（RCT）全流程（P17–23）</h3>
+<ul>
+<li>周邊細胞經 ABCA1（耗 ATP）將膽固醇與 PL 送給無脂 apo A-I，形成盤狀 HDL。</li>
+<li>ABCG1 與 SR-B1 將膽固醇送至成熟 HDL。</li>
+<li>apo A-I 活化 LCAT，將膽固醇酯化為 CE，盤狀 HDL 轉為球狀 HDL3，再成為 HDL2。</li>
+<li>肝臟經 SR-B1 選擇性攝取 HDL 的 CE（不內吞整顆粒子），膽固醇可轉為膽汁酸排出。</li>
+<li>肝脂酶水解 HDL2 的 TAG/PL 使其轉回 HDL3，完成再生循環。</li>
+</ul>
+<h3 id="s7">⑥ CETP 如何改變脂蛋白膽固醇分布（P23）</h3>
+<ul>
+<li>CETP 在 HDL 與 VLDL/LDL 間交換 CE 與 TG。</li>
+<li>CE 由 HDL 轉給 VLDL/LDL,TG 反向轉入 HDL，使 HDL 的 CE 下降。</li>
+<li>抑制 CETP（如 obicetrapib）使 HDL 的 CE 上升、VLDL/LDL 的 CE 下降，被視為潛在抗動脈硬化策略。</li>
+</ul>
+<h3 id="s8">⑦ 肝臟 VLDL 組裝到分泌的兩階段（P24–27）</h3>
+<ul>
+<li>第一階段：apo B-100 在 ER 合成，MTP 協助 TG 轉入 ER 腔，形成 VLDL2。</li>
+<li>第二階段：VLDL2 經 COPII 囊泡到 Golgi，與 TG-rich 顆粒融合成 VLDL1（此顆粒需 ARF-1 活化 PLD 產生 PA）。</li>
+<li>多數分泌的是 VLDL1，進入血液後向 HDL 取得 C、E 而成熟。</li>
+<li>胰島素抑制 apo B-100 合成與 VLDL2 融合，使 VLDL 分泌減少。</li>
+</ul>
+<h3 id="s9">⑧ 脂肪肝的成因：TAG 生成與輸出失衡（P27–29）</h3>
+<ul>
+<li>促進 VLDL 分泌的情況：進食狀態、高糖（蔗糖/果糖）飲食使脂質新生增加、血中 FFA 高、攝取乙醇。</li>
+<li>NAFLD：胰島素阻抗使脂肪酸流入與新生合成增加，脂肪酸氧化下降；若<span class="crit">缺乏</span>膽鹼，VLDL 的 TG 輸出也下降，脂質<span class="crit">堆積</span>。</li>
+<li>酒精性：乙醇代謝使 NADH/NAD⁺ 升高，抑制脂肪酸氧化，脂肪<span class="crit">堆積</span>。</li>
+<li>酒精性脂肪肝為 ALD 的第一階段，最終可進展為肝硬化。</li>
+</ul>
+<h3 id="s10">⑨ 脂肪組織「儲存 vs. 釋放」的荷爾蒙開關（P30–35）</h3>
+<ul>
+<li>儲存：胰島素促進 GLUT4 攝取葡萄糖，提供 G3P（來自糖解）與 NADPH（來自 PPP）。</li>
+<li>脂肪細胞甘油激酶活性低，甘油無法再利用，因此 G3P 須由葡萄糖供應。</li>
+<li>胰島素還降低 cAMP、抑制 PKA 對 HSL 與 perilipin 的磷酸化，並增加 LPL，雙重抑制脂解。</li>
+<li>脂解：腎上腺素/正腎上腺素、ACTH、TSH、升糖素活化腺苷酸環化酶，使 cAMP 升高，PKA 磷酸化 HSL，糖皮質素與甲狀腺素有助其發揮最佳效果。</li>
+<li>禁食時 perilipin 被磷酸化，釋出 CGI-58 活化 ATGL;ATGL、HSL、MGL 依序水解 TG、DG、MG。</li>
+<li>抗脂解物質：胰島素、PGE1、菸鹼酸。</li>
+</ul>
+<h3 id="s11">⑩ BAT 產熱的因果鏈（P36–38）</h3>
+<ul>
+<li>正腎上腺素使 cAMP 升高，活化 HSL，產生 FFA。</li>
+<li>FFA 進入粒線體 β 氧化，產生還原當量，驅動呼吸鏈將質子泵至膜間腔。</li>
+<li>FFA 同時活化 UCP1，質子經 UCP1 回流而不經 ATP 合成酶，能量以熱釋出。</li>
+<li>嘌呤核苷酸會抑制 UCP1。</li>
+</ul>
+<hr/>
+<section class="trapbox"><h3 class="trap" id="s12">考試提示</h3>
+<p><strong>最常出題的整合題</strong>：①、②（apo C-II/LPL/殘餘物）、④（FH 三種突變）、⑤（RCT 各蛋白的角色）、⑧（脂肪肝成因）、⑨（胰島素與腎上腺素對脂解的相反調控）。</p>
+</section><hr/>
+<p><em></em></p>
+<h4>第 2 頁</h4>
+<p>生醫重要性：脂質運輸與代謝疾病<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：非極性脂質（TAG、膽固醇酯）與兩親性脂質（磷脂、膽固醇）及蛋白質結合，形成可溶於血漿的脂蛋白。脂質代謝失衡會導致糖尿病、肥胖、NAFLD、動脈硬化等疾病。</span></li>
+<li>圖解碼：左圖為脂蛋白剖面（核心 TG/CE、表面單層 PL/游離膽固醇/載脂蛋白）；右圖四宮格為脂毒性相關疾病。<span class="exam">考點：脂質堆積造成氧化/ER 壓力與發炎，是這四種疾病的共同機轉。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 3 頁</h4>
+<p>脂蛋白是血漿脂質的運輸形式<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：血漿脂質包含四大類：TAG 16%、磷脂 30%、膽固醇 14%、膽固醇酯 36%。脂蛋白核心為非極性脂質，表面為兩親性單層。</span></li>
+<li>圖解碼：Fig 25-1 為脂蛋白通用結構。<span class="exam">考點：核心（TAG/CE）與表面單層（PL/游離膽固醇）的分佈，apo B 為整合型、apo C 為周邊型。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 4 頁</h4>
+<p>脂蛋白的分類<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：乳糜微粒（CM）來自腸道吸收的 TAG;VLDL 由肝臟輸出 TAG 與 CE;LDL 是 VLDL 代謝的終產物；HDL 負責膽固醇運輸，並參與 VLDL 與 CM 的代謝。</span></li>
+<li>圖解碼：左圖以圓餅圖比較各脂蛋白組成，從 CM 到 HDL 密度遞增、TAG 比例遞減、蛋白質比例遞增。右圖為電泳，遷移率由慢到快依序為 CM（留在原點）、β（LDL）、pre-β（VLDL）、α（HDL）。<span class="exam">考點：密度與電泳位置對應。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 5 頁</h4>
+<p>脂蛋白的結構<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：核心由 TAG 與 CE 組成；表面為單層 PL 與膽固醇；載脂蛋白嵌入或附著於表面。</span></li>
+<li>圖解碼：與 P3 同一張圖。<span class="exam">考點：此為「單層」而非雙層。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 6 頁</h4>
+<p>載脂蛋白的分佈決定脂蛋白特性<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：載脂蛋白有三種功能：結構（如 B-48、B-100）、酵素輔因子（C-II 活化 LPL）、受體配體（B-100 與 E 結合 LDL 受體）。apo B 為整合型不可移除，apo C 與 E 可在脂蛋白間轉移。</span></li>
+<li>圖解碼：下方示意圖比較各脂蛋白的 apo 組成。CM 含 B-48（腸道來源）、VLDL/IDL/LDL 含 B-100（肝臟來源）、LDL 只剩 B-100、HDL 含 A-I。<span class="exam">考點：B-48 與 B-100 的來源不同。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 7 頁</h4>
+<p>游離脂肪酸（FFA）被快速代謝<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：FFA（又稱 NEFA）在血中與白蛋白結合運送。TAG 無法直接穿越細胞膜，須由 LPL（由 apo C-II 活化）水解成 FA 後，經膜轉運蛋白進入細胞，再由 FABP 帶入細胞內。</span></li>
+<li>圖解碼：FA 經 acyl-CoA synthase 活化成 FA-CoA 後有三種去向：β 氧化、合成 TG、合成磷脂/鞘脂/膽固醇酯。<span class="exam">關鍵點：LPL 水解 TG 是第一步，acyl-CoA synthase 活化是進入代謝的關鍵。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 8 頁</h4>
+<p>TAG 運輸：CM 與 VLDL 的分泌路徑<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：腸道細胞（enterocyte）將 CM 以胞吐方式釋出，經淋巴進入胸管，再進入血液。肝細胞將 VLDL 分泌至狄氏腔，再經內皮窗孔進入肝竇。</span></li>
+<li>圖解碼：左圖 CM 經 RER、SER、Golgi 後胞吐至淋巴管；右圖 VLDL 經 Golgi 後穿過 fenestra 進入血竇。<span class="exam">考點：CM 走淋巴，VLDL 直接進入血液。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 9 頁</h4>
+<p>乳糜微粒的代謝命運<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：新生 CM 只帶 B-48 與少量 C、E，進入血液後向 HDL 取得 apo C 與 E 而成熟。成熟 CM 以 C-II 活化 LPL，水解 TAG 成 FFA 與甘油，形成 CM remnant，經 apo E 被肝臟攝取。</span></li>
+<li>圖解碼：重點箭頭是 HDL 提供 C、E 給 CM（成熟），以及 remnant 經 apo E 與 LRP/LDLR 進入肝臟。<span class="exam">考點：apo C-II 活化 LPL;remnant 由 apo E 介導攝取；CM 只帶 B-48，不被 LDL 受體以 B-100 辨識。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 10 頁</h4>
+<p>VLDL 的代謝命運<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：新生 VLDL（B-100）向 HDL 取得 C、E 成熟，經 LPL 水解 TAG 後變為 IDL（VLDL remnant）。IDL 一部分由肝臟攝取，一部分經肝脂酶失去 TAG 與 apo E，轉為富含 CE 的 LDL，僅保留 B-100。</span></li>
+<li>圖解碼：VLDL → IDL → LDL 的序列轉變，右下圖顯示肝脂酶使 TAG 下降、失去 apo E。<span class="exam">考點：LDL 的 B-100 是 LDL 受體的配體，是脂蛋白代謝的最終階段。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 11 頁</h4>
+<p>LPL 的錨定與肝素效應<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：LPL 位於微血管壁，以帶負電的硫酸乙醯肝素蛋白聚醣（HSPG）錨定於內皮。肝素結構與其相似，可競爭性取代 LPL，使其釋放入血。</span></li>
+<li>圖解碼：圖示 LPL 由肌肉/脂肪細胞合成後，經 HSPG 轉運到內皮表面，CM 與 VLDL 在此被水解。<span class="exam">考點：注射肝素會使血中 LPL 活性升高（用於檢測 LPL）。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 12 頁</h4>
+<p>LPL 的運送與調控分子<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：LPL 由脂肪細胞與肌細胞合成；GPIHBP1 負責將其運送並錨定到內皮細胞的管腔面；apo C-II 活化 LPL,ANGPTL 家族則抑制其活性。</span></li>
+<li>圖解碼：圖示 LPL 從實質細胞經內皮下腔，被 GPIHBP1 轉到管腔面，CM/VLDL 在此被水解。關鍵調控：apo C-II（+）、ANGPTL3/4/8（−）。<span class="exam">考點：GPIHBP1 缺陷會導致 LPL 無法到達管腔，造成高三酸甘油酯血症。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 13 頁</h4>
+<p>LPL 活性的調控因子<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：活化 LPL 的因子包括 apo C-II、胰島素、甲狀腺素、瘦素等；抑制因子包括 ANGPTL3/4/8、apo C-I、apo C-III、腎上腺素等。</span></li>
+<li>圖解碼：左圖用「+」「−」兩側比較。<span class="exam">考點重點為 apo C-II 與胰島素（促進）對 apo C-I、C-III 與 ANGPTL（抑制）。右圖：LPL 水解產生的 FFA 在肌肉去氧化產能，在脂肪組織重新合成 TAG 儲存。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 14 頁</h4>
+<p>殘餘物的肝臟攝取與肝脂酶<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：LPL 將 CM 與 VLDL 的 TAG 水解成 remnant，由肝臟攝取。肝脂酶有雙重作用：作為配體協助 remnant 攝取，並水解 remnant 的 TAG 與磷脂。</span></li>
+<li>圖解碼：右圖顯示 remnant 以 apo E 結合 LDLR/LRP1，以及肝脂酶（HL）結合 HSPG，共同促進肝細胞攝取。<span class="exam">考點：肝脂酶同時具有「酵素活性」與「配體功能」。</span></li>
+</ul>
+<hr/>
+<p><em></em></p>
+<h4>第 15 頁</h4>
+<p>LDL 經由 LDL 受體代謝與家族性高膽固醇血症（FH）<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：LDL 的 apo B-100 結合 LDLR 後被內吞，內體低 pH 使 LDL 解離、受體回收，LDL 在溶酶體中被水解 CE 並釋出游離膽固醇。FH 由 LDLR、APOB、PCSK9 基因突變引起，造成 LDL 清除下降、血中 LDL-C 上升。</span></li>
+<li>圖解碼：下圖並列三種突變：LDLR 突變（受體<span class="crit">缺陷</span>）、APOB 突變（配體結合<span class="crit">缺陷</span>）、PCSK9 突變（LDLR 降解增加）。<span class="exam">考點：三種突變殊途同歸，都使 LDL 清除下降，增加動脈粥狀硬化風險。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 16 頁</h4>
+<p>PCSK9 機轉與抑制劑<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：分泌型 PCSK9 結合肝細胞表面的 LDLR，使 PCSK9-LDLR-LDL 複合物進入溶酶體降解，導致受體無法回收。PCSK9 單株抗體結合 PCSK9，阻止 LDLR 降解，使更多 LDLR 回到細胞表面攝取 LDL。</span></li>
+<li>圖解碼：左圖比較「無 PCSK9」（LDLR 回收）與「有 PCSK9」（LDLR 連同 LDL 一起被降解）；右圖為抗體阻斷 PCSK9。<span class="exam">考點：PCSK9 抑制劑藉由保留 LDLR 來降低血中 LDL-C。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 17 頁</h4>
+<p>HDL 參與 TAG 與膽固醇代謝<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：HDL 由肝臟與腸道合成並分泌；apo C 與 E 由肝臟合成，並由肝臟 HDL 轉移到腸道 HDL;apo A-I 是 LCAT 的活化劑。</span></li>
+<li>圖解碼：整張圖為 HDL 循環：盤狀 HDL 由肝與腸分泌，吸收組織膽固醇（經 ABCA1、ABCG1、SR-B1），經 LCAT 酯化後成為 HDL3，再成為 HDL2，最後肝臟以 SR-B1 攝取 CE。關鍵酵素為 LCAT（由 apo A-I 活化），肝脂酶與內皮脂酶負責 HDL 重塑。<span class="exam">考點：HDL 循環中 LCAT 是關鍵酵素。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 18 頁</h4>
+<p>LCAT 反應與 HDL 成熟<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：LCAT 將磷脂醯膽鹼（卵磷脂）C2 位的脂肪醯基轉移給游離膽固醇，產生膽固醇酯與溶血卵磷脂。膽固醇酯移入核心，使 HDL 由盤狀變為球狀。</span></li>
+<li>圖解碼：左圖為 LCAT 的化學反應（PC + 膽固醇 → CE + lysolecithin）；右圖為盤狀 HDL（PC、膽固醇雙層）經 LCAT 變成球狀 HDL（內有 CE、TG 核心）。<span class="exam">考點：酯化後的 CE 非極性，被推入核心，促成球形。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 19 頁</h4>
+<p>SR-B1 與逆向膽固醇運輸<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：SR-B1 是 HDL 受體，具雙重角色：（1）膽固醇外流：協助周邊細胞的游離膽固醇轉給成熟 HDL，再由 LCAT 酯化；（2）選擇性攝取：肝細胞攝取 HDL 的 CE，而不內吞整顆 HDL。</span></li>
+<li>圖解碼：左圖顯示周邊細胞外流、肝細胞攝取兩端的 SR-BI。<span class="exam">考點：HDL 被「選擇性攝取」CE 後顆粒仍留在血中，可再循環（HDL remodeling），這與 LDL 受體的整顆內吞不同。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 20 頁</h4>
+<p>ABCA1 與 ABCG1<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：逆向膽固醇運輸的第二個重要機制是 ATP 結合匣轉運蛋白 ABCA1 與 ABCG1，把細胞內膽固醇送出。</span></li>
+<li>圖解碼：沿用 HDL 循環圖，框出 ABCA1 與 ABCG1 在周邊組織的位置。<span class="exam">考點：ABCA1 先將膽固醇與 PL 給無脂 apo A-I(preβ-HDL)，ABCG1 則給較成熟的 HDL。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 21 頁</h4>
+<p>ABCA1 與 ABCG1 的結構與功能<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：ABCA1 與 ABCG1 均耗 ATP 驅動膽固醇外流。ABCA1 輸出膽固醇與磷脂給無脂 apo A-I 形成盤狀 HDL;ABCG1 輸出膽固醇給 HDL，再經 LCAT 成為球狀 HDL。</span></li>
+<li>圖解碼：圖中肝臟分泌無脂 apo A-I，經 ABCA1 取得脂質成為盤狀 HDL，再經 LCAT 變球狀。<span class="exam">考點（圖中註記）：ABCA1 缺陷導致 Tangier 病（家族性 HDL 缺乏）。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 22 頁</h4>
+<p>肝脂酶與 HDL 再生<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：肝脂酶（HL）水解 HDL 的 TAG 與磷脂，使 HDL2 轉為 HDL3，促進 HDL 再生以持續逆向膽固醇運輸。</span></li>
+<li>圖解碼：左圖顯示 HDL2 與肝細胞膜上 HL、SR 作用：選擇性攝取 CE，同時 TAG/PL 被水解產生 FFA，剩下的小顆粒 HDL3 重新循環並攜帶 apo A-I。<span class="exam">考點：HL 在 HDL 的角色是「HDL2 → HDL3」。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 23 頁</h4>
+<p>CETP 與其抑制劑<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：CETP 在血漿脂蛋白間交換 CE 與 TG，使 HDL 的 CE 轉給 VLDL/LDL,TG 則轉入 HDL。降低 CETP 會促進 HDL 增加。Obicetrapib 是選擇性 CETP 抑制劑，為潛在抗動脈硬化藥物。</span></li>
+<li>圖解碼：粗箭頭為 CETP 在 HDL 與 TRL/LDL 間的雙向交換（HDL 的 CE ↔ VLDL/LDL 的 TG）。右下圖顯示抑制 CETP 後，HDL 的 CE 上升、VLDL/LDL 的 CE 下降。<span class="exam">考點：CETP 抑制 → HDL-C 上升、LDL-C 下降。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 24 頁</h4>
+<p>肝臟 VLDL 形成：第一階段（ER）<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：VLDL 在肝臟由 TG、膽固醇與載脂蛋白組裝。組裝需要 apo B-100 的合成與 ER 腔內的 TG 來源，MTP（微粒體三酸甘油酯轉移蛋白）協助 TG 轉入 ER 腔，形成含 apo B 的 VLDL2 顆粒。</span></li>
+<li>圖解碼：<span class="exam">關鍵是 MTP + ApoB100 + TG → VLDL2（ER 腔內）；胰島素在上游抑制 apo B-100 合成（多核糖體處的 ⊖ 符號）。考點：MTP 是 VLDL 組裝的關鍵蛋白，apo B-100 未能與脂質結合時會被降解。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 25 頁</h4>
+<p>肝臟 VLDL 形成：第二階段（Golgi）<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：VLDL2 以 COPII 囊泡運至 Golgi，與 TG-rich 顆粒融合形成 VLDL1。TG-rich 顆粒的形成需 PLD 水解磷脂產生磷脂酸（PA），而 PLD 由小 GTP 結合蛋白 ARF-1 活化。</span></li>
+<li>圖解碼：右圖鏈條為 ARF-1-GTP → 活化 PLD → PC 轉為 PA → 促進 TG-rich 顆粒形成 → 與 VLDL2 融合成 VLDL1。<span class="exam">考點：此為「大量脂化」步驟，胰島素抑制 VLDL2 與 TG-rich 顆粒融合。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 26 頁</h4>
+<p>VLDL 的分泌與成熟<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：部分 VLDL2 可不經融合直接分泌，但多數離開細胞的是 VLDL1。新生 VLDL 進入循環後，向 HDL 取得 apo C 與 E 成為成熟 VLDL。</span></li>
+<li>圖解碼：紅框處顯示分泌後的最後一步：新生 VLDL +（HDL 提供的 apo C、E）→ 成熟 VLDL。<span class="exam">考點：apo C-II（活化 LPL）與 apo E（受體配體）是在血中才取得，不是肝細胞內合成時就帶上。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 27 頁</h4>
+<p>VLDL 分泌的飲食與荷爾蒙調控<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：肝臟的 TAG 不會大量堆積，必須經 VLDL 輸出。VLDL 分泌增加的情況：進食狀態、高碳水（尤其蔗糖與果糖）飲食、血中 FFA 高、攝取乙醇。胰島素透過抑制 apo B-100 合成，以及抑制 VLDL2 與 TG-rich 顆粒融合，使 VLDL 分泌減少。</span></li>
+<li>圖解碼：圖中兩個紅框的胰島素作用點：ER 前端（抑制 apo B-100 合成）與 Golgi（抑制融合與分泌）。<span class="exam">考點：進食狀態下 VLDL 分泌增加，但胰島素卻抑制 VLDL 分泌，兩者看似矛盾，是因為進食時受質（FFA、碳水）的推力大於胰島素的抑制。</span></li>
+</ul>
+<hr/>
+<p><em></em></p>
+<h4>第 28 頁</h4>
+<p>臨床：TAG 生成與輸出失衡導致脂肪肝<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：肝臟 TAG 的生成與經 VLDL 輸出失衡，就會造成脂肪肝。NAFLD 中，胰島素阻抗使肝臟的脂肪酸流入與脂質新生（de novo lipogenesis）增加，而 VLDL 的 TG 分泌與脂肪酸氧化下降，脂質於是堆積成脂滴。</span></li>
+<li>圖解碼：圖中四個箭頭：①脂肪酸流入↑（脂肪組織脂解與飲食脂肪）、②脂質新生↑（飲食碳水）、③TG 分泌（VLDL）↓、④脂肪酸氧化↓。紅框標出<span class="crit">缺乏</span>膽鹼會使 VLDL 輸出下降。<span class="exam">考點：脂肪肝是「進多、出少、燒少」。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 29 頁</h4>
+<p>臨床：乙醇造成脂肪肝<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：乙醇經 ADH（及 MEOS）氧化成乙醛，再經 ALDH 氧化成乙酸，過程產生大量 NADH，使 NADH/NAD⁺ 比值上升，抑制脂肪酸氧化而造成脂肪堆積。酒精性脂肪肝是酒精性肝病（ALD）的第一階段，最終可進展為肝硬化。</span></li>
+<li>圖解碼：左圖為乙醇 → 乙醛 → 乙酸的兩條氧化途徑（ADH 與 MEOS），重點在 NAD⁺ 被消耗、NADH 累積；紅色抑制線指向右圖的「脂肪酸氧化↓」。<span class="exam">考點：NADH/NAD⁺ 升高是連結乙醇代謝與脂肪肝的關鍵。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 30 頁</h4>
+<p>脂肪組織是 TAG 的主要儲存處<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：脂肪組織中 G3P 的供應調控酯化，HSL 調控脂解。G3P 來自糖解，acyl-CoA 由乙醯-CoA 合成，NADPH 來自戊糖磷酸途徑（PPP）。脂肪組織甘油激酶活性低，脂解釋出的甘油無法再利用，G3P 必須由葡萄糖提供。</span></li>
+<li>圖解碼：右圖為葡萄糖進入脂肪細胞後的三條支路（PPP 供 NADPH、糖解供乙醯-CoA、G3P），三者合成 TG；下方是 LPL 水解血中 TG 供應 FFA。左圖為 HSL 的調控：ACTH、TSH、腎上腺素/正腎上腺素、血管加壓素活化 HSL，胰島素、PGE1、菸鹼酸抑制。講義中的「ACDH」應為 ACTH 的筆誤。<span class="exam">考點：HSL 是脂解的關鍵酵素，葡萄糖是 G3P 的唯一來源。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 31 頁</h4>
+<p>條件一：葡萄糖利用增加使 FFA 釋出減少<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：葡萄糖利用增加時，提供更多 G3P 讓脂肪酸再酯化，促進 TAG 儲存，使淨 FFA 釋出減少。</span></li>
+<li>圖解碼：左下圖為葡萄糖 → G6P → 三條支路（PPP→NADPH、糖解→乙醯-CoA、DHAP→G3P），匯入 fatty acyl-CoA + G3P → TAG 儲存。<span class="exam">考點：高血糖或進食狀態下血中 FFA 下降，飢餓時 G3P 不足則 FFA 外釋。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 32 頁</h4>
+<p>條件二：胰島素的抗脂解作用<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：胰島素有四項作用：促進 GLUT4 轉位以增加葡萄糖攝取；提高 PDH、ACC、GPAT 等脂質合成酵素的活性或表現；降低 cAMP 與 PKA 對 HSL 及 perilipin 的磷酸化，抑制脂解；增加脂肪組織 LPL 活性。</span></li>
+<li>圖解碼：圖中紅色抑制線指向 HSL，同時以 +號促進葡萄糖進入。<span class="exam">考點：胰島素同時「促進儲存」與「抑制釋放」。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 33 頁</h4>
+<p>促脂解荷爾蒙的訊息路徑<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：腎上腺素活化腺苷酸環化酶，使 cAMP 上升，活化 PKA，將 HSL 磷酸化成活性型（HSL a），水解 TG。要達到最佳脂解效果，需要糖皮質素與甲狀腺素同時存在。</span></li>
+<li>圖解碼：主軸為 GTP → 腺苷酸環化酶 → cAMP → PKA → HSL b（無活性）→ HSL a（磷酸化、有活性）。其他箭頭：ACTH、TSH、升糖素、生長激素、甲狀腺素促進；胰島素活化脂酶磷酸酶（去磷酸化）與磷酸二酯酶（分解 cAMP）；甲基黃嘌呤（咖啡因）抑制磷酸二酯酶而使 cAMP 維持；糖皮質素經 cAMP 非依賴路徑作用；FFA 對腺苷酸環化酶有回饋抑制。<span class="exam">考點：cAMP/PKA 磷酸化是脂解的開關。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 34 頁</h4>
+<p>抗脂解作用的機轉<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：胰島素、PGE1 與菸鹼酸抑制脂解。胰島素活化磷酸二酯酶以分解 cAMP，並活化脂酶磷酸酶使 HSL 去磷酸化而失活；PGE1 與菸鹼酸則抑制腺苷酸環化酶。</span></li>
+<li>圖解碼：沿用 P33 的圖，紅框標出三種抗脂解物質的作用位置（腺苷酸環化酶、磷酸二酯酶、脂酶磷酸酶）。<span class="exam">考點：抗脂解的共同結果是 cAMP↓、HSL 去磷酸化。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 35 頁</h4>
+<p>Perilipin 調控 TAG 儲存與脂解的平衡<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：進食狀態下，perilipin 包覆脂滴，並束縛 CGI-58，使 ATGL 無法完全活化。禁食時 PKA 磷酸化 perilipin 與 HSL，釋出 CGI-58 去活化 ATGL;ATGL 水解 TG 為 DG,HSL 水解 DG 為 MG,MGL 再水解 MG 成甘油與 FA。</span></li>
+<li>圖解碼：上半為進食態（脂滴被 perilipin/CGI-58 保護），下半為禁食態，紅框標出磷酸化的 perilipin，圖中編號 1（CGI-58 + ATGL）與 2（磷酸化 HSL）為兩個關鍵步驟。<span class="exam">考點：ATGL 需要 CGI-58 才有完整水解活性，三個酵素依序是 ATGL → HSL → MGL。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 36 頁</h4>
+<p>棕色脂肪組織（BAT）促進產熱<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：BAT 是專門產熱的脂肪組織，血液供應豐富、粒線體含量高，但 ATP 合成酶活性低，代謝重點是氧化葡萄糖與脂肪酸。</span></li>
+<li>圖解碼：比較三種脂肪細胞：棕色（UCP1 陽性、高粒線體密度、多個小脂滴，功能為產熱）、米色/brite（UCP1 陽性、粒線體中等）、白色（UCP1 陰性、粒線體少、單一大脂滴，功能為能量儲存）。紅線標出白色脂肪細胞的三個特徵。<span class="exam">考點：UCP1 是棕色與米色脂肪細胞的標記。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 37 頁</h4>
+<p>UCP1 依賴性產熱<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：UCP1 捕捉長鏈脂肪酸陰離子，並在有可質子化的長鏈脂肪酸存在時，作為脂肪酸依賴性的 H⁺ 載體。</span></li>
+<li>圖解碼：B 圖顯示 UCP1 與 FA 陰離子的循環，C 圖顯示 FA 結合 H⁺ 後，質子被帶過內膜進入基質。<span class="exam">考點：UCP1 的質子漏需要脂肪酸參與。</span></li>
+</ul>
+<p><em></em></p>
+<h4>第 38 頁</h4>
+<p>正腎上腺素調控 BAT 產熱<em></em></p>
+<ul>
+<li><span class="gist">本頁精華：正腎上腺素經 cAMP 活化 HSL，產生 FFA;FFA 氧化後產生還原當量，驅動呼吸鏈將質子泵出基質，同時 FFA 活化 UCP1(thermogenin)，使質子經 UCP1 回流而不經 ATP 合成酶，能量以熱釋出。</span></li>
+<li>圖解碼：左側鏈為正腎上腺素 → cAMP → HSL → TG → FFA → acyl-CoA（經肉鹼運輸進入粒線體）→ β 氧化；兩條熱的箭頭分別來自呼吸鏈與 UCP1。紅色抑制線指出嘌呤核苷酸（如 GDP）抑制 UCP1。<span class="exam">考點：UCP1 使質子梯度「解偶聯」，氧化磷酸化的能量變成熱而不是 ATP。</span></li>
+</ul>
+<hr/>
+<h2 id="s13">生化關鍵對照表</h2>
+<p>講義沒有提到的欄位標為「講義未提」，不另外補充。</p>
+<section class="trapbox"><h3 class="trap" id="s14">表 1：三種容易混淆的脂酶</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>項目</th>
+<th>發生位置</th>
+<th>關鍵酵素/輔助蛋白</th>
+<th>促進條件</th>
+<th>抑制條件</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>LPL</strong> 水解血中 CM/VLDL 的 TAG</td>
+<td>脂肪、肌肉的微血管內皮管腔面，經 GPIHBP1 錨定，以 HSPG 固定</td>
+<td>LPL、GPIHBP1</td>
+<td>apo C-II、胰島素、甲狀腺素、瘦素；肝素可使其從 HSPG 釋出入血</td>
+<td>ANGPTL3/4/8、apo C-I、apo C-III、腎上腺素</td>
+</tr>
+<tr>
+<td><strong>HSL</strong> 水解脂肪細胞內的 TAG/DG</td>
+<td>脂肪細胞胞內脂滴</td>
+<td>HSL（磷酸化為 HSL a 才有活性）</td>
+<td>腎上腺素/正腎上腺素、ACTH、TSH、升糖素（cAMP↑、PKA 磷酸化）；糖皮質素、甲狀腺素輔助</td>
+<td>胰島素、PGE1、菸鹼酸</td>
+</tr>
+<tr>
+<td><strong>肝脂酶（HL）</strong></td>
+<td>肝細胞表面（結合 HSPG）</td>
+<td>HL</td>
+<td>作為配體協助 remnant 攝取</td>
+<td>講義未提</td>
+</tr>
+</tbody>
+</table></div>
+<p>HL 有兩種功能：</p>
+<ul>
+<li>水解 remnant 的 TAG/PL，使 IDL 轉為 LDL。</li>
+<li>水解 HDL2 的 TAG/PL，使其轉為 HDL3。</li>
+</ul>
+</section><h3 id="s15">表 2：三種脂解酶的先後順序（P35）</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>步驟</th>
+<th>酵素</th>
+<th>受質 → 產物</th>
+<th>關鍵調控</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>ATGL</strong></td>
+<td>TG → DG + FA</td>
+<td>需 CGI-58 才有完整活性；進食時 perilipin 束縛 CGI-58</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>HSL</strong></td>
+<td>DG → MG + FA</td>
+<td>PKA 磷酸化後活化</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>MGL</strong></td>
+<td>MG → 甘油 + FA</td>
+<td>講義未提</td>
+</tr>
+</tbody>
+</table></div>
+<p>禁食時 PKA 磷酸化 perilipin，釋出 CGI-58,ATGL 才能全面作用。</p>
+<h3 id="s16">表 3：脂蛋白相關受體/轉運蛋白</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>項目</th>
+<th>發生位置</th>
+<th>配體/關鍵分子</th>
+<th>作用方式</th>
+<th>缺陷/抑制後果</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>LDLR</strong></td>
+<td>肝及肝外組織</td>
+<td>apo B-100、apo E</td>
+<td>整顆 LDL 內吞，內體 pH 低使 LDL 解離，受體回收，溶酶體水解 CE</td>
+<td>LDLR 突變致 FH;PCSK9 增加受體降解</td>
+</tr>
+<tr>
+<td><strong>LRP</strong></td>
+<td>肝細胞</td>
+<td>apo E</td>
+<td>攝取 CM remnant</td>
+<td>講義未提</td>
+</tr>
+<tr>
+<td><strong>SR-B1</strong></td>
+<td>肝（攝取）、周邊細胞（外流）</td>
+<td>HDL</td>
+<td>選擇性攝取 CE，不內吞整顆 HDL；也協助游離膽固醇外流</td>
+<td>講義未提</td>
+</tr>
+<tr>
+<td><strong>ABCA1</strong></td>
+<td>周邊細胞膜</td>
+<td>無脂 apo A-I(preβ-HDL)</td>
+<td>耗 ATP，輸出膽固醇與 PL，形成盤狀 HDL</td>
+<td><span class="crit">缺陷</span>致 Tangier 病（家族性 HDL <span class="crit">缺乏</span>）</td>
+</tr>
+<tr>
+<td><strong>ABCG1</strong></td>
+<td>周邊細胞膜</td>
+<td>較成熟的 HDL</td>
+<td>耗 ATP，輸出膽固醇</td>
+<td>講義未提</td>
+</tr>
+</tbody>
+</table></div>
+<p>LDLR 與 SR-B1 的關鍵差別是 LDLR 整顆內吞，SR-B1 只選擇性取走 CE,HDL 顆粒留在血中。</p>
+<h3 id="s17">表 4：FH 三種突變</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>突變基因</th>
+<th>缺陷環節</th>
+<th>結果</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>LDLR</strong></td>
+<td>受體本身<span class="crit">缺陷</span></td>
+<td>LDL 無法被結合</td>
+</tr>
+<tr>
+<td><strong>APOB</strong></td>
+<td>LDL 的 apo B-100 配體結合<span class="crit">缺陷</span></td>
+<td>LDL 無法被受體辨識</td>
+</tr>
+<tr>
+<td><strong>PCSK9</strong>（功能增強）</td>
+<td>LDLR 降解增加</td>
+<td>受體無法回收</td>
+</tr>
+</tbody>
+</table></div>
+<p>三者都使 LDL 清除下降、LDL-C 上升，動脈粥狀硬化風險增加。PCSK9 單株抗體可阻止 LDLR 降解。</p>
+<h3 id="s18">表 5：載脂蛋白的功能與來源</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>載脂蛋白</th>
+<th>所在脂蛋白</th>
+<th>功能</th>
+<th>特性</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>B-48</strong></td>
+<td>CM</td>
+<td>結構</td>
+<td>腸道來源，整合型</td>
+</tr>
+<tr>
+<td><strong>B-100</strong></td>
+<td>VLDL、IDL、LDL</td>
+<td>結構；LDLR 配體</td>
+<td>肝臟來源，整合型，不可移除</td>
+</tr>
+<tr>
+<td><strong>C-II</strong></td>
+<td>CM、VLDL、HDL</td>
+<td>活化 LPL</td>
+<td>周邊型，血中由 HDL 取得</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>CM、VLDL、IDL、HDL</td>
+<td>配體（LDLR、LRP），促進 remnant 肝攝取</td>
+<td>周邊型，可轉移；LDL 已失去</td>
+</tr>
+<tr>
+<td><strong>A-I</strong></td>
+<td>CM、HDL</td>
+<td>活化 LCAT</td>
+<td>無脂 A-I 是 ABCA1 的受體</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s19">表 6：VLDL 肝臟分泌的促進與抑制</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>項目</th>
+<th>發生位置</th>
+<th>關鍵分子</th>
+<th>促進條件</th>
+<th>抑制條件</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>ER 階段</strong>（形成 VLDL2）</td>
+<td>肝細胞 ER 腔</td>
+<td>apo B-100、MTP</td>
+<td>進食狀態、高碳水（蔗糖/果糖）飲食、血中 FFA 高、乙醇</td>
+<td>胰島素抑制 apo B-100 合成</td>
+</tr>
+<tr>
+<td><strong>Golgi 階段</strong>（VLDL2 → VLDL1）</td>
+<td>Golgi 腔</td>
+<td>COPII 囊泡、ARF-1 → PLD → PA（形成 TG-rich 顆粒）</td>
+<td>同上</td>
+<td>胰島素抑制 VLDL2 與 TG-rich 顆粒融合</td>
+</tr>
+<tr>
+<td><strong>血中成熟</strong></td>
+<td>循環</td>
+<td>HDL 提供 apo C、E</td>
+<td>講義未提</td>
+<td>講義未提</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s20">表 7：脂肪組織的儲存與釋放</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>狀態</th>
+<th>發生位置</th>
+<th>關鍵酵素/分子</th>
+<th>促進條件</th>
+<th>抑制條件</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>儲存（酯化）</strong></td>
+<td>脂肪細胞</td>
+<td>G3P（來自糖解）、acyl-CoA、NADPH（來自 PPP）、LPL</td>
+<td>胰島素（GLUT4 轉位、提高 PDH/ACC/GPAT 與 LPL）；高葡萄糖利用</td>
+<td>飢餓時 G3P 不足，FFA 外釋</td>
+</tr>
+<tr>
+<td><strong>脂解（釋放）</strong></td>
+<td>脂肪細胞脂滴</td>
+<td>腺苷酸環化酶 → cAMP → PKA → HSL;perilipin 磷酸化 → CGI-58 → ATGL</td>
+<td>腎上腺素/正腎上腺素、ACTH、TSH、升糖素、生長激素；糖皮質素、甲狀腺素；咖啡因（抑制磷酸二酯酶）</td>
+<td>胰島素、PGE1、菸鹼酸；FFA 回饋抑制腺苷酸環化酶</td>
+</tr>
+</tbody>
+</table></div>
+<p>脂肪細胞甘油激酶活性低，脂解釋出的甘油無法再利用，所以 G3P 只能由葡萄糖供應。</p>
+<h3 id="s21">表 8：兩種脂肪肝</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>項目</th>
+<th>NAFLD</th>
+<th>酒精性脂肪肝</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>發生位置</strong></td>
+<td>肝細胞</td>
+<td>肝細胞</td>
+</tr>
+<tr>
+<td><strong>關鍵酵素/分子</strong></td>
+<td>脂質新生、VLDL 分泌</td>
+<td>ADH、MEOS、ALDH;NADH/NAD⁺ 比值</td>
+</tr>
+<tr>
+<td><strong>促發條件</strong></td>
+<td>胰島素阻抗、高碳水飲食、脂肪酸流入增加</td>
+<td>乙醇氧化使 NADH 大量累積</td>
+</tr>
+<tr>
+<td><strong>共同結果</strong></td>
+<td>脂肪酸氧化↓，脂質<span class="crit">堆積</span>成脂滴</td>
+<td>脂肪酸氧化↓，脂質<span class="crit">堆積</span>成脂滴</td>
+</tr>
+<tr>
+<td><strong>其他機轉</strong></td>
+<td><span class="crit">缺乏</span>膽鹼使 VLDL 的 TG 輸出↓</td>
+<td>第一階段 ALD，可進展為肝硬化</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s22">表 9：UCP1 與 ATP 合成酶</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>項目</th>
+<th>發生位置</th>
+<th>關鍵蛋白</th>
+<th>促進條件</th>
+<th>抑制條件</th>
+<th>結果</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>ATP 合成酶</strong></td>
+<td>粒線體內膜</td>
+<td>F₀F₁</td>
+<td>質子經此回流</td>
+<td>BAT 中活性低</td>
+<td>產生 ATP</td>
+</tr>
+<tr>
+<td><strong>UCP1(thermogenin)</strong></td>
+<td>BAT、米色脂肪粒線體內膜</td>
+<td>UCP1</td>
+<td>正腎上腺素 → cAMP → HSL → FFA</td>
+<td>嘌呤核苷酸（如 GDP）</td>
+<td>質子漏，能量以熱釋出</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s23">表 10：三種脂肪細胞</h3>
+<div class="tw"><table>
+<thead><tr>
+<th>類型</th>
+<th>UCP1</th>
+<th>粒線體密度</th>
+<th>脂滴</th>
+<th>主要功能</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>棕色</strong></td>
+<td>陽性</td>
+<td>高</td>
+<td>多個小脂滴</td>
+<td>產熱</td>
+</tr>
+<tr>
+<td><strong>米色（brite）</strong></td>
+<td>陽性</td>
+<td>中</td>
+<td>少到多個</td>
+<td>產熱（講義標示問號）</td>
+</tr>
+<tr>
+<td><strong>白色</strong></td>
+<td>陰性</td>
+<td>低</td>
+<td>單一大脂滴</td>
+<td>能量儲存、內分泌（瘦素、脂聯素）</td>
+</tr>
+</tbody>
+</table></div>
+<section class="trapbox"><h3 class="trap" id="s24">最易混淆的三組</h3>
+<ol>
+<li><strong>LPL 與 HSL</strong>:LPL 在血管內皮外側水解血中脂蛋白的 TAG，胰島素促進它。HSL 在脂肪細胞內水解儲存的 TAG，胰島素抑制它。胰島素對兩者的作用相反。</li>
+<li><strong>LDLR 與 SR-B1</strong>:LDLR 整顆內吞，SR-B1 只選擇性攝取 CE。</li>
+<li><strong>ABCA1 與 ABCG1</strong>:ABCA1 把膽固醇與 PL 給無脂 apo A-I 形成盤狀 HDL,ABCG1 把膽固醇給較成熟的 HDL。</li>
+</ol>
+</section></main></div></body></html>
