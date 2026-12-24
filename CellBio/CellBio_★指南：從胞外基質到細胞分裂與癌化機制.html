@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="briefing">
+<title>細胞生物學互動視覺指南：從胞外基質到細胞分裂與癌化機制</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing Palette */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+  --outline-subtle: #c8c4b8;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --on-secondary: #ffffff;
+  --secondary-wash: #e8f0f2;
+  --tertiary: #785008;
+  --tertiary-wash: #f5e6c4;
+  --error: #b42318;
+  --on-error: #ffffff;
+  --error-wash: #fbeae8;
+
+  /* Data & Biological Diagram Palette */
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+  --data-3-wash: #e6f2ec;
+
+  /* 2. Semantic & Focus */
+  --positive: #2b6e52;
+  --warning: #785008;
+  --focus: #1f4e5f;
+
+  /* 3. Fonts */
+  --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+  --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+  /* 4. Type Scale (Narrative) */
+  --display-size: clamp(2.125rem, 1.35rem + 2.6vw, 3.25rem);
+  --headline-size: clamp(1.5rem, 1.15rem + 1.35vw, 2.15rem);
+  --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.35rem);
+  --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+  --pill-size: 0.75rem;
+
+  /* 5. Shape & Effects */
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+  --badge-radius: 2px;
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --button-border: 1px solid var(--outline-subtle);
+  --heading-tracking: 0;
+  --label-tracking: 0.06em;
+
+  /* 6. Spacing Scale */
+  --space-2xs: 0.1875rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 5.5rem;
+
+  /* 7. Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  /* 8. Focus & Touch */
+  --focus-ring: 3px solid var(--focus);
+  --focus-offset: 2px;
+  --touch-min: 44px;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  scroll-behavior: smooth;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+  max-width: 1180px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Briefing Treatments */
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.dossier-bar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--pill-size);
+  letter-spacing: 0.04em;
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+  line-height: 1.4;
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  letter-spacing: 0;
+}
+.mono-en {
+  font-family: var(--font-label);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--display-size);
+  line-height: 1.16;
+  letter-spacing: var(--heading-tracking);
+  color: var(--on-surface);
+  margin: 0;
+}
+.hero-standfirst {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  color: var(--secondary);
+  margin: var(--space-sm) 0 var(--space-md);
+  max-width: 68ch;
+  line-height: 1.5;
+}
+.prose {
+  max-width: 68ch;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-md);
+}
+.prose-muted {
+  color: var(--on-surface-variant);
+  font-size: 0.95em;
+}
+
+.section-block {
+  padding-top: var(--space-xl);
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  line-height: 1.2;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-xs);
+}
+.section-standfirst {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  color: var(--secondary);
+  margin: 0 0 var(--space-lg);
+  max-width: 68ch;
+}
+
+.figure-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  container-type: inline-size;
+}
+.figure-card-tight {
+  padding: var(--space-md) var(--space-lg);
+}
+.figure-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: var(--space-sm);
+}
+.figure-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  color: var(--on-surface);
+  margin: 0;
+}
+.figure-subtitle {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+.aside-box {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: 0 0 var(--rounded) var(--rounded);
+}
+.aside-box-title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--body-size);
+  color: var(--secondary);
+  margin: 0 0 var(--space-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.index-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  background: var(--surface-container);
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Chapter Directory / Quick Jump Strip */
+.chapter-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0 var(--space-md);
+}
+.chapter-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  text-decoration: none;
+  color: var(--on-surface);
+  min-height: var(--touch-min);
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.chapter-link:hover {
+  background: var(--surface-container);
+  border-color: var(--secondary);
+}
+.chapter-link-code {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+  font-weight: 600;
+}
+.chapter-link-name {
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+/* Stat Row */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.stat-tile {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-top: var(--section-rule);
+  border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+  padding: var(--space-md);
+}
+.stat-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+}
+.stat-value {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  color: var(--on-surface);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.15;
+}
+.stat-note {
+  font-size: 0.875rem;
+  color: var(--secondary);
+  margin-top: var(--space-xs);
+  font-weight: 500;
+}
+
+/* Buttons & Controls */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: var(--touch-min);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  border: var(--button-border);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.btn:hover {
+  background: var(--surface-container);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn[aria-pressed="true"],
+.btn.btn-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.btn-secondary[aria-pressed="true"],
+.btn-secondary.btn-active {
+  background: var(--secondary);
+  color: var(--on-secondary);
+  border-color: var(--secondary);
+}
+.btn-gold {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--primary-container);
+}
+.btn-gold:hover {
+  background: var(--tertiary-wash);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+  font-size: var(--label-size);
+  font-weight: 600;
+  background: var(--tertiary-wash);
+  color: var(--tertiary);
+}
+.chip-slate {
+  background: var(--secondary-wash);
+  color: var(--secondary);
+}
+.chip-pine {
+  background: var(--data-3-wash);
+  color: var(--data-3);
+}
+.chip-alert {
+  background: var(--error-wash);
+  color: var(--error);
+}
+.chip-gold {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+/* Split Interactive Layouts */
+.split-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.split-lab-even {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.card-grid-wide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+
+.svg-stage {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  width: 100%;
+  overflow: hidden;
+}
+.svg-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.detail-panel {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  border-radius: 0 0 var(--rounded) var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+}
+.detail-panel h4 {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  margin: 0 0 var(--space-xs);
+  color: var(--on-surface);
+}
+.detail-meta-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-sm) 0 0;
+  display: grid;
+  gap: var(--space-sm);
+}
+.detail-meta-list li {
+  border-top: 1px solid var(--outline-variant);
+  padding-top: var(--space-sm);
+  font-size: 0.9375rem;
+}
+.detail-meta-key {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+  font-weight: 600;
+  display: block;
+  margin-bottom: var(--space-2xs);
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9375rem;
+}
+.data-table th {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface);
+  font-weight: 600;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--section-rule);
+  background: var(--surface-container);
+  white-space: nowrap;
+}
+.data-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+.num-cell {
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Inputs & Sliders */
+.control-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.control-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface);
+}
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: end;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--secondary);
+  min-height: var(--touch-min);
+  cursor: pointer;
+}
+
+/* Stepper & Timeline */
+.step-rail {
+  display: grid;
+  gap: var(--space-sm);
+}
+.step-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-sm) var(--space-md);
+  align-items: start;
+  width: 100%;
+  text-align: left;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  cursor: pointer;
+  min-height: var(--touch-min);
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.step-item:hover {
+  background: var(--surface-container);
+}
+.step-item[aria-pressed="true"] {
+  background: var(--secondary-wash);
+  box-shadow: inset 4px 0 0 var(--secondary);
+}
+
+/* Collapsible secondary details */
+details.deep-note {
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  margin-top: var(--space-md);
+}
+details.deep-note summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--secondary);
+  min-height: var(--touch-min);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+details.deep-note[open] summary {
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+/* Interactive SVG hover/active cues */
+.svg-interactive-node {
+  cursor: pointer;
+  transition: opacity var(--dur-micro) var(--ease-out);
+}
+.svg-interactive-node:hover {
+  opacity: 0.86;
+}
+
+/* Cascade bar */
+.cascade-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.2fr) minmax(0, 2fr) auto;
+  gap: var(--space-sm);
+  align-items: center;
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid var(--outline-variant);
+}
+.cascade-row:last-child { border-bottom: none; }
+.cascade-track {
+  height: 12px;
+  background: var(--surface-container);
+  border-radius: var(--badge-radius);
+  overflow: hidden;
+}
+.cascade-fill {
+  height: 100%;
+  background: var(--data-1);
+  transition: width var(--dur-long) var(--ease-out);
+}
+.cascade-fill.focal {
+  background: var(--data-2);
+}
+
+/* Scroll reveal */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Container queries */
+@container (max-width: 720px) {
+  .split-lab, .split-lab-even {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .split-lab, .split-lab-even {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md) var(--space-sm) var(--space-2xl);
+    gap: var(--space-lg);
+  }
+  .figure-card {
+    padding: var(--space-md);
+  }
+  .cascade-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+<style>
+:root{--font-headline:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;--font-body:var(--font-headline);--font-label:var(--font-headline);--label-size:.875rem;--pill-size:.875rem;--label-tracking:0}
+body{line-height:1.85}p,li{line-height:1.85}
+.card-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))!important}
+.detail-panel p,.figure-card p{font-size:1rem!important;margin-bottom:1em}
+.pt{padding-left:1.2em;margin:.5em 0}.pt li{margin-bottom:.5em;font-size:1rem}
+.keys{background:#f5e6c4;border-radius:10px;padding:.9rem 1.25rem;margin:1.25rem 0;max-width:60em}
+section,header{scroll-margin-top:80px}
+.topbar{position:sticky;top:0;z-index:99;display:flex;justify-content:space-between;gap:8px;background:#fff;border-bottom:1px solid #dedad0;padding:8px 16px}
+.topbar div{display:flex;gap:4px;overflow-x:auto}.topbar .sz{flex:none}
+.topbar button{flex:none;min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:8px;background:none;font:1rem var(--font-body);color:#17181a;cursor:pointer}
+.topbar button[aria-pressed=true]{background:#17181a;color:#fff;font-weight:700}
+.chapter-nav{display:none!important}
+</style></head>
+<body>
+<main class="page-grid">
+
+  <!-- HERO & SYSTEM OVERVIEW -->
+  <header class="reveal-section is-visible" id="overview">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">互動視覺總覽</span>
+        <span class="dossier-meta">CELL BIOLOGY VISUAL ATLAS · CH.15 / 21–26</span>
+      </div>
+      <span class="dossier-meta">BECKER'S WORLD OF THE CELL 10E</span>
+    </div>
+
+    <h1 class="hero-title">細胞生物學互動視覺指南：從胞外基質、訊號網絡到分裂與癌化機制</h1>
+    <p class="hero-standfirst">細胞從不孤立運作。本指南串聯細胞與組織的結構連結、現代分子生物學解析工具、跨膜電訊號與化學級聯、有絲與減數分裂的精準編排，以及多道防線同時潰敗時如何演變為惡性腫瘤。</p>
+
+    <div class="stat-grid">
+      <div class="stat-tile">
+        <div class="stat-label">HUMAN COLLAGEN ABUNDANCE</div>
+        <div class="stat-value">~25% / 28 型</div>
+        <div class="stat-note">人體含量最豐蛋白；直徑 1 mm 的纖維可承重 10 kg</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">NEURONAL RESTING &amp; PEAK</div>
+        <div class="stat-value">-60 → +40 mV</div>
+        <div class="stat-note">K⁺ 滲漏通道與 Na⁺/K⁺ 幫浦建立極化起點</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">GPCR CASCADE AMPLIFICATION</div>
+        <div class="stat-value">1 → 10⁸ 分子</div>
+        <div class="stat-note">單一腎上腺素受體活化級聯產出億級葡萄糖-1-磷酸</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">HUMAN GENOME &amp; CARCINOMA</div>
+        <div class="stat-value">2n = 46 · ~90%</div>
+        <div class="stat-note">體細胞雙套染色體；約八至九成人類癌症源於上皮細胞</div>
+      </div>
+    </div>
+
+    <!-- Quick Jump Directory -->
+    <nav class="chapter-nav" aria-label="章節快速導覽">
+      <a class="chapter-link" href="#ch15">
+        <span class="chapter-link-code">01 · CH.15</span>
+        <span class="chapter-link-name">胞外基質與細胞連接</span>
+      </a>
+      <a class="chapter-link" href="#ch21">
+        <span class="chapter-link-code">02 · CH.21</span>
+        <span class="chapter-link-name">分子生物學技術與基因編輯</span>
+      </a>
+      <a class="chapter-link" href="#ch22">
+        <span class="chapter-link-code">03 · CH.22</span>
+        <span class="chapter-link-name">神經元電訊號與突觸傳導</span>
+      </a>
+      <a class="chapter-link" href="#ch23">
+        <span class="chapter-link-code">04 · CH.23</span>
+        <span class="chapter-link-name">細胞內訊息傳遞與受體</span>
+      </a>
+      <a class="chapter-link" href="#ch24">
+        <span class="chapter-link-code">05 · CH.24–25</span>
+        <span class="chapter-link-name">細胞週期、減數分裂與重組</span>
+      </a>
+      <a class="chapter-link" href="#ch26">
+        <span class="chapter-link-code">06 · CH.26</span>
+        <span class="chapter-link-name">癌細胞演化與分子失控</span>
+      </a>
+    </nav>
+
+    <!-- Interactive Architecture Map -->
+    <section class="figure-card" aria-labelledby="map-heading">
+      <div class="figure-header">
+        <h2 class="figure-title" id="map-heading">互動概念藍圖：六大系統如何決定細胞命運</h2>
+        <p class="figure-subtitle">點擊節點檢視跨章節因果連動</p>
+      </div>
+      <div class="split-lab">
+        <div class="svg-stage">
+          <svg viewBox="0 0 640 330" role="img" aria-label="細胞生物學六大主題因果關聯圖">
+            <defs>
+              <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-1)"/>
+              </marker>
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-4)"/>
+              </marker>
+            </defs>
+            <!-- Connector lines -->
+            <path d="M 175 75 L 245 75" stroke="var(--data-1)" stroke-width="2" marker-end="url(#arrow-slate)"/>
+            <path d="M 415 75 L 470 75" stroke="var(--data-1)" stroke-width="2" marker-end="url(#arrow-slate)"/>
+            <path d="M 330 115 L 330 175" stroke="var(--data-1)" stroke-width="2" marker-end="url(#arrow-slate)"/>
+            <path d="M 175 215 L 245 215" stroke="var(--data-1)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-slate)"/>
+            <path d="M 415 215 L 470 215" stroke="var(--data-4)" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+            <path d="M 550 115 L 550 175" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-red)"/>
+            <path d="M 95 115 C 95 290, 550 290, 550 258" fill="none" stroke="var(--data-4)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-red)"/>
+            <text x="320" y="298" text-anchor="middle" font-size="11" fill="var(--data-4)" font-family="var(--font-body)" font-weight="600">E-cadherin 喪失 ＋ MMPs 降解基底膜 ＋ 失巢凋亡抗性 → 侵襲轉移</text>
+
+            <!-- Node Ch15 -->
+            <g class="svg-interactive-node" onclick="selectConceptNode('ch15')">
+              <rect id="node-rect-ch15" x="15" y="35" width="160" height="80" rx="6" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2"/>
+              <text x="27" y="57" font-size="11" fill="var(--secondary)" font-family="var(--font-label)" font-weight="600">CH.15 結構與錨定</text>
+              <text x="27" y="79" font-size="14" fill="var(--on-surface)" font-family="var(--font-headline)" font-weight="700">ECM 與細胞連接</text>
+              <text x="27" y="99" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-body)">整合素 / Cadherin / 基底膜</text>
+            </g>
+
+            <!-- Node Ch23 -->
+            <g class="svg-interactive-node" onclick="selectConceptNode('ch23')">
+              <rect id="node-rect-ch23" x="250" y="35" width="165" height="80" rx="6" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2"/>
+              <text x="262" y="57" font-size="11" fill="var(--secondary)" font-family="var(--font-label)" font-weight="600">CH.23 訊息接收</text>
+              <text x="262" y="79" font-size="14" fill="var(--on-surface)" font-family="var(--font-headline)" font-weight="700">受體與第二信使</text>
+              <text x="262" y="99" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-body)">GPCR / RTK-Ras / PI3K-Akt</text>
+            </g>
+
+            <!-- Node Ch22 -->
+            <g class="svg-interactive-node" onclick="selectConceptNode('ch22')">
+              <rect id="node-rect-ch22" x="475" y="35" width="150" height="80" rx="6" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="2"/>
+              <text x="487" y="57" font-size="11" fill="var(--data-3)" font-family="var(--font-label)" font-weight="600">CH.22 快速通訊</text>
+              <text x="487" y="79" font-size="14" fill="var(--on-surface)" font-family="var(--font-headline)" font-weight="700">動作電位與突觸</text>
+              <text x="487" y="99" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-body)">離子通道 / SNARE / 神經傳遞</text>
+            </g>
+
+            <!-- Node Ch21 -->
+            <g class="svg-interactive-node" onclick="selectConceptNode('ch21')">
+              <rect id="node-rect-ch21" x="15" y="175" width="160" height="80" rx="6" fill="var(--surface-container)" stroke="var(--data-2)" stroke-width="2"/>
+              <text x="27" y="197" font-size="11" fill="var(--tertiary)" font-family="var(--font-label)" font-weight="600">CH.21 實驗解析</text>
+              <text x="27" y="219" font-size="14" fill="var(--on-surface)" font-family="var(--font-headline)" font-weight="700">分子生物學工具</text>
+              <text x="27" y="239" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-body)">PCR / NGS / RNAi / CRISPR</text>
+            </g>
+
+            <!-- Node Ch24 -->
+            <g class="svg-interactive-node" onclick="selectConceptNode('ch24')">
+              <rect id="node-rect-ch24" x="250" y="175" width="165" height="80" rx="6" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2"/>
+              <text x="262" y="197" font-size="11" fill="var(--secondary)" font-family="var(--font-label)" font-weight="600">CH.24–25 命運決策</text>
+              <text x="262" y="219" font-size="14" fill="var(--on-surface)" font-family="var(--font-headline)" font-weight="700">分裂、重組與凋亡</text>
+              <text x="262" y="239" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-body)">CDK-Cyclin / p53 / dHJ 重組</text>
+            </g>
+
+            <!-- Node Ch26 -->
+            <g class="svg-interactive-node" onclick="selectConceptNode('ch26')">
+              <rect id="node-rect-ch26" x="475" y="175" width="150" height="80" rx="6" fill="var(--error-wash)" stroke="var(--data-4)" stroke-width="2"/>
+              <text x="487" y="197" font-size="11" fill="var(--error)" font-family="var(--font-label)" font-weight="600">CH.26 系統崩壞</text>
+              <text x="487" y="219" font-size="14" fill="var(--on-surface)" font-family="var(--font-headline)" font-weight="700">癌症細胞與轉移</text>
+              <text x="487" y="239" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-body)">致癌基因 / 抑癌基因 / 逃脫</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="detail-panel" id="concept-detail-panel">
+          <span class="chip chip-gold" id="concept-badge">CH.15 結構與錨定</span>
+          <h4 id="concept-title" style="margin-top: var(--space-sm);">胞外基質與細胞連接：生存與極性的物理錨點</h4>
+          <p id="concept-desc" style="margin: var(--space-xs) 0 var(--space-sm);">正常細胞透過整合素（Integrins）附著於基底膜與胞外基質，才能接收存活訊號（抗拒失巢凋亡 Anoikis）。上皮細胞則依靠頂端緊密連接與 E-cadherin 維持極性與密度控制。</p>
+          <ul class="detail-meta-list">
+            <li><span class="detail-meta-key">跨章節關鍵連動</span><span id="concept-link-text">Ch.15 整合素 FAK/Src 訊號可與 Ch.23 生長因子 RTK 共同推動 Ch.24 G1→S 期推進；一旦 Ch.26 癌細胞喪失 E-cadherin 並分泌 MMPs，便啟動侵襲與轉移。</span></li>
+          </ul>
+          <div style="margin-top: var(--space-md);">
+            <a href="#ch15" id="concept-jump-link" class="btn btn-active" style="text-decoration: none;">前往該章節視覺實驗室</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <!-- CHAPTER 15: ECM & CELL JUNCTIONS -->
+  <section class="section-block reveal-section" id="ch15">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">第一章</span>
+        <span class="dossier-meta">CHAPTER 15 · EXTRACELLULAR MATRIX &amp; CELL JUNCTIONS</span>
+      </div>
+      <span class="dossier-meta">細胞黏附 · 基底膜 · 細胞連接</span>
+    </div>
+
+    <h2 class="section-title">組織如何成形：胞外基質支架與六大細胞連接</h2>
+    <p class="section-standfirst">上皮組織由具備頂端（Apical）與基底側面（Basolateral）極性的細胞緊密鋪排而成；結締組織則將纖維母細胞與軟骨細胞散佈於富含膠原與蛋白聚醣的胞外基質（ECM）中。</p>
+
+    <p class="prose">細胞與基底膜（Basal lamina）之間不僅是物理黏附，更是雙向訊息交換的介面。基底膜提供機械支撐、細胞遷移軌跡、大分子過濾屏障，並分隔上皮與下方結締組織。這個網絡由金屬蛋白酶（MMPs）及其抑制劑（TIMPs）持續動態重塑——參與胚胎遷移、傷口癒合與血管新生，但過度活化也會促進關節炎與腫瘤侵襲。</p>
+
+    <!-- Interactive Lab 1: Epithelial Junction Explorer -->
+    <div class="figure-card" style="margin-bottom: var(--space-lg);">
+      <div class="figure-header">
+        <h3 class="figure-title">互動實驗室 01：上皮極性細胞連接與細胞-基質錨定剖面</h3>
+        <p class="figure-subtitle">點選右側六大連接按鈕或剖面熱點，解析跨膜蛋白、細胞骨架連結與人類疾病</p>
+      </div>
+
+      <div class="btn-group" style="margin-bottom: var(--space-md);" role="group" aria-label="細胞連接選擇">
+        <button type="button" class="btn" id="junc-btn-tight" aria-pressed="true" onclick="selectJunction('tight')">緊密連接 Tight Junction</button>
+        <button type="button" class="btn" id="junc-btn-adherens" aria-pressed="false" onclick="selectJunction('adherens')">黏附連接 Adherens</button>
+        <button type="button" class="btn" id="junc-btn-desmosome" aria-pressed="false" onclick="selectJunction('desmosome')">胞橋小體 Desmosome</button>
+        <button type="button" class="btn" id="junc-btn-gap" aria-pressed="false" onclick="selectJunction('gap')">間隙連接 Gap Junction</button>
+        <button type="button" class="btn" id="junc-btn-focal" aria-pressed="false" onclick="selectJunction('focal')">黏著斑 Focal Adhesion</button>
+        <button type="button" class="btn" id="junc-btn-hemi" aria-pressed="false" onclick="selectJunction('hemi')">半胞橋小體 Hemidesmosome</button>
+      </div>
+
+      <div class="split-lab">
+        <div class="svg-stage">
+          <svg viewBox="0 0 560 390" role="img" aria-label="上皮細胞極性與六大細胞連接示意圖">
+            <!-- Apical lumen -->
+            <rect x="10" y="10" width="540" height="42" fill="var(--surface-container)" rx="4"/>
+            <text x="280" y="36" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-weight="600">頂端腔面 Apical Region（吸收／屏障面）</text>
+
+            <!-- Left & Right Epithelial Cells -->
+            <path d="M 35 65 C 45 50, 65 50, 75 65 C 85 50, 105 50, 115 65 C 125 50, 145 50, 155 65 C 165 50, 185 50, 195 65 L 255 65 L 255 275 L 35 275 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8"/>
+            <path d="M 305 65 L 365 65 C 375 50, 395 50, 405 65 C 415 50, 435 50, 445 65 C 455 50, 475 50, 485 65 C 495 50, 515 50, 525 65 L 525 275 L 305 275 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8"/>
+
+            <!-- Nuclei -->
+            <ellipse cx="135" cy="185" rx="42" ry="32" fill="var(--surface-container)" stroke="var(--outline-subtle)" stroke-width="1.2"/>
+            <text x="135" y="189" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">細胞核</text>
+            <ellipse cx="425" cy="185" rx="42" ry="32" fill="var(--surface-container)" stroke="var(--outline-subtle)" stroke-width="1.2"/>
+            <text x="425" y="189" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">細胞核</text>
+
+            <!-- Basal lamina & Connective Tissue -->
+            <rect x="10" y="286" width="540" height="24" fill="var(--tertiary-wash)" stroke="var(--tertiary)" stroke-width="1"/>
+            <text x="280" y="302" text-anchor="middle" font-size="11" fill="var(--tertiary)" font-weight="600">基底膜 Basal Lamina（第四型膠原、Laminin、Perlecan、Nidogen）</text>
+            <rect x="10" y="314" width="540" height="66" fill="var(--surface-container)" rx="4"/>
+            <line x1="30" y1="340" x2="520" y2="352" stroke="var(--data-context)" stroke-width="4" stroke-linecap="round"/>
+            <line x1="40" y1="364" x2="500" y2="336" stroke="var(--data-context)" stroke-width="3" stroke-dasharray="8 4"/>
+            <text x="280" y="368" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)" font-weight="600">下方結締組織 Connective Tissue（纖維母細胞、第 I/VII 型膠原纖維、蛋白聚醣）</text>
+
+            <!-- 1. Tight Junction (top intercellular) -->
+            <g id="svg-junc-tight" class="svg-interactive-node" onclick="selectJunction('tight')">
+              <rect x="242" y="72" width="76" height="26" rx="3" fill="var(--data-1)" opacity="0.22"/>
+              <path d="M 255 78 L 305 78 M 255 85 L 305 85 M 255 92 L 305 92" stroke="var(--data-1)" stroke-width="2.5" stroke-dasharray="4 3"/>
+              <circle cx="280" cy="85" r="18" fill="none" stroke="var(--primary-container)" stroke-width="3" id="ring-tight"/>
+              <text x="280" y="68" text-anchor="middle" font-size="10" fill="var(--secondary)" font-weight="700">緊密連接</text>
+            </g>
+
+            <!-- 2. Adherens Junction -->
+            <g id="svg-junc-adherens" class="svg-interactive-node" onclick="selectJunction('adherens')">
+              <rect x="246" y="114" width="68" height="22" rx="3" fill="var(--data-3)" opacity="0.2"/>
+              <line x1="210" y1="125" x2="255" y2="125" stroke="var(--data-3)" stroke-width="3"/>
+              <line x1="305" y1="125" x2="350" y2="125" stroke="var(--data-3)" stroke-width="3"/>
+              <path d="M 255 121 L 305 121 M 255 129 L 305 129" stroke="var(--data-3)" stroke-width="2"/>
+              <circle cx="280" cy="125" r="18" fill="none" stroke="var(--primary-container)" stroke-width="3" opacity="0" id="ring-adherens"/>
+              <text x="280" y="110" text-anchor="middle" font-size="10" fill="var(--data-3)" font-weight="700">黏附連接</text>
+            </g>
+
+            <!-- 3. Desmosome -->
+            <g id="svg-junc-desmosome" class="svg-interactive-node" onclick="selectJunction('desmosome')">
+              <rect x="248" y="156" width="9" height="30" rx="2" fill="var(--data-4)"/>
+              <rect x="303" y="156" width="9" height="30" rx="2" fill="var(--data-4)"/>
+              <line x1="257" y1="164" x2="303" y2="164" stroke="var(--data-4)" stroke-width="2"/>
+              <line x1="257" y1="171" x2="303" y2="171" stroke="var(--data-4)" stroke-width="2"/>
+              <line x1="257" y1="178" x2="303" y2="178" stroke="var(--data-4)" stroke-width="2"/>
+              <path d="M 248 162 Q 220 155 200 175 M 248 180 Q 220 185 205 198" fill="none" stroke="var(--data-4)" stroke-width="1.8"/>
+              <path d="M 312 162 Q 340 155 360 175 M 312 180 Q 340 185 355 198" fill="none" stroke="var(--data-4)" stroke-width="1.8"/>
+              <circle cx="280" cy="171" r="20" fill="none" stroke="var(--primary-container)" stroke-width="3" opacity="0" id="ring-desmosome"/>
+              <text x="280" y="151" text-anchor="middle" font-size="10" fill="var(--data-4)" font-weight="700">胞橋小體</text>
+            </g>
+
+            <!-- 4. Gap Junction -->
+            <g id="svg-junc-gap" class="svg-interactive-node" onclick="selectJunction('gap')">
+              <rect x="252" y="216" width="56" height="10" rx="2" fill="var(--data-2)"/>
+              <rect x="252" y="232" width="56" height="10" rx="2" fill="var(--data-2)"/>
+              <line x1="245" y1="221" x2="315" y2="221" stroke="var(--on-surface)" stroke-width="1.2" stroke-dasharray="2 2"/>
+              <line x1="245" y1="237" x2="315" y2="237" stroke="var(--on-surface)" stroke-width="1.2" stroke-dasharray="2 2"/>
+              <circle cx="280" cy="229" r="19" fill="none" stroke="var(--primary-container)" stroke-width="3" opacity="0" id="ring-gap"/>
+              <text x="280" y="210" text-anchor="middle" font-size="10" fill="var(--tertiary)" font-weight="700">間隙連接</text>
+            </g>
+
+            <!-- 5. Focal Adhesion (left basal) -->
+            <g id="svg-junc-focal" class="svg-interactive-node" onclick="selectJunction('focal')">
+              <rect x="85" y="266" width="50" height="10" rx="2" fill="var(--data-1)"/>
+              <line x1="98" y1="276" x2="98" y2="288" stroke="var(--data-1)" stroke-width="3"/>
+              <line x1="122" y1="276" x2="122" y2="288" stroke="var(--data-1)" stroke-width="3"/>
+              <line x1="95" y1="266" x2="72" y2="235" stroke="var(--data-3)" stroke-width="2.2"/>
+              <line x1="125" y1="266" x2="145" y2="235" stroke="var(--data-3)" stroke-width="2.2"/>
+              <circle cx="110" cy="274" r="20" fill="none" stroke="var(--primary-container)" stroke-width="3" opacity="0" id="ring-focal"/>
+              <text x="110" y="256" text-anchor="middle" font-size="10" fill="var(--secondary)" font-weight="700">黏著斑</text>
+            </g>
+
+            <!-- 6. Hemidesmosome (right basal) -->
+            <g id="svg-junc-hemi" class="svg-interactive-node" onclick="selectJunction('hemi')">
+              <rect x="395" y="266" width="60" height="10" rx="2" fill="var(--data-4)"/>
+              <line x1="410" y1="276" x2="410" y2="294" stroke="var(--data-4)" stroke-width="3"/>
+              <line x1="440" y1="276" x2="440" y2="294" stroke="var(--data-4)" stroke-width="3"/>
+              <path d="M 412 266 Q 402 240 385 228 M 438 266 Q 448 240 465 228" fill="none" stroke="var(--data-4)" stroke-width="2"/>
+              <circle cx="425" cy="274" r="20" fill="none" stroke="var(--primary-container)" stroke-width="3" opacity="0" id="ring-hemi"/>
+              <text x="425" y="256" text-anchor="middle" font-size="10" fill="var(--data-4)" font-weight="700">半胞橋小體</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="detail-panel" id="junction-detail-panel">
+          <span class="chip chip-slate" id="junc-type-chip">細胞－細胞屏障</span>
+          <h4 id="junc-title" style="margin-top: var(--space-sm);">緊密連接（Tight Junction, TJ）</h4>
+          <p id="junc-summary" style="margin: var(--space-xs) 0;">位於上皮連接複合體最頂端，封鎖細胞間隙以阻止水與溶質自由滲漏，並限制細胞膜頂端與基底側分子橫向擴散以維持極性。</p>
+          <ul class="detail-meta-list">
+            <li><span class="detail-meta-key">核心跨膜與連結蛋白</span><span id="junc-proteins">Claudins（構成主體並決定選擇性離子通透）、Occludins。</span></li>
+            <li><span class="detail-meta-key">連結細胞骨架</span><span id="junc-cytoskeleton">肌動蛋白絲（Actin filaments）</span></li>
+            <li><span class="detail-meta-key">生理功能與臨床病理</span><span id="junc-disease">Claudin-16 異常使腎小管亨利氏環無法再吸收 Mg²⁺ 導致低血鎂；Claudin-1 基因剔除鼠因表皮水分不受控散失而脫水死亡。</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ECM Macromolecules & Integrin/CAM Grid -->
+    <div class="card-grid" style="margin-bottom: var(--space-lg);">
+      <article class="figure-card figure-card-tight">
+        <span class="index-num">01</span>
+        <h4 style="margin: var(--space-xs) 0; font-family: var(--font-headline);">膠原蛋白 Collagen</h4><ul class="pt"><li>膠原是支架：三股螺旋在細胞外組成強韌纖維。</li><li>第 I 型突變：成骨不全症。</li><li>第 IV 型受損：Alport 腎病。</li></ul></article>
+      <article class="figure-card figure-card-tight">
+        <span class="index-num">02</span>
+        <h4 style="margin: var(--space-xs) 0; font-family: var(--font-headline);">蛋白聚醣 Proteoglycan</h4><ul class="pt"><li>核心蛋白接上帶負電的醣鏈（GAGs）。</li><li>吸水成凝膠，能抗壓。</li><li>玻尿酸把它們串成大網。</li></ul></article>
+      <article class="figure-card figure-card-tight">
+        <span class="index-num">03</span>
+        <h4 style="margin: var(--space-xs) 0; font-family: var(--font-headline);">纖維連接蛋白 &amp; 層黏連蛋白</h4><ul class="pt"><li>纖維連接蛋白：以 RGD 序列讓整合素抓住，引導細胞遷移。</li><li>層黏連蛋白：與第 IV 型膠原組成基底膜。</li></ul></article>
+    </div>
+
+    <div class="split-lab-even">
+      <div class="figure-card figure-card-tight">
+        <h4 style="margin: 0 0 var(--space-xs); font-family: var(--font-headline);">整合素（Integrins）雙向訊息與血小板標靶</h4><ul class="pt"><li>整合素是 α、β 兩條鏈組成的雙向接收器。</li><li>由內而外：Talin 使它活化。</li><li>由外而內：FAK／Src 傳遞存活與分化訊號。</li><li>臨床：阻斷血小板 αIIbβ3 可防血栓。</li></ul></div>
+
+      <div class="figure-card figure-card-tight">
+        <h4 style="margin: 0 0 var(--space-xs); font-family: var(--font-headline);">發炎白血球遷移與 Cadherin 上皮-間質轉化 (EMT)</h4><ul class="pt"><li>白血球：滾動 → 活化 → 緊密黏附 → 穿出血管。</li><li>Cadherin 靠 Ca²⁺ 讓同類細胞相黏。</li><li>E-cadherin 關閉時，上皮細胞轉為可移動（EMT）。</li></ul></div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 21: MOLECULAR BIOLOGY TECHNIQUES -->
+  <section class="section-block reveal-section" id="ch21">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">第二章</span>
+        <span class="dossier-meta">CHAPTER 21 · MOLECULAR BIOLOGY TECHNIQUES</span>
+      </div>
+      <span class="dossier-meta">選殖載體 · 次世代定序 · CRISPR 基因編輯</span>
+    </div>
+
+    <h2 class="section-title">我們如何讀寫生命藍圖：分子選殖、定序世代與基因編輯工具箱</h2>
+    <p class="section-standfirst">要研究細胞內的蛋白質與基因功能，科學家必須能在試管中複製特定 DNA（Genomic DNA 含內含子、全長約 60 億 bp／2 公尺；cDNA 由反轉錄酶以 mRNA 為模板合成、不含內含子可供細菌轉譯），並以高精度工具進行偵測與改寫。</p>
+
+    <!-- Interactive Lab 2: Molecular Toolbox Switcher -->
+    <div class="figure-card" style="margin-bottom: var(--space-lg);">
+      <div class="figure-header">
+        <h3 class="figure-title">互動實驗室 02：選殖載體容量、定序原理與 CRISPR 編輯系統比較器</h3>
+        <p class="figure-subtitle">切換三個研究任務維度，檢視各工具的分子規格與適用場景</p>
+      </div>
+
+      <div class="btn-group" style="margin-bottom: var(--space-md);" role="group" aria-label="分子工具檢視維度">
+        <button type="button" class="btn" id="mol-tab-vectors" aria-pressed="true" onclick="selectMolMode('vectors')">1. 選殖載體容量刻度</button>
+        <button type="button" class="btn" id="mol-tab-seq" aria-pressed="false" onclick="selectMolMode('seq')">2. 三代 DNA 定序比較</button>
+        <button type="button" class="btn" id="mol-tab-crispr" aria-pressed="false" onclick="selectMolMode('crispr')">3. 基因靜默與 CRISPR 家族</button>
+      </div>
+
+      <!-- Mode 1: Vectors -->
+      <div id="mol-panel-vectors">
+        <div class="split-lab">
+          <div class="svg-stage">
+            <svg viewBox="0 0 560 270" role="img" aria-label="分子選殖載體插入 DNA 容量對數比較圖">
+              <text x="15" y="24" font-size="12" fill="var(--on-surface)" font-weight="700">各類選殖載體可容納外源 DNA 片段上限（對數尺度，kb）</text>
+              <line x1="140" y1="45" x2="140" y2="230" stroke="var(--outline)" stroke-width="1"/>
+              <!-- Gridlines for 10, 100, 1000, 2000 kb -->
+              <line x1="220" y1="45" x2="220" y2="230" stroke="var(--outline-variant)" stroke-dasharray="2 3"/>
+              <text x="220" y="248" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)" font-family="var(--font-label)">10 kb</text>
+              <line x1="330" y1="45" x2="330" y2="230" stroke="var(--outline-variant)" stroke-dasharray="2 3"/>
+              <text x="330" y="248" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)" font-family="var(--font-label)">100 kb</text>
+              <line x1="440" y1="45" x2="440" y2="230" stroke="var(--outline-variant)" stroke-dasharray="2 3"/>
+              <text x="440" y="248" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)" font-family="var(--font-label)">1,000 kb</text>
+              <line x1="510" y1="45" x2="510" y2="230" stroke="var(--outline-variant)" stroke-dasharray="2 3"/>
+              <text x="510" y="248" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)" font-family="var(--font-label)">2,000 kb</text>
+
+              <!-- Bars -->
+              <text x="130" y="72" text-anchor="end" font-size="12" font-weight="600" fill="var(--on-surface)">質體 Plasmid</text>
+              <rect x="140" y="57" width="62" height="20" fill="var(--data-context)" rx="2"/>
+              <text x="208" y="72" font-size="11" font-family="var(--font-label)" fill="var(--on-surface-variant)">&lt; 10–15 kb</text>
+
+              <text x="130" y="109" text-anchor="end" font-size="12" font-weight="600" fill="var(--on-surface)">λ 噬菌體 Phage</text>
+              <rect x="140" y="94" width="115" height="20" fill="var(--data-1)" rx="2"/>
+              <text x="262" y="109" font-size="11" font-family="var(--font-label)" fill="var(--secondary)">20–25 kb（包裝上限 53 kb）</text>
+
+              <text x="130" y="146" text-anchor="end" font-size="12" font-weight="600" fill="var(--on-surface)">黏粒 Cosmid</text>
+              <rect x="140" y="131" width="152" height="20" fill="var(--data-3)" rx="2"/>
+              <text x="299" y="146" font-size="11" font-family="var(--font-label)" fill="var(--data-3)">40–45 kb</text>
+
+              <text x="130" y="183" text-anchor="end" font-size="12" font-weight="600" fill="var(--on-surface)">細菌人工染色體 BAC</text>
+              <rect x="140" y="168" width="235" height="20" fill="var(--data-1)" rx="2"/>
+              <text x="382" y="183" font-size="11" font-family="var(--font-label)" fill="var(--secondary)">100–300 kb</text>
+
+              <text x="130" y="220" text-anchor="end" font-size="12" font-weight="600" fill="var(--on-surface)">酵母人工染色體 YAC</text>
+              <rect x="140" y="205" width="370" height="20" fill="var(--data-2)" rx="2"/>
+              <text x="388" y="199" font-size="11" font-family="var(--font-label)" fill="var(--tertiary)" font-weight="600">250–2,000 kb（2×10⁶ bp）</text>
+            </svg>
+          </div>
+          <div class="detail-panel">
+            <h4>重組 DNA 關鍵組件與基因庫建構</h4>
+            <ul class="detail-meta-list">
+              <li><span class="detail-meta-key">質體三大要件（如 pBR322, 4,361 bp）</span>複製起點（ori）、抗生素抗性篩選基因（ampR / tetR）、多選殖位點（Polylinker / MCS）。</li>
+              <li><span class="detail-meta-key">限制酶切口與 PCR 選殖</span>平末端（HaeIII, SmaI）或黏性末端（EcoRI 5'-GAATTC-3', NotI）；Taq 聚合酶自動加單一 3'-A 尾端可利用「T-overhang」載體直接連接，或於引子預埋限制酶切位。</li>
+              <li><span class="detail-meta-key">BAC 與 YAC 特性</span>BAC 基於 F 質體並以 lacZ / X-gal 白斑篩選重組殖株；YAC 具備酵母著絲點（CEN）、端粒（TEL）、複製起點及雙重標記（X/Y），藉 BamHI 與 EcoRI 切出左右臂。</li>
+              <li><span class="detail-meta-key">DNA 送入細胞五途徑</span>CaCl₂ 熱休克轉型（Transformation）、電穿孔（Electroporation）、陽離子脂質體（Liposome）、顯微注射（Microinjection）及慢病毒轉導（Transduction）。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode 2: Sequencing -->
+      <div id="mol-panel-seq" hidden>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>定序世代與代表技術</th>
+                <th>核心反應原理</th>
+                <th>關鍵分子 / 讀取訊號</th>
+                <th>是否需電泳／擴增</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>第一代：Sanger-Coulson 雙去氧法</strong></td>
+                <td>混合 dNTP 與少量螢光標記 ddNTP（缺 3'-OH 基團），聚合酶隨機嵌入 ddNTP 即終止延伸，產生差一鹼基的片段群。</td>
+                <td>ddATP / ddCTP / ddTTP / ddGTP 彩色螢光峰圖</td>
+                <td><span class="chip chip-slate">需毛細管／凝膠電泳分離</span></td>
+              </tr>
+              <tr>
+                <td><strong>第二代 NGS：Illumina 邊合成邊定序</strong></td>
+                <td>DNA 接頭固定於 Flow cell 表面進行橋式擴增（Bridge amplification）形成基因簇（Cluster），即時辨識聚合酶併入的單一核苷酸。</td>
+                <td>可逆終止螢光核苷酸於流動槽即時成像</td>
+                <td><span class="chip chip-pine">免電泳 · 需橋式擴增</span></td>
+              </tr>
+              <tr>
+                <td><strong>第三代：單分子定序（Nanopore / SMRT）</strong></td>
+                <td>MinION 藉解旋酶將單股 DNA 送入膜上蛋白質奈米孔；Pacific Biosciences SMRT 則於 ZMW 奈米腔室即時觀測單分子聚合。</td>
+                <td>Nanopore 偵測不同鹼基造成之<strong>離子電流特徵擾動</strong></td>
+                <td><span class="chip chip-gold">免電泳 · 免 PCR 擴增</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="aside-box" style="margin-top: var(--space-md);">
+          <p class="aside-box-title">轉錄體與定量比較：微陣列 vs RNA-seq vs TaqMan qPCR</p>
+          <p style="margin: 0; font-size: 0.9375rem;"><strong>DNA 微陣列（Microarray）</strong>利用兩組織（如腦與肝）mRNA 反轉錄並標記不同螢光之 cDNA 雜交晶片比較表現；<strong>RNA-seq</strong> 不經選殖直接將 cDNA 進行高通量定序並以生資拼接；<strong>TaqMan qPCR</strong> 利用 5'→3' 外切酶切割探針釋放 Reporter 脫離 Quencher，以螢光達閾值之循環數 <strong>Ct（Cq）</strong> 反推起始模板量。</p>
+        </div>
+      </div>
+
+      <!-- Mode 3: CRISPR & Gene Function -->
+      <div id="mol-panel-crispr" hidden>
+        <div class="card-grid">
+          <article class="figure-card figure-card-tight">
+            <span class="chip chip-slate">SpCas9（化膿性鏈球菌）</span>
+            <h4 style="margin: var(--space-xs) 0; font-family: var(--font-headline);">標準雙股斷裂編輯</h4><ul class="pt"><li>PAM 序列：NGG；切口為平末端。</li><li>NHEJ 修補常造成基因剔除。</li><li>HDR 依模板修補，可嵌入或校正基因。</li></ul></article>
+          <article class="figure-card figure-card-tight">
+            <span class="chip chip-pine">Cas12a（原名 Cpf1）</span>
+            <h4 style="margin: var(--space-xs) 0; font-family: var(--font-headline);">T 富含區黏性切口</h4><ul class="pt"><li>PAM 序列：TTTV。</li><li>只需一條 crRNA。</li><li>切出 5′ 突出的黏性末端。</li></ul></article>
+          <article class="figure-card figure-card-tight">
+            <span class="chip chip-gold">dCas9 與鹼基編輯器 (CBE/ABE)</span>
+            <h4 style="margin: var(--space-xs) 0; font-family: var(--font-headline);">無須切斷雙股的精準調控</h4><ul class="pt"><li>dCas9 不切 DNA，可抑制基因表現。</li><li>鹼基編輯器直接改字母：CBE 改 C→T，ABE 改 A→G。</li></ul></article>
+          <article class="figure-card figure-card-tight">
+            <span class="chip">RNA 干擾 (RNAi) &amp; 基因剔除鼠</span>
+            <h4 style="margin: var(--space-xs) 0; font-family: var(--font-headline);">反遺傳學驗證與幹細胞治療</h4><ul class="pt"><li>RNAi：分解目標 mRNA，使基因靜默。</li><li>基因剔除鼠：觀察缺少基因的後果。</li><li>iPS 細胞結合基因修復，可望用於自體治療。</li></ul></article>
+        </div>
+      </div>
+    </div>
+
+    <!-- Protein Interactions & Blotting -->
+    <details class="deep-note">
+      <summary>延伸閱讀：蛋白質交互作用測定、核酸墨點與定點突變原理</summary>
+      <div class="card-grid" style="margin-top: var(--space-sm);">
+        <div>
+          <strong style="color: var(--secondary);">凝膠電泳、限制酶圖譜與墨點法</strong>
+          <p style="margin: var(--space-xs) 0 0; font-size: 0.92rem;">帶負電 DNA 朝陽極移動（聚丙烯醯胺凝膠分離 1–1,000 bp；瓊脂糖凝膠分離 200–20,000 bp），可繪製 RFLP 限制酶圖譜。<strong>Southern blot</strong> 為 DNA–DNA 雜交；<strong>Northern blot</strong> 為 RNA–DNA 雜交。</p>
+        </div>
+        <div>
+          <strong style="color: var(--secondary);">蛋白質交互作用三大生化技術</strong>
+          <p style="margin: var(--space-xs) 0 0; font-size: 0.92rem;"><strong>GST Pull-down</strong>（麩胱甘肽親和樹脂固定誘餌蛋白捕獲結合蛋白）、<strong>Co-IP 共免疫沉澱</strong>（抗體珠拉下複合體後以 LC-MS 質譜鑑定）、<strong>酵母菌雙雜合系統</strong>（誘餌融合 Gal4 DNA 結合域 BD，獵物融合活化域 AD，交互作用即啟動 UAS 下游 <em>lacZ</em> 呈色）。</p>
+        </div>
+        <div>
+          <strong style="color: var(--secondary);">體外定點突變 (SDM)</strong>
+          <p style="margin: var(--space-xs) 0 0; font-size: 0.92rem;">以含預期置換/缺失/插入之突變引子配合 <em>PfuUltra</em> 聚合酶熱循環延伸後，加入 <strong>DpnI 限制酶</strong>專一性消化帶有甲基化的親代模板 DNA，再轉型至勝任細胞修補缺口。</p>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- CHAPTER 22: ELECTRICAL & SYNAPTIC SIGNALING -->
+  <section class="section-block reveal-section" id="ch22">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">第三章</span>
+        <span class="dossier-meta">CHAPTER 22 · NEURONAL &amp; SYNAPTIC SIGNALING</span>
+      </div>
+      <span class="dossier-meta">靜止電位 · 動作電位 · 突觸傳導</span>
+    </div>
+
+    <h2 class="section-title">毫秒級神經通訊：離子梯度、動作電位脈衝與突觸釋放</h2>
+    <p class="section-standfirst">神經元（感覺神經元、中間神經元、運動神經元）由寡突膠質細胞與許旺細胞包覆髓鞘、星狀膠細胞維持胞外離子平衡，將膜電位劇變化為長距離跳躍傳導的脈衝。</p>
+
+    <div class="table-wrap" style="margin-bottom: var(--space-lg);">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>離子種類</th>
+            <th>烏賊巨軸突 胞外 / 胞內 (mM)</th>
+            <th>哺乳類運動神經元 胞外 / 胞內 (mM)</th>
+            <th>維持靜止電位 (-60 ~ -70 mV) 之關鍵機制</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Na⁺</strong></td>
+            <td class="num-cell">440 / 50</td>
+            <td class="num-cell">145 / 10</td>
+            <td>Na⁺/K⁺ 主動運輸幫浦不斷將 Na⁺ 泵出胞外（外高內低），滲漏通道通透極低。</td>
+          </tr>
+          <tr>
+            <td><strong>K⁺</strong></td>
+            <td class="num-cell">20 / 400</td>
+            <td class="num-cell">5 / 140</td>
+            <td>幫浦將 K⁺ 泵入胞內（內高外低）；開放的 <strong>K⁺ 滲漏通道</strong>讓 K⁺ 自由外流，建立負向平衡電位。</td>
+          </tr>
+          <tr>
+            <td><strong>Cl⁻ 與胞內陰離子</strong></td>
+            <td class="num-cell">560 / 50</td>
+            <td class="num-cell">125 / 10</td>
+            <td>細胞內帶負電的蛋白質大分子無法穿透細胞膜，協助鎖定靜止負電位。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Interactive Lab 3: Action Potential & Ion Channel Simulator -->
+    <div class="figure-card" style="margin-bottom: var(--space-lg);">
+      <div class="figure-header">
+        <h3 class="figure-title">互動實驗室 03：動作電位波形與電壓門控離子通道動態模擬器</h3>
+        <p class="figure-subtitle">調整去極化刺激強度或拖曳時間軸（0–9 ms），觀察閾值觸發、不反應期與通道閘門構形</p>
+      </div>
+
+      <div class="control-row" style="margin-bottom: var(--space-md);">
+        <div class="control-field" style="flex: 1 1 220px;">
+          <label class="control-label" for="ap-time-slider">時間點推演（毫秒 ms）：<span id="ap-time-readout" class="mono-en">1.5 ms</span></label>
+          <input type="range" id="ap-time-slider" min="0" max="9" step="0.1" value="1.5" oninput="setAPTime(this.value)">
+        </div>
+        <div class="control-field" style="flex: 1 1 220px;">
+          <label class="control-label" for="ap-stim-slider">刺激去極化幅度（閾值需達 +20 mV 即 -40 mV）：<span id="ap-stim-readout" class="mono-en">+25 mV（達閾值）</span></label>
+          <input type="range" id="ap-stim-slider" min="5" max="35" step="5" value="25" oninput="setAPStimulus(this.value)">
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-active" id="ap-play-btn" onclick="toggleAPPlay()">播放完整脈衝</button>
+          <button type="button" class="btn" onclick="resetAPSim()">重設起點</button>
+        </div>
+      </div>
+
+      <div class="split-lab">
+        <div class="svg-stage">
+          <svg viewBox="0 0 540 290" role="img" aria-label="烏賊軸突動作電位膜電位變化曲線">
+            <!-- Refractory shading -->
+            <rect id="ap-abs-band" x="122" y="25" width="76" height="225" fill="var(--error-wash)" opacity="0.7"/>
+            <rect id="ap-rel-band" x="198" y="25" width="128" height="225" fill="var(--tertiary-wash)" opacity="0.55"/>
+            <text x="160" y="40" text-anchor="middle" font-size="10" fill="var(--error)" font-weight="700">絕對不反應期</text>
+            <text x="262" y="40" text-anchor="middle" font-size="10" fill="var(--tertiary)" font-weight="700">相對不反應期</text>
+
+            <!-- Gridlines & Axes -->
+            <line x1="65" y1="60" x2="510" y2="60" stroke="var(--outline-variant)" stroke-dasharray="2 3"/>
+            <text x="58" y="64" text-anchor="end" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">+40</text>
+            <line x1="65" y1="115" x2="510" y2="115" stroke="var(--outline-variant)" stroke-dasharray="2 3"/>
+            <text x="58" y="119" text-anchor="end" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">0</text>
+            <line x1="65" y1="170" x2="510" y2="170" stroke="var(--data-2)" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="58" y="174" text-anchor="end" font-size="10" font-family="var(--font-label)" fill="var(--tertiary)">-40 閾值</text>
+            <line x1="65" y1="198" x2="510" y2="198" stroke="var(--outline)" stroke-width="1"/>
+            <text x="58" y="202" text-anchor="end" font-size="10" font-family="var(--font-label)" fill="var(--on-surface)">-60 靜止</text>
+            <line x1="65" y1="230" x2="510" y2="230" stroke="var(--outline-variant)" stroke-dasharray="2 3"/>
+            <text x="58" y="234" text-anchor="end" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">-85</text>
+
+            <!-- Time ticks -->
+            <line x1="65" y1="250" x2="510" y2="250" stroke="var(--outline)" stroke-width="1.2"/>
+            <text x="65" y="268" text-anchor="middle" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">0</text>
+            <text x="164" y="268" text-anchor="middle" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">2 ms</text>
+            <text x="263" y="268" text-anchor="middle" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">4 ms</text>
+            <text x="362" y="268" text-anchor="middle" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">6 ms</text>
+            <text x="461" y="268" text-anchor="middle" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">8 ms</text>
+            <text x="285" y="284" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">時間（毫秒 ms）· 膜電位 (mV)</text>
+
+            <!-- Subthreshold dashed reference -->
+            <path d="M 65 198 L 95 198 Q 115 178 140 198 L 510 198" fill="none" stroke="var(--data-context)" stroke-width="1.8" stroke-dasharray="3 3"/>
+
+            <!-- Active Action Potential Curve -->
+            <path id="ap-main-curve" d="M 65 198 L 95 198 C 110 194, 120 172, 130 140 C 142 92, 152 60, 162 60 C 176 60, 195 160, 218 214 C 235 232, 275 212, 330 200 L 510 198" fill="none" stroke="var(--data-1)" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Cursor line and dot -->
+            <line id="ap-cursor-line" x1="139" y1="25" x2="139" y2="250" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <circle id="ap-cursor-dot" cx="139" cy="110" r="6" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <div class="detail-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="chip chip-gold" id="ap-phase-badge">2. 去極化相（Depolarizing）</span>
+            <span class="mono-en" id="ap-mv-readout" style="font-weight: 700; font-size: 1.15rem; color: var(--secondary);">+12 mV</span>
+          </div>
+          <h4 id="ap-phase-title" style="margin-top: var(--space-sm);">Na⁺ 通道大量開啟，正電荷湧入胞內</h4>
+          <p id="ap-phase-desc" style="margin: var(--space-xs) 0 var(--space-sm); font-size: 0.9375rem;">膜電位跨越約 -40 mV 閾值後觸發正回饋，電壓門控 Na⁺ 通道急速開啟，Na⁺ 順濃度梯度湧入，電位衝上 +40 mV 峰值。</p>
+
+          <!-- Live Gate Diagram -->
+          <div style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--space-sm); margin-top: var(--space-sm);">
+            <div style="background: var(--surface-container-low); border: var(--card-border); border-radius: var(--rounded); padding: var(--space-sm);">
+              <span class="detail-meta-key">Na⁺ 通道（單體 4 域 × 6 螺旋）</span>
+              <strong id="ap-na-state" style="color: var(--data-1); font-size: 0.95rem;">活化門開啟 / 失活門開放</strong>
+            </div>
+            <div style="background: var(--surface-container-low); border: var(--card-border); border-radius: var(--rounded); padding: var(--space-sm);">
+              <span class="detail-meta-key">K⁺ 通道（四聚體 × 6 螺旋）</span>
+              <strong id="ap-k-state" style="color: var(--on-surface-variant); font-size: 0.95rem;">延遲開啟中（即將外流）</strong>
+            </div>
+          </div>
+
+          <p class="prose-muted" style="margin: var(--space-sm) 0 0; font-size: 0.875rem;">研究方法：<strong>膜片鉗（Patch-clamping）</strong>以約 1 μm 火焰拋光微吸管形成緊密封口，可於全細胞、內向外（Inside-out）或外向外（Outside-out）模式下量測單一離子通道之皮安培（pA）電流。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Synapse & Neurotransmitters -->
+    <div class="split-lab-even">
+      <div class="figure-card figure-card-tight">
+        <h4 style="margin: 0 0 var(--space-xs); font-family: var(--font-headline);">電突觸 vs 化學突觸與肉毒桿菌毒素</h4><ul class="pt"><li>跳躍傳導：訊號在蘭氏結之間跳躍，速度快。</li><li>化學突觸：Ca²⁺ 進入 → 囊泡釋放傳遞物。</li><li>肉毒桿菌毒素切斷 SNARE 蛋白，阻止釋放。</li></ul></div>
+
+      <div class="figure-card figure-card-tight">
+        <h4 style="margin: 0 0 var(--space-xs); font-family: var(--font-headline);">受體分類與關鍵神經傳遞物</h4><ul class="pt"><li>離子型受體本身是通道，反應快。</li><li>代謝型受體經 G 蛋白間接作用。</li><li>麩胺酸多為興奮，GABA 多為抑制。</li></ul></div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 23: INTRACELLULAR SIGNAL TRANSDUCTION -->
+  <section class="section-block reveal-section" id="ch23">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">第四章</span>
+        <span class="dossier-meta">CHAPTER 23 · MESSENGERS, GPCR, RTK &amp; NUCLEAR RECEPTORS</span>
+      </div>
+      <span class="dossier-meta">第二信使 · 酵素級聯 · 訊號串擾</span>
+    </div>
+
+    <h2 class="section-title">分子接力與幾何放大：細胞如何將胞外訊息轉譯為基因與代謝反應</h2>
+    <p class="section-standfirst">從遠距血液輸送的內分泌荷爾蒙、局部擴散的旁分泌、需接觸的近分泌（Juxtacrine）到自分泌，細胞依自身「預先編程」的分子 repertoire 啟動特定反應，並透過配體清除、受體磷酸化去敏或胞吞作用適時關機。</p>
+
+    <!-- Interactive Lab 4: 4 Signaling Pathways Explorer -->
+    <div class="figure-card" style="margin-bottom: var(--space-lg);">
+      <div class="figure-header">
+        <h3 class="figure-title">互動實驗室 04：四大受體路徑與訊號放大級聯解析器</h3>
+        <p class="figure-subtitle">切換四條經典胞內訊息路徑，檢視構形變化、級聯放大倍數與疾病突變機制</p>
+      </div>
+
+      <div class="btn-group" style="margin-bottom: var(--space-md);" role="group" aria-label="訊息傳遞路徑選擇">
+        <button type="button" class="btn" id="sig-btn-camp" aria-pressed="true" onclick="selectSignalPath('camp')">1. GPCR → Gs → cAMP / PKA</button>
+        <button type="button" class="btn" id="sig-btn-ip3" aria-pressed="false" onclick="selectSignalPath('ip3')">2. GPCR → Gq → IP₃ / DAG / Ca²⁺</button>
+        <button type="button" class="btn" id="sig-btn-rtk" aria-pressed="false" onclick="selectSignalPath('rtk')">3. RTK → Ras-MAPK &amp; PI3K-Akt</button>
+        <button type="button" class="btn" id="sig-btn-tgf" aria-pressed="false" onclick="selectSignalPath('tgf')">4. TGF-β / Smad 與類固醇核受體</button>
+      </div>
+
+      <div id="sig-view-camp">
+        <div class="split-lab">
+          <div class="figure-card figure-card-tight" style="background: var(--background);">
+            <h4 style="margin: 0 0 var(--space-sm); font-family: var(--font-headline);">腎上腺素刺激肝醣分解之幾何放大級聯</h4>
+            <p class="prose-muted" style="font-size: 0.875rem; margin: 0 0 var(--space-sm);">每一層催化酶皆同時活化大量下游分子（單位：活化分子數／對數比例尺）：</p>
+            <div>
+              <div class="cascade-row">
+                <span style="font-size: 0.9rem; font-weight: 600;">1. 結合腎上腺素受體</span>
+                <div class="cascade-track"><div class="cascade-fill" style="width: 12%;"></div></div>
+                <span class="num-cell">1 分子</span>
+              </div>
+              <div class="cascade-row">
+                <span style="font-size: 0.9rem; font-weight: 600;">2. 活化 Gsα 與腺苷酸環化酶</span>
+                <div class="cascade-track"><div class="cascade-fill" style="width: 28%;"></div></div>
+                <span class="num-cell">10² 分子</span>
+              </div>
+              <div class="cascade-row">
+                <span style="font-size: 0.9rem; font-weight: 600;">3. cAMP 與蛋白激酶 A (PKA)</span>
+                <div class="cascade-track"><div class="cascade-fill" style="width: 52%;"></div></div>
+                <span class="num-cell">10⁴ 分子</span>
+              </div>
+              <div class="cascade-row">
+                <span style="font-size: 0.9rem; font-weight: 600;">4. 活化磷酸化酶激酶</span>
+                <div class="cascade-track"><div class="cascade-fill" style="width: 66%;"></div></div>
+                <span class="num-cell">10⁵ 分子</span>
+              </div>
+              <div class="cascade-row">
+                <span style="font-size: 0.9rem; font-weight: 600;">5. 肝醣磷酸化酶 a</span>
+                <div class="cascade-track"><div class="cascade-fill" style="width: 80%;"></div></div>
+                <span class="num-cell">10⁶ 分子</span>
+              </div>
+              <div class="cascade-row">
+                <span style="font-size: 0.9rem; font-weight: 700; color: var(--tertiary);">6. 釋出葡萄糖-1-磷酸</span>
+                <div class="cascade-track"><div class="cascade-fill focal" style="width: 100%;"></div></div>
+                <span class="num-cell" style="color: var(--tertiary); font-weight: 700;">10⁸ 分子</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-panel">
+            <span class="chip chip-gold">7 次跨膜 GPCR 與異源三聚體 G 蛋白</span>
+            <h4 style="margin-top: var(--space-sm);">cAMP 機制、毒蕈鹼受體與霍亂毒素</h4>
+            <ul class="detail-meta-list">
+              <li><span class="detail-meta-key">G 蛋白開關循環</span>未結合時 Gα 結合 GDP 與 Gβγ 結合；受體結合配體後促進 Gα 釋放 GDP 結合 GTP 並與 Gβγ 分離；GTPase 活化蛋白（GAP）促進 GTP 水解回 GDP 關機。</li>
+              <li><span class="detail-meta-key">PKA 與磷酸二酯酶 (PDE)</span>四聚體 PKA 含兩個調節與兩個催化次單元；cAMP 結合調節次單元使其構形改變釋放催化次單元（磷酸化 Ser/Thr）；PDE 將 cAMP 水解為 AMP 終止訊號。</li>
+              <li><span class="detail-meta-key">Gβγ 直接訊號與霍亂病理</span>毒蕈鹼 ACh 受體透過 <strong>Gβγ</strong> 直接開啟 K⁺ 通道。<strong>霍亂毒素</strong>修飾 Gαs 使其無法水解 GTP，導致腸道 cAMP 居高不下、CFTR 氯離子與水分狂瀉脫水。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="sig-view-ip3" hidden>
+        <div class="split-lab-even">
+          <div class="detail-panel">
+            <span class="chip chip-slate">Gq → Phospholipase Cβ → PIP₂ 切割</span>
+            <h4 style="margin-top: var(--space-sm);">雙叉第二信使：IP₃ 動員鈣庫 &amp; DAG 活化 PKC</h4>
+            <p style="margin: var(--space-xs) 0; font-size: 0.9375rem;">活化之 <strong>PLCβ</strong>（RTK 路徑則為 PLCγ）將細胞膜磷脂質 <strong>PIP₂</strong> 切割為兩者：水溶性 <strong>IP₃</strong> 擴散至內質網開啟 IP₃ 受體鈣通道釋放 Ca²⁺；脂溶性 <strong>DAG</strong> 留於膜上與 Ca²⁺ 共同活化蛋白激酶 C（PKC）。</p>
+            <p style="margin: 0; font-size: 0.9375rem;">細胞質靜止鈣濃度極低，仰賴內質網與細胞膜上的 <strong>Ca²⁺ ATPase</strong> 及 Na⁺/Ca²⁺ 交換器維持。當 Ca²⁺ 上升時，結合具 4 個 EF-hand 模體的酸性蛋白<strong>鈣調蛋白（Calmodulin, CaM）</strong>，構形改變進而調控下游激酶。</p>
+          </div>
+          <div class="figure-card figure-card-tight">
+            <h4 style="margin: 0 0 var(--space-xs); font-family: var(--font-headline);">受精瞬間的 Ca²⁺ 波與腎上腺素受體分型</h4><ul class="pt"><li>受精引發 Ca²⁺ 波，啟動卵並阻擋多精入卵。</li><li>α₁（Gq）：血管收縮。α₂（Gi）：降低 cAMP。</li><li>β₁（Gs）：心跳加強。β₂：支氣管舒張。</li></ul></div>
+        </div>
+      </div>
+
+      <div id="sig-view-rtk" hidden>
+        <div class="split-lab-even">
+          <div class="detail-panel">
+            <span class="chip chip-pine">受體酪胺酸激酶（RTK）</span>
+            <h4 style="margin-top: var(--space-sm);">EGF/FGF 雙聚化 → Ras-MAPK 增殖級聯</h4>
+            <ul class="detail-meta-list">
+              <li><span class="detail-meta-key">自體磷酸化與 SH2 轉接蛋白</span>EGF（聚集）或 FGF（雙聚化）結合後促使受體激酶域交叉磷酸化酪胺酸（P-Tyr），吸引具 <strong>SH2 結構域</strong>的轉接蛋白 <strong>GRB2</strong> 與鳥嘌呤交換因子 <strong>Sos (GEF)</strong>。</li>
+              <li><span class="detail-meta-key">Ras 小 GTPase 與 MAP 激酶鏈</span>Sos 促使 Ras 釋放 GDP 換上 GTP → 活化 <strong>Raf</strong> (MAPKKK) → <strong>MEK</strong> (MAPKK) → <strong>MAPK</strong> 入核磷酸化 Ets、Jun 等轉錄因子（果蠅複眼 R7 細胞發育受 <em>sevenless</em> RTK 與 Ras 調控）。</li>
+              <li><span class="detail-meta-key">顯性負效應 vs 持續活化突變</span>缺損激酶域的突變 FGFR 與正常受體配對會產生「顯性負效應」阻斷訊號；相反地，<strong>FGFR-3</strong> 獲得功能突變使受體不需配體即持續開啟，導致人類<strong>軟骨發育不全症（Achondroplasia）</strong>。</li>
+            </ul>
+          </div>
+          <div class="figure-card figure-card-tight">
+            <h4 style="margin: 0 0 var(--space-xs); font-family: var(--font-headline);">胰島素 PI3K–Akt 路徑與鷹架蛋白</h4><ul class="pt"><li>胰島素受體 → IRS-1 → PI3K → Akt。</li><li>結果：GLUT4 上膜吸收血糖、合成肝醣。</li><li>PTEN 是煞車；鷹架蛋白讓傳訊更有效率。</li></ul></div>
+        </div>
+      </div>
+
+      <div id="sig-view-tgf" hidden>
+        <div class="split-lab-even">
+          <div class="detail-panel">
+            <span class="chip chip-slate">絲胺酸－蘇胺酸激酶受體</span>
+            <h4 style="margin-top: var(--space-sm);">TGF-β / Smad 直接入核路徑</h4>
+            <p style="margin: var(--space-xs) 0 0; font-size: 0.9375rem;">TGF-β 配體促成第 I 型與第 II 型受體聚集，第 II 型磷酸化第 I 型受體；活化後之第 I 型受體藉錨定蛋白（SARA）磷酸化胞質內的 <strong>R-Smad</strong>，使其與共效因子 <strong>Smad4</strong> 結合進入細胞核，協同共活化或共抑制蛋白直接調控目標基因轉錄（隨後 R-Smad 降解、Smad4 返回胞質）。</p>
+          </div>
+          <div class="figure-card figure-card-tight">
+            <h4 style="margin: 0 0 var(--space-xs); font-family: var(--font-headline);">疏水性類固醇荷爾蒙與核受體</h4><ul class="pt"><li>類固醇可直接穿過細胞膜。</li><li>GR 在胞質結合後入核；雌激素、黃體素受體多在核內。</li><li>受體直接調控基因轉錄。</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 24 & 25: CELL CYCLE, MITOSIS, MEIOSIS & RECOMBINATION -->
+  <section class="section-block reveal-section" id="ch24">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">第五章</span>
+        <span class="dossier-meta">CHAPTER 24 &amp; 25 · CELL CYCLE, MITOSIS, MEIOSIS &amp; RECOMBINATION</span>
+      </div>
+      <span class="dossier-meta">CDK-CYCLIN · 檢查點與凋亡 · 減數分裂與 dHJ</span>
+    </div>
+
+    <h2 class="section-title">複製、檢查與重組：細胞週期的雙向引擎與遺傳變異的分子機制</h2>
+    <p class="section-standfirst">間期（G1、S、G2）占據絕大多數週期時間，M 期僅約一小時。由特定 Cyclin 與 CDK 組成的酵素複合物推動進程，而嚴密的檢查點、受控蛋白水解（SCF / APC/C）與程式性凋亡則防止帶著錯誤的基因進入下一代。</p>
+
+    <!-- Interactive Lab 5: Cell Cycle Checkpoints & CDK Simulator -->
+    <div class="figure-card" style="margin-bottom: var(--space-lg);">
+      <div class="figure-header">
+        <h3 class="figure-title">互動實驗室 05：細胞週期 CDK 引擎、檢查點壓力測試與凋亡途徑</h3>
+        <p class="figure-subtitle">切換細胞週期階段檢視分子開關，或觸發「DNA 損傷／紡錘絲未附著」測試檢查點反應</p>
+      </div>
+
+      <div class="btn-group" style="margin-bottom: var(--space-md);" role="group" aria-label="細胞週期狀態與檢查點情境">
+        <button type="button" class="btn" id="cc-btn-g1s" aria-pressed="true" onclick="selectCellCycle('g1s')">G1 → S（限制點與授權）</button>
+        <button type="button" class="btn" id="cc-btn-g2m" aria-pressed="false" onclick="selectCellCycle('g2m')">G2 → M（MPF 正回饋）</button>
+        <button type="button" class="btn" id="cc-btn-mitosis" aria-pressed="false" onclick="selectCellCycle('mitosis')">M 期分裂、SAC 與胞質分裂</button>
+        <button type="button" class="btn btn-secondary" id="cc-btn-damage" aria-pressed="false" onclick="selectCellCycle('damage')">異常情境：DNA 損傷停滯與凋亡</button>
+      </div>
+
+      <div class="split-lab">
+        <div class="svg-stage">
+          <svg viewBox="0 0 520 310" role="img" aria-label="細胞週期階段、Cyclin-CDK 複合物與三大檢查點圓環圖">
+            <!-- Outer cycle ring -->
+            <circle cx="200" cy="155" r="102" fill="none" stroke="var(--surface-container-high)" stroke-width="24"/>
+            <!-- Phase arcs -->
+            <path d="M 200 53 A 102 102 0 0 1 302 155" fill="none" stroke="var(--data-3)" stroke-width="24" opacity="0.82"/>
+            <path d="M 302 155 A 102 102 0 0 1 200 257" fill="none" stroke="var(--data-1)" stroke-width="24" opacity="0.85"/>
+            <path d="M 200 257 A 102 102 0 0 1 112 206" fill="none" stroke="var(--data-2)" stroke-width="24" opacity="0.85"/>
+            <path d="M 112 206 A 102 102 0 0 1 200 53" fill="none" stroke="var(--data-4)" stroke-width="24" opacity="0.85"/>
+
+            <!-- Phase labels on arcs -->
+            <text x="262" y="92" font-size="13" fill="var(--on-primary)" font-weight="700" font-family="var(--font-label)">G1</text>
+            <text x="265" y="222" font-size="13" fill="var(--on-primary)" font-weight="700" font-family="var(--font-label)">S</text>
+            <text x="145" y="232" font-size="13" fill="var(--on-surface)" font-weight="700" font-family="var(--font-label)">G2</text>
+            <text x="135" y="106" font-size="13" fill="var(--on-primary)" font-weight="700" font-family="var(--font-label)">M</text>
+
+            <!-- Center status readout -->
+            <circle cx="200" cy="155" r="76" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <text id="cc-svg-center-code" x="200" y="144" text-anchor="middle" font-size="12" fill="var(--secondary)" font-family="var(--font-label)" font-weight="600">START / G1-S</text>
+            <text id="cc-svg-center-main" x="200" y="166" text-anchor="middle" font-size="15" fill="var(--on-surface)" font-family="var(--font-headline)" font-weight="700">Cyclin D/E 啟動</text>
+            <text id="cc-svg-center-sub" x="200" y="185" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">Rb 磷酸化釋放 E2F</text>
+
+            <!-- Checkpoint markers -->
+            <g id="cc-cp-g1">
+              <circle cx="298" cy="128" r="11" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="318" y="125" font-size="11" font-weight="700" fill="var(--on-surface)">G1/S 檢查點（限制點）</text>
+              <text x="318" y="140" font-size="10" fill="var(--on-surface-variant)">環境適宜？DNA 無損？</text>
+            </g>
+            <g id="cc-cp-g2">
+              <circle cx="112" cy="206" r="11" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="318" y="205" font-size="11" font-weight="700" fill="var(--on-surface)">G2/M 檢查點</text>
+              <text x="318" y="220" font-size="10" fill="var(--on-surface-variant)">DNA 全數複製？MPF 活化？</text>
+            </g>
+            <g id="cc-cp-sac">
+              <circle cx="145" cy="70" r="11" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+              <text x="318" y="64" font-size="11" font-weight="700" fill="var(--on-surface)">紡錘體組裝檢查點 (SAC)</text>
+              <text x="318" y="79" font-size="10" fill="var(--on-surface-variant)">染色體皆雙極附著於紡錘絲？</text>
+            </g>
+
+            <!-- Legend bar bottom -->
+            <text x="16" y="294" font-size="11" fill="var(--on-surface-variant)">脊椎動物配對：G1(Cyclin D-Cdk4/6) · G1/S(Cyclin E-Cdk2) · S(Cyclin A-Cdk2) · M(Cyclin B-Cdk1 / MPF)</text>
+          </svg>
+        </div>
+
+        <div class="detail-panel" id="cc-detail-panel">
+          <span class="chip chip-pine" id="cc-badge">G1 → S 推進</span>
+          <h4 id="cc-title" style="margin-top: var(--space-sm);">生長因子驅動 Rb 失活與複製授權</h4>
+          <ul class="detail-meta-list" id="cc-list">
+            <li><span class="detail-meta-key">細胞融合實驗（Rao &amp; Johnson）</span>M 期 HeLa 細胞與 G1、S 或 G2 期細胞融合，會分別誘發未複製染色質提早濃縮、S 期染色體粉碎或 G2 提早凝縮，證實 M 期存在促分裂因子（MPF）。</li>
+            <li><span class="detail-meta-key">Rb–E2F 開關與 CKI 降解</span>Ras 路徑誘導 Cyclin D-Cdk4/6 與 Cyclin E-Cdk2 磷酸化 <strong>Rb 蛋白</strong>，釋放 <strong>E2F</strong> 轉錄 S 期基因；同時 <strong>SCF 泛素連接酶</strong>標記降解 Cdk 抑制蛋白（酵母 Sic1／哺乳類 p27KIP1，p27 剔除鼠體型與胸腺顯著增大）。</li>
+            <li><span class="detail-meta-key">複製起點授權（Licensing）</span>G1 期由 ORC、Cdc6/Cdt1 載入 <strong>MCM 解旋酶</strong>形成前複製複合體；進入 S 期後 S-Cdk 與 DDK 活化解旋酶並使 ORC/Cdc6/Cdt1 失活，嚴防同一週期重複複製（geminin 亦抑制再授權）。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mitosis Mechanics & Apoptosis Summary -->
+    <div class="card-grid" style="margin-bottom: var(--space-xl);">
+      <article class="figure-card figure-card-tight">
+        <h4 style="margin: 0 0 var(--space-xs); font-family: var(--font-headline);">染色體壓縮與兩階段 Cohesin 釋放</h4><ul class="pt"><li>Condensin 把染色體壓緊。</li><li>Cohesin 抱住姊妹染色分體。</li><li>前期先移除臂部的；後期才切開著絲點的。</li></ul></article>
+      <article class="figure-card figure-card-tight">
+        <h4 style="margin: 0 0 var(--space-xs); font-family: var(--font-headline);">紡錘體馬達、動粒張力與胞質分裂</h4><ul class="pt"><li>動粒把染色體接到紡錘絲；接錯由 Aurora B 修正。</li><li>全部接好後，姊妹染色分體分開。</li><li>肌動蛋白收縮環把細胞一分為二。</li></ul></article>
+    </div>
+
+    <!-- CHAPTER 25: MEIOSIS & RECOMBINATION -->
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill" style="background: var(--secondary); color: var(--on-secondary);">第五章續 · CH.25</span>
+        <span class="dossier-meta">MEIOSIS &amp; HOMOLOGOUS RECOMBINATION</span>
+      </div>
+      <span class="dossier-meta">減數分裂 I/II · 聯會複合體 · 雙霍利迪連接</span>
+    </div>
+
+    <h3 class="section-title" style="font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);">減數分裂與同源重組：從 2n/4C 到基因重組的單套配子</h3>
+    <p class="prose">有性生殖藉由減數分裂將雙套染色體（2n, 4C）經<strong>第一次減數分裂（Reduction division，分離同源染色體 → n, 2C）</strong>與<strong>第二次分離分裂（Separation division，不經 DNA 複製直接分離姊妹染色分體 → n, 1C）</strong>產生四個單倍體細胞（真菌行孢子減數分裂、苔蘚植物具世代交替、動物行配子減數分裂）。</p>
+
+    <div class="table-wrap" style="margin-bottom: var(--space-lg);">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>前期 I 五亞期</th>
+            <th>染色體與聯會複合體 (SC) 動態</th>
+            <th>核心遺傳與生理事件</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 細線期 Leptotene</strong></td>
+            <td>複製後染色體開始濃縮為細線狀</td>
+            <td><strong>Spo11</strong> 製造程式性 DNA 雙股斷裂（DSB），RAD51 聚集。</td>
+          </tr>
+          <tr>
+            <td><strong>2. 偶線期 Zygotene</strong></td>
+            <td>同源染色體開始緊密配對（聯會 Synapsis）</td>
+            <td>拉鍊狀<strong>聯會複合體（SC）</strong>側向與中央元件開始組裝形成二價體（Bivalent / Tetrad）。</td>
+          </tr>
+          <tr>
+            <td><strong>3. 粗線期 Pachytene</strong></td>
+            <td>聯會完成，SC 完全成熟緊扣同源染色體</td>
+            <td>非姊妹染色分體間進行<strong>互換（Crossing over）</strong>。</td>
+          </tr>
+          <tr>
+            <td><strong>4. 雙線期 Diplotene</strong></td>
+            <td>SC 解體，同源染色體略微分離</td>
+            <td>互換位置呈現清晰可見的<strong>交叉（Chiasmata）</strong>，維持配對至中期 I。</td>
+          </tr>
+          <tr>
+            <td><strong>5. 終變期 Diakinesis</strong></td>
+            <td>染色體高度濃縮，核仁與核膜瓦解</td>
+            <td>紡錘體形成，二價體準備於中期 I 赤道板排列（Shugoshin 保護減數分裂 I 著絲點 Cohesin）。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Interactive Lab 6: Double Holliday Junction Resolution Simulator -->
+    <div class="figure-card" style="margin-bottom: var(--space-lg);">
+      <div class="figure-header">
+        <h3 class="figure-title">互動實驗室 06：同源重組分子步驟與雙霍利迪連接（dHJ）切割模擬</h3>
+        <p class="figure-subtitle">依序追蹤 Spo11 斷裂到 RAD51 股入侵，並切換兩種 dHJ 切割方式比較交叉／非交叉產物</p>
+      </div>
+
+      <div class="btn-group" style="margin-bottom: var(--space-md);" role="group" aria-label="同源重組步驟與切割方式">
+        <button type="button" class="btn" id="hr-btn-dsb" aria-pressed="true" onclick="selectHRStep('dsb')">步驟 1：Spo11 DSB 與 RAD51 入侵</button>
+        <button type="button" class="btn" id="hr-btn-dhj" aria-pressed="false" onclick="selectHRStep('dhj')">步驟 2：延伸成雙霍利迪連接 (dHJ)</button>
+        <button type="button" class="btn" id="hr-btn-same" aria-pressed="false" onclick="selectHRStep('same')">切割 A：同向切割（非交叉產物）</button>
+        <button type="button" class="btn" id="hr-btn-opp" aria-pressed="false" onclick="selectHRStep('opp')">切割 B：反向切割（互換重組產物）</button>
+      </div>
+
+      <div class="split-lab">
+        <div class="svg-stage">
+          <svg viewBox="0 0 540 240" role="img" aria-label="同源重組 D-loop 與雙霍利迪連接切割示意圖">
+            <!-- Maternal duplex (blue/slate) & Paternal duplex (brick red) -->
+            <g id="hr-svg-dsb">
+              <text x="20" y="26" font-size="12" font-weight="700" fill="var(--secondary)">Spo11 切割母系染色分體並由 RAD51 包覆 3' 單股入侵父系互補鏈（形成 D-loop）</text>
+              <!-- Upper chromosome (Maternal B1-A1) -->
+              <line x1="30" y1="70" x2="220" y2="70" stroke="var(--data-1)" stroke-width="3.5"/>
+              <line x1="300" y1="70" x2="500" y2="70" stroke="var(--data-1)" stroke-width="3.5"/>
+              <line x1="30" y1="86" x2="180" y2="86" stroke="var(--data-1)" stroke-width="3.5"/>
+              <!-- Invading 3' strand -->
+              <path d="M 220 70 C 245 70, 245 148, 275 148 L 330 148" fill="none" stroke="var(--data-1)" stroke-width="3.5"/>
+              <circle cx="252" cy="128" r="5" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1.2"/>
+              <circle cx="264" cy="142" r="5" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1.2"/>
+              <text x="205" y="132" font-size="10" font-weight="700" fill="var(--tertiary)">RAD51 絲</text>
+
+              <!-- Lower chromosome (Paternal B2-A2) with D-loop -->
+              <path d="M 30 140 L 230 140 C 260 112, 320 112, 350 140 L 500 140" fill="none" stroke="var(--data-4)" stroke-width="3.5"/>
+              <line x1="30" y1="158" x2="500" y2="158" stroke="var(--data-4)" stroke-width="3.5"/>
+              <text x="290" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="var(--data-4)">D-loop 置換環（異源雙股區）</text>
+              <text x="40" y="60" font-size="11" font-family="var(--font-label)" fill="var(--secondary)">B₁ ——————— A₁（5'→3'）</text>
+              <text x="40" y="178" font-size="11" font-family="var(--font-label)" fill="var(--data-4)">B₂ ——————— A₂（同源模板）</text>
+            </g>
+
+            <g id="hr-svg-dhj" style="display:none;">
+              <text x="20" y="26" font-size="12" font-weight="700" fill="var(--on-surface)">新 DNA 合成與第二斷端捕獲（Rad52/59）封口形成雙霍利迪連接（dHJ）</text>
+              <line x1="30" y1="78" x2="180" y2="78" stroke="var(--data-1)" stroke-width="3.5"/>
+              <line x1="360" y1="78" x2="500" y2="78" stroke="var(--data-1)" stroke-width="3.5"/>
+              <!-- Cross junctions -->
+              <path d="M 180 78 L 210 148 L 330 148 L 360 78" fill="none" stroke="var(--data-1)" stroke-width="3.5"/>
+              <path d="M 180 148 L 210 78 L 330 78 L 360 148" fill="none" stroke="var(--data-4)" stroke-width="3.5"/>
+              <line x1="30" y1="148" x2="180" y2="148" stroke="var(--data-4)" stroke-width="3.5"/>
+              <line x1="360" y1="148" x2="500" y2="148" stroke="var(--data-4)" stroke-width="3.5"/>
+              <!-- Cut markers -->
+              <circle cx="195" cy="113" r="14" fill="none" stroke="var(--primary-container)" stroke-width="2.5" stroke-dasharray="3 2"/>
+              <circle cx="345" cy="113" r="14" fill="none" stroke="var(--primary-container)" stroke-width="2.5" stroke-dasharray="3 2"/>
+              <text x="195" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tertiary)">Holliday Junction 1</text>
+              <text x="345" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tertiary)">Holliday Junction 2</text>
+              <text x="270" y="64" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">錯位異源雙股區（Heteroduplex）</text>
+            </g>
+
+            <g id="hr-svg-same" style="display:none;">
+              <text x="20" y="26" font-size="12" font-weight="700" fill="var(--secondary)">兩處 HJ 皆採「同向切割」：兩側基因無交換（非交叉產物，較少見）</text>
+              <!-- Top molecule stays B1 - A1 with heteroduplex patch -->
+              <line x1="30" y1="78" x2="210" y2="78" stroke="var(--data-1)" stroke-width="4"/>
+              <line x1="210" y1="78" x2="320" y2="78" stroke="var(--data-4)" stroke-width="4" stroke-dasharray="6 3"/>
+              <line x1="320" y1="78" x2="500" y2="78" stroke="var(--data-1)" stroke-width="4"/>
+              <text x="30" y="64" font-size="12" font-family="var(--font-label)" font-weight="700" fill="var(--secondary)">B₁ ───────────[異源雙股補丁]─────────── A₁</text>
+              <!-- Bottom molecule stays B2 - A2 -->
+              <line x1="30" y1="158" x2="210" y2="158" stroke="var(--data-4)" stroke-width="4"/>
+              <line x1="210" y1="158" x2="320" y2="158" stroke="var(--data-1)" stroke-width="4" stroke-dasharray="6 3"/>
+              <line x1="320" y1="158" x2="500" y2="158" stroke="var(--data-4)" stroke-width="4"/>
+              <text x="30" y="182" font-size="12" font-family="var(--font-label)" font-weight="700" fill="var(--data-4)">B₂ ───────────[異源雙股補丁]─────────── A₂</text>
+              <text x="270" y="216" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">若異源雙股區含不同對偶基因而觸發錯配修復，將造成非孟德爾遺傳的「基因轉換（Gene conversion）」。</text>
+            </g>
+
+            <g id="hr-svg-opp" style="display:none;">
+              <text x="20" y="26" font-size="12" font-weight="700" fill="var(--data-3)">兩處 HJ 採「反向切割」：兩側染色體臂發生重組互換（Crossover，主要途徑）</text>
+              <!-- Top recombined: B1 -> A2 -->
+              <line x1="30" y1="78" x2="265" y2="78" stroke="var(--data-1)" stroke-width="4"/>
+              <line x1="265" y1="78" x2="500" y2="78" stroke="var(--data-4)" stroke-width="4"/>
+              <text x="30" y="64" font-size="12" font-family="var(--font-label)" font-weight="700" fill="var(--data-3)">重組染色分體 1：B₁ ───────────── A₂</text>
+              <!-- Bottom recombined: B2 -> A1 -->
+              <line x1="30" y1="158" x2="265" y2="158" stroke="var(--data-4)" stroke-width="4"/>
+              <line x1="265" y1="158" x2="500" y2="158" stroke="var(--data-1)" stroke-width="4"/>
+              <text x="30" y="182" font-size="12" font-family="var(--font-label)" font-weight="700" fill="var(--data-3)">重組染色分體 2：B₂ ───────────── A₁</text>
+              <text x="270" y="216" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">每對同源染色體通常至少需要一次互換形成交叉，才能確保減數分裂 I 可靠分離。</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="detail-panel" id="hr-detail-panel">
+          <span class="chip chip-slate" id="hr-chip">實驗證據與 DNA 修復</span>
+          <h4 id="hr-title" style="margin-top: var(--space-sm);">從雙股斷裂到染色體物理交換</h4>
+          <p id="hr-desc" style="margin: var(--space-xs) 0;">Meselson &amp; Weigle 以重氮（¹⁵N）與輕氮（¹⁴N）噬菌體共感染證實重組涉及 DNA 斷裂重接；J. Herbert Taylor 以 ³H-胸苷追蹤真核染色分體亦直接觀測到節段交換。</p>
+          <ul class="detail-meta-list">
+            <li><span class="detail-meta-key">無分離與臨床遺傳（Nondisjunction）</span>減數分裂 I 無分離產生全部異常配子（兩個 n+1、兩個 n−1）；減數分裂 II 無分離產生兩個正常（n）與兩個異常（n+1, n−1）。第 21 號染色體三體（Trisomy 21）即造成唐氏症。</li>
+            <li><span class="detail-meta-key">精卵生成差異與卵母細胞雙重停滯</span>精細胞生成 4 顆等大精子；卵母細胞不對稱分裂成 1 顆巨卵與極體，並經歷兩度停滯：<strong>Prophase I 停滯</strong>（哺乳類由 LH 激增解除；蛙卵則由黃體素 Progesterone 活化 MPF）與 <strong>Metaphase II 停滯</strong>（由 Emi2 抑制 APC/C，直到受精觸發 Ca²⁺ 飆升磷酸化降解 Emi2 才完成減數分裂 II）。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 26: CANCER CELLS -->
+  <section class="section-block reveal-section" id="ch26">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill" style="background: var(--error); color: var(--on-error);">第六章</span>
+        <span class="dossier-meta">CHAPTER 26 · CANCER BIOLOGY, ONCOGENES &amp; TUMOR SUPPRESSORS</span>
+      </div>
+      <span class="dossier-meta">多步驟致癌 · 血管新生與轉移 · 看門人與看管人</span>
+    </div>
+
+    <h2 class="section-title">多重防線潰敗：癌細胞如何獲得永生、突破基底膜並接管增殖引擎</h2>
+    <p class="section-standfirst">並非所有腫瘤（Neoplasm）皆為癌症；唯有具備局部侵襲與遠端轉移能力的惡性腫瘤才稱為癌症（約八至九成為上皮起源的 Carcinoma，其餘為結締組織肉瘤 Sarcoma、淋巴瘤與白血病）。腫瘤的關鍵並非分裂速度必然較快，而是增殖與分化／死亡失去平衡導致增殖細胞淨累積。</p>
+
+    <!-- 5 Hallmarks / Multistep Progression -->
+    <div class="card-grid" style="margin-bottom: var(--space-lg);">
+      <article class="figure-card figure-card-tight">
+        <span class="index-num">01</span>
+        <h4 style="margin: var(--space-xs) 0; font-family: var(--font-headline);">脫離錨定、密度抑制與永生化</h4><ul class="pt"><li>正常細胞脫離基質會凋亡，擁擠時停止分裂。</li><li>癌細胞逃過這兩道限制。</li><li>端粒酶讓它能持續分裂。</li></ul></article>
+      <article class="figure-card figure-card-tight">
+        <span class="index-num">02</span>
+        <h4 style="margin: var(--space-xs) 0; font-family: var(--font-headline);">起始、促進與進展三步驟</h4><ul class="pt"><li>起始：DNA 突變。</li><li>促進：受刺激的細胞反覆增生。</li><li>進展：累積更多突變，腫瘤內部變得多樣。</li></ul></article>
+      <article class="figure-card figure-card-tight">
+        <span class="index-num">03</span>
+        <h4 style="margin: var(--space-xs) 0; font-family: var(--font-headline);">血管新生與「種子與土壤」轉移</h4><ul class="pt"><li>腫瘤靠新生血管才能長過 1–2 mm。</li><li>分解基底膜後，經血液轉移。</li><li>落腳處取決於血流路徑與環境。</li></ul></article>
+    </div>
+
+    <!-- Interactive Lab 7: Oncogenes vs Tumor Suppressors Filter Matrix -->
+    <div class="figure-card" style="margin-bottom: var(--space-lg);">
+      <div class="figure-header">
+        <h3 class="figure-title">互動實驗室 07：致癌基因（功能獲得）與腫瘤抑制基因（功能喪失）分子圖譜</h3>
+        <p class="figure-subtitle">依突變機制或蛋白職能篩選癌症關鍵驅動因子，釐清單等位與雙等位突變差異</p>
+      </div>
+
+      <div class="btn-group" style="margin-bottom: var(--space-md);" role="group" aria-label="癌症基因分類篩選">
+        <button type="button" class="btn" id="can-btn-all" aria-pressed="true" onclick="filterCancerGenes('all')">全部基因總覽</button>
+        <button type="button" class="btn" id="can-btn-onco" aria-pressed="false" onclick="filterCancerGenes('onco')">致癌基因 Oncogenes（單等位 Gain-of-function）</button>
+        <button type="button" class="btn" id="can-btn-gate" aria-pressed="false" onclick="filterCancerGenes('gate')">看門人 Gatekeepers（直接抑制週期／促凋亡）</button>
+        <button type="button" class="btn" id="can-btn-care" aria-pressed="false" onclick="filterCancerGenes('care')">看管人 Caretakers（DNA 修復與基因組完整）</button>
+      </div>
+
+      <div class="card-grid" id="cancer-gene-grid">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="aside-box" style="margin-top: var(--space-md);">
+        <p class="aside-box-title">免疫監視、免疫逃脫與表觀遺傳沉寂</p>
+        <p style="margin: 0; font-size: 0.92rem;">缺乏淋巴球的 <em>Rag2</em> 剔除鼠與服用免疫抑制劑之器官移植患者癌症風險顯著提高。癌細胞藉降低表面辨識分子、分泌抑制 T 細胞因子（包含利用 <strong>TGF-β</strong> 抑制周遭正常競爭細胞並使自身對 TGF-β 免疫）、築起緻密基質屏障達成免疫逃脫。此外，啟動子 CpG 島過度甲基化及 <strong>miRNA</strong> 異常表現亦能在不改變 DNA 序列下關閉抑癌基因。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER & SOURCE CREDITS -->
+  <footer style="border-top: var(--section-rule); padding-top: var(--space-md); color: var(--on-surface-variant); font-size: 0.875rem;">
+    <p style="margin: 0 0 var(--space-xs);"><strong>資料來源說明：</strong>本視覺指南內容整理自 <em>Becker's World of the Cell</em>（Tenth Edition, Global Edition，Jeff Hardin 與 James P. Lodolce 著）第 15 章〈細胞黏附、細胞連接與胞外結構〉、第 21 章〈細胞生物學的分子生物學技術〉、第 22 章〈神經元電訊號與突觸傳導〉、第 23 章〈訊息傳遞機制：信使與受體〉、第 24 章〈細胞週期與有絲分裂〉、第 25 章〈有性生殖、減數分裂與遺傳重組〉與第 26 章〈癌細胞〉課程講義。</p>
+    <p style="margin: 0;" class="mono-en">INTERACTIVE CELL BIOLOGY GUIDE · ALL MOLECULAR MECHANISMS GROUNDED IN PROVIDED SOURCE MATERIAL</p>
+  </footer>
+
+</main>
+
+<script>
+// 1. Overview Concept Map Data
+const CONCEPT_NODES = {
+  ch15: {
+    badge: `CH.15 結構與錨定`,
+    title: `胞外基質與細胞連接：生存與極性的物理錨點`,
+    desc: `正常細胞透過整合素（Integrins）附著於基底膜與胞外基質，才能接收存活訊號（抗拒失巢凋亡 Anoikis）。上皮細胞則依靠頂端緊密連接與 E-cadherin 維持極性與密度控制。`,
+    linkText: `Ch.15 整合素 FAK/Src 訊號可與 Ch.23 生長因子 RTK 共同推動 Ch.24 G1→S 期推進；一旦 Ch.26 癌細胞喪失 E-cadherin 並分泌 MMPs，便啟動侵襲與轉移。`,
+    href: `#ch15`
+  },
+  ch21: {
+    badge: `CH.21 實驗解析`,
+    title: `分子生物學工具箱：讀寫與操控細胞基因`,
+    desc: `透過 PCR、cDNA 選殖、NGS/Nanopore 定序、RNA-seq 與基因編輯（RNAi、CRISPR/Cas9、鹼基編輯器及基因剔除鼠），科學家得以驗證黏附分子、受體與癌基因的因果角色。`,
+    linkText: `例如以胚胎幹細胞基因剔除（p27 KO 鼠器官肥大、Claudin-1 KO 鼠脫水、Rag2 缺失鼠腫瘤增加）直接確立 Ch.15、Ch.24 與 Ch.26 的關鍵分子功能。`,
+    href: `#ch21`
+  },
+  ch22: {
+    badge: `CH.22 快速通訊`,
+    title: `神經元電訊號與突觸傳導：毫秒級離子語言`,
+    desc: `仰賴 K⁺ 滲漏通道與 Na⁺/K⁺ 幫浦建立 -60 ~ -70 mV 靜止電位，跨過閾值即觸發全有或全無動作電位，並於化學突觸藉 Ca²⁺ 與 SNARE 驅動神經傳遞物胞吐。`,
+    linkText: `突觸後代謝型受體（如毒蕈鹼 ACh 受體、CB1R、mGluR）正是 Ch.23 G 蛋白與第二信使（cAMP、IP₃/Ca²⁺）的經典生理舞台。`,
+    href: `#ch22`
+  },
+  ch23: {
+    badge: `CH.23 訊息接收`,
+    title: `胞內受體與第二信使：訊號級聯與幾何放大`,
+    desc: `GPCR、RTK、TGF-β/Smad 與類固醇核受體將胞外荷爾蒙與生長因子轉譯為 cAMP/PKA、IP₃/Ca²⁺、Ras-MAPK 與 PI3K-Akt 訊號，同時整合跨路徑串擾（Crosstalk）。`,
+    linkText: `生長因子驅動的 Ras-MAPK 與 PI3K-Akt 是推動 Ch.24 細胞通過 G1 限制點的核心油門；若 RTK（如 erbB/HER2）或 Ras/Raf 持續活化，即轉化為 Ch.26 致癌基因。`,
+    href: `#ch23`
+  },
+  ch24: {
+    badge: `CH.24–25 命運決策`,
+    title: `細胞週期檢查點、分裂與同源重組`,
+    desc: `Cyclin-CDK、MPF 與 SCF/APC 泛素蛋白酶體精密調控分裂節奏；ATM/ATR–p53–p21 檢查點及粒線體凋亡途徑守護基因組；減數分裂藉 Spo11/RAD51/dHJ 產生遺傳多樣性。`,
+    linkText: `減數分裂無分離造成非整倍體；而體細胞若同時喪失 Ch.24 的 Rb、p53 檢查點與抗拒凋亡（如過量表現 BCL-2），即踏入 Ch.26 腫瘤進展。`,
+    href: `#ch24`
+  },
+  ch26: {
+    badge: `CH.26 系統崩壞`,
+    title: `癌細胞演化：多道防線同時潰敗的結果`,
+    desc: `致癌基因單等位獲得功能（油門卡死）加上抑癌看門人與看管人雙等位失活（煞車與修車廠失靈），配合端粒酶活化、血管新生與免疫逃脫，形成具轉移能力的惡性腫瘤。`,
+    linkText: `癌症研究整合了前述所有章節：E-cadherin 喪失與 MMPs（Ch.15）、生長受體與 Ras/PI3K 突變（Ch.23）、檢查點與凋亡失靈（Ch.24），並以分子生物學技術（Ch.21）精準定位治療標靶。`,
+    href: `#ch26`
+  }
+};
+
+function selectConceptNode(key) {
+  const data = CONCEPT_NODES[key];
+  if (!data) return;
+  const badge = document.getElementById('concept-badge');
+  const title = document.getElementById('concept-title');
+  const desc = document.getElementById('concept-desc');
+  const linkText = document.getElementById('concept-link-text');
+  const jump = document.getElementById('concept-jump-link');
+  if (badge) badge.textContent = data.badge;
+  if (title) title.textContent = data.title;
+  if (desc) desc.textContent = data.desc;
+  if (linkText) linkText.textContent = data.linkText;
+  if (jump) jump.setAttribute('href', data.href);
+
+  Object.keys(CONCEPT_NODES).forEach(function(k) {
+    const rect = document.getElementById('node-rect-' + k);
+    if (rect) {
+      rect.setAttribute('stroke-width', k === key ? '3.5' : '2');
+    }
+  });
+}
+
+// 2. Chapter 15 Junction Explorer
+const JUNCTIONS = {
+  tight: {
+    chip: `細胞－細胞屏障`,
+    title: `緊密連接（Tight Junction, TJ）`,
+    summary: `位於上皮連接複合體最頂端，封鎖細胞間隙以阻止水與溶質自由滲漏，並限制細胞膜頂端與基底側分子橫向擴散以維持極性。`,
+    proteins: `Claudins（構成主體並決定選擇性細胞旁離子通透）、Occludins。`,
+    cyto: `肌動蛋白絲（Actin filaments）`,
+    disease: `Claudin-16 異常使腎小管亨利氏環無法再吸收 Mg²⁺ 導致低血鎂；Claudin-1 基因剔除鼠因表皮水分不受控散失而脫水死亡。`
+  },
+  adherens: {
+    chip: `細胞－細胞機械黏附`,
+    title: `黏附連接（Adherens Junction）`,
+    summary: `藉 Ca²⁺ 依賴性經典鈣黏蛋白將相鄰上皮細胞的肌動蛋白皮質環連接成一體，並參與胚胎上皮－間質轉化（EMT）。`,
+    proteins: `E-cadherin（同親性跨膜結合）、p120 catenin、β-catenin、α-catenin、Vinculin。`,
+    cyto: `肌動蛋白微絲（F-actin）；α-catenin 受張力拉伸後暴露結合位徵召 Vinculin 強化連結。`,
+    disease: `胚胎神經管發育時由 E-cadherin 切換為 N-cadherin；上皮癌侵襲轉移時常伴隨 E-cadherin 表現喪失（恢復其表現可抑制侵襲）。`
+  },
+  desmosome: {
+    chip: `高抗張力錨點`,
+    title: `胞橋小體（Desmosome）`,
+    summary: `盤狀高強度黏附連接，常見於承受劇烈機械應力的組織（如皮膚、牙齦、子宮頸）。`,
+    proteins: `胞橋小體鈣黏蛋白（Desmogleins 與 Desmocollins）、緻密斑塊（Plakoglobin、Plakophilin、Desmoplakin）。`,
+    cyto: `角蛋白中間絲（Intermediate filaments / Tonofilaments），分散跨組織拉力。`,
+    disease: `尋常型天皰瘡（Pemphigus vulgaris）：自體抗體攻擊 Desmogleins，導致表皮細胞脫離與水泡潰瘍。`
+  },
+  gap: {
+    chip: `細胞質直接通訊孔道`,
+    title: `間隙連接（Gap Junction）`,
+    summary: `由 6 個 Connexin 次單元組成一個 Connexon 通道，兩相鄰細胞對接成親水性微孔道，容許低分子量離子與訊號分子直接通過整合功能。`,
+    proteins: `Connexin 家族跨膜蛋白（不同 Connexin 相容性決定細胞群能否彼此通訊）。`,
+    cyto: `直接貫穿雙層磷脂質膜（不與骨架直接受力錨定）；另培養細胞間亦可藉微管相關之穿隧奈米管（TNT）交換胞器。`,
+    disease: `在神經系統與心肌構成電突觸（3.5 nm 間隙），快速同步細胞電活動與代謝協調。`
+  },
+  focal: {
+    chip: `動態遷移與機械感測`,
+    title: `黏著斑（Focal Adhesion）`,
+    summary: `細胞貼附胞外基質（主要於體外培養與遷移時）的動態分散位點，可快速組裝拆解並將基質張力轉譯為胞內生化學訊號。`,
+    proteins: `整合素異二聚體（Integrins）、Talin、Vinculin、α-Actinin、Paxillin、FAK / Src 激酶。`,
+    cyto: `肌動蛋白應力纖維（Actin filaments）`,
+    disease: `血小板 αIIbβ3 整合素結合 RGD 序列促成凝集；利用 RGD 胜肽競爭性抑制劑（Aggrastat, Integrelin）可抗血栓。`
+  },
+  hemi: {
+    chip: `體內上皮基底永久錨定`,
+    title: `半胞橋小體（Hemidesmosome）`,
+    summary: `體內上皮細胞基底面牢牢鉚釘在基底膜上的超強結構，抵抗上皮層自下方結締組織剝離。`,
+    proteins: `α6β4 整合素、斑塊蛋白 Plectin（一種 Plakin）、BPAG1、跨膜蛋白 BP180（BPAG2），向外連接 Laminin-5 與第 VII 型膠原原纖維。`,
+    cyto: `角蛋白中間絲（Keratin intermediate filaments）`,
+    disease: `大皰性類天皰瘡（Bullous pemphigoid，自體抗體攻擊 BP180（BPAG2）與 BP230（BPAG1））；遺傳性表皮分解性水皰症（Epidermolysis bullosa，半胞橋小體蛋白突變）。`
+  }
+};
+
+function selectJunction(key) {
+  const d = JUNCTIONS[key];
+  if (!d) return;
+  const chip = document.getElementById('junc-type-chip');
+  const title = document.getElementById('junc-title');
+  const summary = document.getElementById('junc-summary');
+  const proteins = document.getElementById('junc-proteins');
+  const cyto = document.getElementById('junc-cytoskeleton');
+  const disease = document.getElementById('junc-disease');
+  if (chip) chip.textContent = d.chip;
+  if (title) title.textContent = d.title;
+  if (summary) summary.textContent = d.summary;
+  if (proteins) proteins.textContent = d.proteins;
+  if (cyto) cyto.textContent = d.cyto;
+  if (disease) disease.textContent = d.disease;
+
+  Object.keys(JUNCTIONS).forEach(function(k) {
+    const btn = document.getElementById('junc-btn-' + k);
+    if (btn) btn.setAttribute('aria-pressed', k === key ? 'true' : 'false');
+    const ring = document.getElementById('ring-' + k);
+    if (ring) ring.setAttribute('opacity', k === key ? '1' : '0');
+  });
+}
+
+// 3. Chapter 21 Molecular Mode Switcher
+function selectMolMode(mode) {
+  const modes = ['vectors', 'seq', 'crispr'];
+  modes.forEach(function(m) {
+    const btn = document.getElementById('mol-tab-' + m);
+    const panel = document.getElementById('mol-panel-' + m);
+    if (btn) btn.setAttribute('aria-pressed', m === mode ? 'true' : 'false');
+    if (panel) panel.hidden = m !== mode;
+  });
+}
+
+// 4. Chapter 22 Action Potential Simulator
+let apTimer = null;
+let currentStim = 25;
+
+function getAPMetrics(t, stim) {
+  const belowThreshold = stim < 20;
+  // Map time t (0..9 ms) to x (65..510)
+  const x = 65 + (t / 9) * 445;
+
+  if (belowThreshold) {
+    let mv = -60;
+    if (t >= 0.6 && t <= 2.2) {
+      const progress = (t - 0.6) / 1.6;
+      mv = -60 + stim * Math.sin(progress * Math.PI);
+    }
+    const y = 198 - (mv + 60) * 1.38;
+    return {
+      x: x,
+      y: y,
+      mv: Math.round(mv),
+      badge: `未達閾值（Subthreshold）`,
+      title: `去極化未達 -40 mV 閾值，無法觸發動作電位`,
+      desc: `全有或全無律（All-or-none）：刺激強度僅使電位上升 +${stim} mV（未達 -40 mV），電壓門控 Na⁺ 通道未啟動正回饋，電位隨即消退回 -60 mV 靜止狀態。`,
+      na: `活化門關閉 / 失活門開放`,
+      k: `電壓門控關閉（僅滲漏通道開放）`
+    };
+  }
+
+  // Full action potential curve piecewise approximation
+  let mv = -60;
+  if (t < 0.6) {
+    mv = -60;
+  } else if (t < 1.2) {
+    mv = -60 + ((t - 0.6) / 0.6) * 20;
+  } else if (t < 2.0) {
+    mv = -40 + ((t - 1.2) / 0.8) * 80;
+  } else if (t < 3.1) {
+    mv = 40 - ((t - 2.0) / 1.1) * 112;
+  } else if (t < 5.5) {
+    mv = -72 + ((t - 3.1) / 2.4) * 12;
+  } else {
+    mv = -60;
+  }
+  const y = 198 - (mv + 60) * 1.38;
+
+  if (t < 0.6) {
+    return {
+      x: x, y: y, mv: Math.round(mv),
+      badge: `1. 靜止期（Resting State）`,
+      title: `細胞膜處於極化靜止電位 -60 mV`,
+      desc: `電壓門控 Na⁺ 與 K⁺ 通道皆關閉；K⁺ 滲漏通道與 Na⁺/K⁺ 幫浦維持胞內負電環境。`,
+      na: `活化門關閉 / 失活門開放`,
+      k: `電壓門控關閉（僅滲漏通道開放）`
+    };
+  } else if (t < 2.0) {
+    return {
+      x: x, y: y, mv: Math.round(mv),
+      badge: `2. 去極化相（Depolarizing Phase）`,
+      title: `跨越 -40 mV 閾值，Na⁺ 通道爆發性開啟`,
+      desc: `膜電位急劇翻正並於約 2 ms 達到 +40 mV 峰值（接近 Na⁺ 平衡電位 ENa）。`,
+      na: `大量開啟（Na⁺ 湧入胞內）`,
+      k: `準備延遲開啟`
+    };
+  } else if (t < 3.0) {
+    return {
+      x: x, y: y, mv: Math.round(mv),
+      badge: `3. 再極化相（絕對不反應期）`,
+      title: `Na⁺ 通道失活門塞住通道，K⁺ 通道大開外流`,
+      desc: `處於絕對不反應期（Absolute refractory period）：因 Na⁺ 通道進入失活態，無論再強刺激皆無法引發新動作電位，確保訊號單向傳導。`,
+      na: `失活關閉（Inactivated）`,
+      k: `完全開啟（K⁺ 大量外流）`
+    };
+  } else if (t < 5.2) {
+    return {
+      x: x, y: y, mv: Math.round(mv),
+      badge: `4. 過極化相（相對不反應期）`,
+      title: `K⁺ 通道延遲關閉造成電位低衝（Undershoot）`,
+      desc: `膜電位短暫低於 -60 mV（逼近 EK）。此相對不反應期內，唯有更強的去極化刺激才能再度跨越閾值。`,
+      na: `恢復為可再次活化之關閉態`,
+      k: `仍部分開啟，緩慢關閉中`
+    };
+  } else {
+    return {
+      x: x, y: y, mv: Math.round(mv),
+      badge: `5. 回復靜止（Return to Rest）`,
+      title: `所有電壓門控通道復位，返回 -60 mV 靜止電位`,
+      desc: `Na⁺/K⁺ 幫浦持續微調濃度梯度，軸突準備好迎接下一次刺激脈衝。`,
+      na: `活化門關閉 / 失活門開放`,
+      k: `電壓門控關閉`
+    };
+  }
+}
+
+function renderAPState(t) {
+  const m = getAPMetrics(t, currentStim);
+  const timeReadout = document.getElementById('ap-time-readout');
+  const dot = document.getElementById('ap-cursor-dot');
+  const line = document.getElementById('ap-cursor-line');
+  const badge = document.getElementById('ap-phase-badge');
+  const mvEl = document.getElementById('ap-mv-readout');
+  const titleEl = document.getElementById('ap-phase-title');
+  const descEl = document.getElementById('ap-phase-desc');
+  const naEl = document.getElementById('ap-na-state');
+  const kEl = document.getElementById('ap-k-state');
+
+  if (timeReadout) timeReadout.textContent = t.toFixed(1) + ' ms';
+  if (dot) {
+    dot.setAttribute('cx', m.x.toFixed(1));
+    dot.setAttribute('cy', m.y.toFixed(1));
+  }
+  if (line) {
+    line.setAttribute('x1', m.x.toFixed(1));
+    line.setAttribute('x2', m.x.toFixed(1));
+  }
+  if (badge) badge.textContent = m.badge;
+  if (mvEl) mvEl.textContent = (m.mv > 0 ? '+' : '') + m.mv + ' mV';
+  if (titleEl) titleEl.textContent = m.title;
+  if (descEl) descEl.textContent = m.desc;
+  if (naEl) naEl.textContent = m.na;
+  if (kEl) kEl.textContent = m.k;
+}
+
+function setAPTime(val) {
+  const t = parseFloat(val);
+  if (!isNaN(t)) renderAPState(t);
+}
+
+function setAPStimulus(val) {
+  currentStim = parseInt(val, 10);
+  const stimReadout = document.getElementById('ap-stim-readout');
+  const mainCurve = document.getElementById('ap-main-curve');
+  const absBand = document.getElementById('ap-abs-band');
+  const relBand = document.getElementById('ap-rel-band');
+  const slider = document.getElementById('ap-time-slider');
+
+  if (stimReadout) {
+    stimReadout.textContent = `+${currentStim} mV（${currentStim >= 20 ? '達閾值，觸發全有脈衝' : '未達閾值'}）`;
+  }
+  if (mainCurve) {
+    if (currentStim < 20) {
+      mainCurve.setAttribute('d', 'M 65 198 L 95 198 Q 115 178 140 198 L 510 198');
+      mainCurve.setAttribute('stroke', 'var(--data-4)');
+    } else {
+      mainCurve.setAttribute('d', 'M 65 198 L 95 198 C 110 194, 120 172, 130 140 C 142 92, 152 60, 162 60 C 176 60, 195 160, 218 214 C 235 232, 275 212, 330 200 L 510 198');
+      mainCurve.setAttribute('stroke', 'var(--data-1)');
+    }
+  }
+  if (absBand) absBand.setAttribute('opacity', currentStim < 20 ? '0.1' : '0.7');
+  if (relBand) relBand.setAttribute('opacity', currentStim < 20 ? '0.1' : '0.55');
+
+  if (slider) renderAPState(parseFloat(slider.value));
+}
+
+function toggleAPPlay() {
+  const btn = document.getElementById('ap-play-btn');
+  const slider = document.getElementById('ap-time-slider');
+  if (!slider || !btn) return;
+
+  if (apTimer) {
+    clearInterval(apTimer);
+    apTimer = null;
+    btn.textContent = '播放完整脈衝';
+    return;
+  }
+
+  let cur = parseFloat(slider.value);
+  if (cur >= 8.8) cur = 0;
+  btn.textContent = '暫停演繹';
+  apTimer = setInterval(function() {
+    cur += 0.2;
+    if (cur > 9.0) {
+      clearInterval(apTimer);
+      apTimer = null;
+      btn.textContent = '播放完整脈衝';
+      return;
+    }
+    slider.value = cur.toFixed(1);
+    renderAPState(cur);
+  }, 85);
+}
+
+function resetAPSim() {
+  if (apTimer) {
+    clearInterval(apTimer);
+    apTimer = null;
+  }
+  const btn = document.getElementById('ap-play-btn');
+  const slider = document.getElementById('ap-time-slider');
+  const stim = document.getElementById('ap-stim-slider');
+  if (btn) btn.textContent = '播放完整脈衝';
+  if (stim) stim.value = '25';
+  setAPStimulus(25);
+  if (slider) slider.value = '1.5';
+  renderAPState(1.5);
+}
+
+// 5. Chapter 23 Signal Transduction Switcher
+function selectSignalPath(key) {
+  const keys = ['camp', 'ip3', 'rtk', 'tgf'];
+  keys.forEach(function(k) {
+    const btn = document.getElementById('sig-btn-' + k);
+    const view = document.getElementById('sig-view-' + k);
+    if (btn) btn.setAttribute('aria-pressed', k === key ? 'true' : 'false');
+    if (view) view.hidden = k !== key;
+  });
+}
+
+// 6. Chapter 24 Cell Cycle Explorer
+const CELL_CYCLE_DATA = {
+  g1s: {
+    code: `START / G1-S`,
+    main: `Cyclin D/E 啟動`,
+    sub: `Rb 磷酸化釋放 E2F`,
+    badge: `G1 → S 推進`,
+    badgeClass: `chip chip-pine`,
+    title: `生長因子驅動 Rb 失活與複製授權`,
+    items: [
+      { k: `細胞融合實驗（Rao & Johnson）`, v: `M 期 HeLa 細胞與 G1、S 或 G2 期細胞融合，會分別誘發未複製染色質提早濃縮、S 期染色體粉碎或 G2 提早凝縮，證實 M 期存在促分裂因子（MPF）。` },
+      { k: `Rb–E2F 開關與 CKI 降解`, v: `Ras 路徑誘導 Cyclin D-Cdk4/6 與 Cyclin E-Cdk2 磷酸化 <strong>Rb 蛋白</strong>，釋放 <strong>E2F</strong> 轉錄 S 期基因；同時 <strong>SCF 泛素連接酶</strong>標記降解 Cdk 抑制蛋白（酵母 Sic1／哺乳類 p27KIP1，p27 剔除鼠體型與胸腺顯著增大）。` },
+      { k: `複製起點授權（Licensing）`, v: `G1 期由 ORC、Cdc6/Cdt1 載入 <strong>MCM 解旋酶</strong>形成前複製複合體；進入 S 期後 S-Cdk 與 DDK 活化解旋酶並使 ORC/Cdc6/Cdt1 失活，嚴防同一週期重複複製（geminin 亦抑制再授權）。` }
+    ]
+  },
+  g2m: {
+    code: `G2 / M TRANSITION`,
+    main: `MPF 正回饋爆發`,
+    sub: `Cdc25 移除 Tyr15 抑制`,
+    badge: `G2 → M 進入有絲分裂`,
+    badgeClass: `chip chip-slate`,
+    title: `雙重磷酸化調控與 Cdk1–Cyclin B 正回饋迴路`,
+    items: [
+      { k: `活化與抑制磷酸化拮抗`, v: `Cdk1 與 mitotic cyclin（Cyclin B）結合後，CAK 磷酸化 <strong>Thr161</strong>（活化位），而 <strong>Wee1 激酶</strong>磷酸化 <strong>Tyr15</strong>（抑制位），雙重磷酸化狀態仍處於休眠。` },
+      { k: `Cdc25 磷酸酶與正回饋開關`, v: `進入 M 期前 <strong>Cdc25</strong> 移除 pTyr15 使 MPF 全面活化；活化的 M-Cdk 會反過來磷酸化並抑制 Wee1、同時活化更多 Cdc25（並抑制 PP2A-B55），形成不可逆轉的爆發性正回饋。` },
+      { k: `M-Cdk 四大直接任務`, v: `1. 瓦解核膜（Nuclear envelope breakdown）；2. 誘發染色體凝縮；3. 組裝有絲分裂紡錘體；4. 啟動特定蛋白靶向降解。` }
+    ]
+  },
+  mitosis: {
+    code: `M PHASE · SAC`,
+    main: `APC/C–Cdc20 啟動`,
+    sub: `Securin 降解 → 姊妹分離`,
+    badge: `中期到後期轉折（SAC）`,
+    badgeClass: `chip chip-gold`,
+    title: `紡錘體組裝檢查點（SAC）與 APC/C 依序活化`,
+    items: [
+      { k: `未附著動粒之等待訊號（MCC）`, v: `未連接微管的動粒經 Mps1、Bub1/Bub3、Mad1 產生活化型 <strong>Mad2-Cdc20 複合體（MCC）</strong>，死死抑制 APC/C 活性，嚴禁提前分離。` },
+      { k: `雙極張力與後期開始`, v: `一旦所有染色體於赤道板完成雙極附著且張力達標，<strong>APC/C–Cdc20</strong> 泛素化降解 <strong>Securin</strong>，釋放自由的 <strong>Separase 蛋白酶</strong>切割姊妹染色分體之間的 Cohesin（Scc1 次單元）。` },
+      { k: `退出分裂與胞質分裂`, v: `隨後 <strong>APC/C–Cdh1</strong> 完成 Cyclin B 降解使 M-Cdk 失活，細胞經由末期核膜重建與中區 Aurora-B/Centralspindlin/Ect2 誘導之 RhoA 收縮環分裂為二。` }
+    ]
+  },
+  damage: {
+    code: `DNA DAMAGE / ARREST`,
+    main: `ATM/ATR 煞車啟動`,
+    sub: `p53–p21 停滯或 Caspase 凋亡`,
+    badge: `異常警報：檢查點停滯與凋亡`,
+    badgeClass: `chip chip-alert`,
+    title: `基因組損傷防線：修復停滯 vs 程式性細胞死亡（Apoptosis）`,
+    items: [
+      { k: `G2 損傷路徑（ATR → Chk1 → Cdc25）`, v: `單股斷裂/UV 活化 <strong>ATR</strong> → 磷酸化活化 <strong>Chk1</strong> → 磷酸化 Cdc25 使其被胞質轉接蛋白（<strong>14-3-3</strong>）扣留無法入核，令 Cdk1 維持抑制而停滯於 G2。` },
+      { k: `G1 損傷路徑（ATM → Chk2 → p53 → p21）`, v: `雙股斷裂/游離輻射經 MRN 複合體活化 <strong>ATM</strong> → 活化 <strong>Chk2</strong> → 磷酸化並穩定短命蛋白 <strong>p53</strong> → 誘導轉錄 Cdk 抑制劑 <strong>p21</strong> 直接關停 G1-Cdk。` },
+      { k: `無法修復之雙途徑凋亡（Laddering & 凋亡體）`, v: `細胞皺縮、DNA 規律斷裂呈階梯狀（Laddering）、膜起泡（Blebbing）形成凋亡體由吞噬細胞清除。<strong>外在途徑</strong>：死亡受體活化 Caspase-8；<strong>內在途徑</strong>：缺乏存活因子或 p53 促粒線體釋放 <strong>Cytochrome c</strong>（Bcl-2 可抑制之），與 <strong>Apaf-1</strong> 組裝凋亡體活化 Caspase-9 → 共同啟動執行者 <strong>Caspase-3</strong>。` }
+    ]
+  }
+};
+
+function selectCellCycle(key) {
+  const d = CELL_CYCLE_DATA[key];
+  if (!d) return;
+  const codeEl = document.getElementById('cc-svg-center-code');
+  const mainEl = document.getElementById('cc-svg-center-main');
+  const subEl = document.getElementById('cc-svg-center-sub');
+  const badgeEl = document.getElementById('cc-badge');
+  const titleEl = document.getElementById('cc-title');
+  const listEl = document.getElementById('cc-list');
+
+  if (codeEl) codeEl.textContent = d.code;
+  if (mainEl) mainEl.textContent = d.main;
+  if (subEl) subEl.textContent = d.sub;
+  if (badgeEl) {
+    badgeEl.textContent = d.badge;
+    badgeEl.className = d.badgeClass;
+  }
+  if (titleEl) titleEl.textContent = d.title;
+  if (listEl) {
+    listEl.innerHTML = d.items.map(function(item) {
+      return `<li><span class="detail-meta-key">${item.k}</span>${item.v}</li>`;
+    }).join('');
+  }
+
+  Object.keys(CELL_CYCLE_DATA).forEach(function(k) {
+    const btn = document.getElementById('cc-btn-' + k);
+    if (btn) btn.setAttribute('aria-pressed', k === key ? 'true' : 'false');
+  });
+}
+
+// 7. Chapter 25 Homologous Recombination Stepper
+const HR_DATA = {
+  dsb: {
+    chip: `步驟 1 · 程式性斷裂與同源搜尋`,
+    title: `Spo11 製造雙股斷裂與 RAD51 股入侵形成 D-loop`,
+    desc: `減數分裂重組始於 Spo11 酵素切割一條染色分體；核酸外切酶修剪 5' 端留下 3' 單股尾巴，由真核 RecA 同源蛋白 RAD51 包覆搜尋同源序列，入侵非姊妹染色分體並擠開原股形成置換環（D-loop）。`
+  },
+  dhj: {
+    chip: `步驟 2 · DNA 合成與第二端捕獲`,
+    title: `延伸封口形成雙霍利迪連接（Double Holliday Junction）`,
+    desc: `以同源非姊妹染色分體為模板延伸入侵之 3' 端，使 D-loop 擴大並藉 Rad52、Rad59 捕獲另一側斷端互補配對；經聚合酶補齊與連接酶封口後，兩條同源染色體由兩處交叉點（dHJ）連結，中央夾帶錯位異源雙股 DNA 區。`
+  },
+  same: {
+    chip: `切割方向 A · 非交叉（Noncrossover）`,
+    title: `同向切割：保留原有兩側基因排列，僅留下異源雙股補丁`,
+    desc: `若兩處霍利迪連接以「相同方向」（皆切內側或皆切外側）切開並重接，兩側基因組（如 B₁–A₁ 與 B₂–A₂）不發生大片段交換，產生非交叉產物；但重組點處的錯位異源雙股若經錯配修復，可引發非孟德爾比例的基因轉換（Gene conversion）。`
+  },
+  opp: {
+    chip: `切割方向 B · 互換重組（Crossover）`,
+    title: `反向切割：兩側染色體臂互換，形成可見交叉（Chiasmata）`,
+    desc: `若兩處霍利迪連接以「相反方向」切開，重接後將使兩側染色體臂交換（產生 B₁–A₂ 與 B₂–A₁ 重組染色分體），此乃減數分裂互換的分子本質（較為常見），也是雙線期支撐同源染色體直到中期 I 正確分離的關鍵物理結。`
+  }
+};
+
+function selectHRStep(step) {
+  const keys = ['dsb', 'dhj', 'same', 'opp'];
+  keys.forEach(function(k) {
+    const btn = document.getElementById('hr-btn-' + k);
+    const svgG = document.getElementById('hr-svg-' + k);
+    if (btn) btn.setAttribute('aria-pressed', k === step ? 'true' : 'false');
+    if (svgG) svgG.style.display = k === step ? 'inline' : 'none';
+  });
+  const d = HR_DATA[step];
+  if (!d) return;
+  const chip = document.getElementById('hr-chip');
+  const title = document.getElementById('hr-title');
+  const desc = document.getElementById('hr-desc');
+  if (chip) chip.textContent = d.chip;
+  if (title) title.textContent = d.title;
+  if (desc) desc.textContent = d.desc;
+}
+
+// 8. Chapter 26 Cancer Gene Filter Matrix
+const CANCER_GENES = [
+  { cat: 'onco', tag: `Oncogene · 生長因子／受體`, name: `sis (PDGF) · erbB / HER2`, desc: `原癌基因透過點突變、基因擴增、染色體轉位、重排或病毒插入突變活化。sis 產生自泌 PDGF 刺激；erbB / HER2 則無須結合 EGF 即持續傳訊或過量擴增。` },
+  { cat: 'onco', tag: `Oncogene · 激酶級聯`, name: `SRC · RAS · RAF`, desc: `非受體酪胺酸激酶 SRC 調控黏附與骨架；小 GTPase RAS 與絲胺酸/蘇胺酸激酶 RAF 突變導致 MAPK 增殖訊號長亮不滅。` },
+  { cat: 'onco', tag: `Oncogene · 轉錄與細胞週期`, name: `MYC · Cyclin D1 · CDK4`, desc: `伯基特氏淋巴瘤中染色體轉位導致 MYC 過量表現，推進週期並誘導端粒酶；CDK4 與 CCND1 擴增強行推動細胞越過 G1 期。` },
+  { cat: 'onco', tag: `Oncogene · 抗凋亡與代謝表觀`, name: `BCL-2 · MDM2 · IDH1 · DNMT3A`, desc: `BCL-2 過量抑制粒線體凋亡、MDM2 過度促進 p53 降解。突變代謝酶 IDH1 產生異常代謝物 2-HG 干擾組織蛋白與 DNA 去甲基化，DNMT3A 則直接改寫染色質表觀遺傳狀態。` },
+  { cat: 'gate', tag: `Gatekeeper · 基因組守護者`, name: `p53 (TP53) · CDKN2A · RB`, desc: `通常需雙等位基因失活。p53 偵測 DNA 損傷啟動 G1 停滯或凋亡，喪失 p53 使受損細胞帶突變與非整倍體繼續分裂；RB 則管控 G1/S 限制點，CDKN2A 同時調控 Rb 與 p53 路徑。` },
+  { cat: 'gate', tag: `Gatekeeper · 訊號煞車`, name: `APC · PTEN · TGFβR / SMAD4`, desc: `APC 負向調控 Wnt 訊號；PTEN 將 PIP₃ 去磷酸化回 PIP₂ 阻斷 PI3K-Akt 存活訊號；TGFβ 受體與 SMAD4 喪失使癌細胞對 TGF-β 抑生長訊號產生抗性。` },
+  { cat: 'care', tag: `Caretaker · 雙股斷裂與錯配修復`, name: `BRCA1, BRCA2 · MSH2–6, MLH1`, desc: `看管人基因不直接推動分裂，但負責維持基因組穩定。BRCA1/2 負責 DNA 雙股斷裂同源修復；MSH2、MLH1、PMS1/2 負責 DNA 錯配修復（MMR），失活將導致突變率暴增。` },
+  { cat: 'care', tag: `Caretaker · 切除與跨損傷修復`, name: `XPA–XPG · XPV (POLη)`, desc: `XPA 至 XPG 負責核苷酸切除修復（修補紫外線造成的胸腺嘧啶二聚體等）；XPV 則執行 DNA 跨損傷合成（Translesion synthesis），缺損會引發著色性乾皮症與高度皮膚癌風險。` }
+];
+
+function filterCancerGenes(filter) {
+  const btns = ['all', 'onco', 'gate', 'care'];
+  btns.forEach(function(b) {
+    const el = document.getElementById('can-btn-' + b);
+    if (el) el.setAttribute('aria-pressed', b === filter ? 'true' : 'false');
+  });
+
+  const grid = document.getElementById('cancer-gene-grid');
+  if (!grid) return;
+
+  const list = filter === 'all' ? CANCER_GENES : CANCER_GENES.filter(function(g) { return g.cat === filter; });
+  grid.innerHTML = list.map(function(g) {
+    let chipClass = 'chip chip-slate';
+    if (g.cat === 'onco') chipClass = 'chip chip-alert';
+    else if (g.cat === 'care') chipClass = 'chip chip-pine';
+    return `<article class="figure-card figure-card-tight">
+      <span class="${chipClass}">${g.tag}</span>
+      <h4 style="margin: var(--space-xs) 0; font-family: var(--font-headline); font-size: 1.08rem;">${g.name}</h4>
+      <p style="margin: 0; font-size: 0.915rem;">${g.desc}</p>
+    </article>`;
+  }).join('');
+}
+
+// Initialize on load
+document.addEventListener('DOMContentLoaded', function() {
+  if (typeof lucide !== 'undefined' && lucide.createIcons) {
+    lucide.createIcons();
+  }
+  renderAPState(1.5);
+  filterCancerGenes('all');
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal-section').forEach(function(sec) {
+      observer.observe(sec);
+    });
+  } else {
+    document.querySelectorAll('.reveal-section').forEach(function(sec) {
+      sec.classList.add('is-visible');
+    });
+  }
+});
+</script>
+<script>(function(){
+const K={ch15:'細胞靠基質與六種連接「站穩」；這套機制失靈，癌細胞就容易擴散。',ch21:'科學家能複製、讀取、改寫 DNA，藉此找出基因的功能。',ch22:'神經靠離子進出產生電訊號，再用化學物質傳給下一個細胞。',ch23:'細胞收到訊號後層層放大，做出反應，最後必須關閉。',ch24:'分裂有推進器也有檢查點；減數分裂則製造遺傳差異。',ch26:'癌症是油門卡住、煞車失靈等多個錯誤累積的結果。'};
+for(const id in K){const s=document.getElementById(id);if(!s)continue;const d=document.createElement('div');d.className='keys';d.innerHTML='<b>白話重點</b>　'+K[id];const h=s.querySelector('.dossier-bar');h?h.after(d):s.prepend(d)}
+const bar=document.createElement('nav');bar.className='topbar';const L=document.createElement('div'),R=document.createElement('div');R.className='sz';bar.append(L,R);
+function btn(p,t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;p.append(b);return b}
+const map=document.getElementById('map-heading');
+const T=[['開頭',document.querySelector('main header')],['總覽',map&&map.closest('section')],...['細胞連接','分子技術','神經訊號','訊息傳遞','細胞分裂','癌症'].map((n,i)=>[n,document.getElementById(['ch15','ch21','ch22','ch23','ch24','ch26'][i])])].filter(x=>x[1]);
+const B=T.map(([n,e])=>btn(L,n,()=>e.scrollIntoView({behavior:'smooth'})));
+const Z=['小','中','大'].map((n,i)=>btn(R,n,()=>{document.documentElement.style.fontSize=['100%','112%','125%'][i];Z.forEach((z,j)=>z.setAttribute('aria-pressed',i==j))}));
+Z[0].setAttribute('aria-pressed',true);
+let last=-1;function spy(){let c=0;T.forEach(([n,e],i)=>{if(e.getBoundingClientRect().top<120)c=i});if(c==last)return;last=c;B.forEach((b,i)=>b.setAttribute('aria-pressed',i==c));L.scrollTo({left:B[c].offsetLeft-L.offsetLeft-60})}
+addEventListener('scroll',spy,{passive:true});spy();document.body.prepend(bar);
+})();</script></body>
+</html>
