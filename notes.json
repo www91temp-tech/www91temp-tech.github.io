@@ -88,6 +88,10 @@
       "folder": "Biochemistry2",
       "notes": [
         {
+          "title": "A期末指南：脂質、膽固醇與含氮化合物代謝",
+          "file": "Biochemistry2_A期末指南：脂質、膽固醇與含氮化合物代謝.html"
+        },
+        {
           "title": "Ch14 Glycolysis, Gluconeogenesis, and Pentose Phosphate Pathway",
           "file": "Biochemistry2_Ch14_Glycolysis,_Gluconeogenesis,_and_Pentose_Phosphate_Pathway.html"
         },
@@ -134,10 +138,6 @@
         {
           "title": "H Ch31 Porphyrins and Bile Pigments",
           "file": "Biochemistry2_H_Ch31_Porphyrins_and_Bile_Pigments.html"
-        },
-        {
-          "title": "★互動指南：脂質、膽固醇與含氮化合物代謝",
-          "file": "Biochemistry2_★互動指南：脂質、膽固醇與含氮化合物代謝.html"
         }
       ]
     },
