@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>細胞生物學簡稱記憶玻片</title>
+<meta name="claude:search" content="細胞生物學蛋白、基因與複合物簡稱的記憶工具。可在細胞示意圖上依位置篩選，翻卡、做選擇題，並比較易混淆名詞。Cell biology abbreviation flashcards.">
+<style>
+:root{--bg:#f7f5fa;--card:#fff;--ink:#261d3d;--mute:#6d6485;--hema:#4b3a8f;--eosin:#c8437a;--line:#ddd5ea;--ok:#1f7a62;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17122a;--card:#221b3a;--ink:#eee9f8;--mute:#aca2c6;--hema:#a795ee;--eosin:#f07fac;--line:#3b315c;--ok:#62cfae;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17122a;--card:#221b3a;--ink:#eee9f8;--mute:#aca2c6;--hema:#a795ee;--eosin:#f07fac;--line:#3b315c;--ok:#62cfae;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:16px}
+h1{font-size:1.6rem;color:var(--hema);margin:4px 0}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+button{cursor:pointer}button[aria-pressed="true"]{background:var(--hema);border-color:var(--hema);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}input{flex:1;min-width:140px}
+.cell{border:2px dashed var(--line);border-radius:24px;padding:8px;text-align:center}
+.mem{border:4px double var(--eosin);border-radius:40px;padding:8px}
+.org{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:8px;flex-wrap:wrap}
+.org .nu{border-radius:50%;width:110px;height:110px;border:3px solid var(--hema)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.c{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--hema);border-radius:10px;padding:12px;text-align:left}
+.c.done{border-top-color:var(--ok)}
+.c b{font-size:1.45rem;color:var(--hema);display:block}.c small{color:var(--mute);display:block}
+.c p{margin:6px 0}.hook{color:var(--eosin)}
+.c .mark{display:block;margin-left:auto;font-size:.7rem;line-height:1.4;padding:1px 7px;color:var(--mute);background:none;border-radius:6px}
+.big{max-width:520px;margin:auto;min-height:300px}
+</style>
+</head>
+<body>
+<main>
+<h1>細胞生物學簡稱記憶玻片</h1>
+<div>先記「它在哪裡」，再記「它做什麼」。點細胞圖的部位可篩選。</div>
+<div class="row" id="modes"></div>
+<div class="cell"><button data-l="外">細胞外基質</button>
+<div class="mem"><button data-l="膜">細胞膜與接合</button>
+<div class="org"><button data-l="質">細胞質</button><button data-l="核" class="nu">細胞核</button><button data-l="胞器">粒線體／囊泡</button></div></div></div>
+<div class="row"><select id="ch" aria-label="章節"></select><input id="q" placeholder="搜尋簡稱或功能" aria-label="搜尋"><button data-l="">全部位置</button></div>
+<div id="count"></div>
+<div id="view"></div>
+</main>
+<script>
+// 簡稱|全名與中文|章|位置|功能|記憶鉤
+const D=`ECM|Extracellular matrix~細胞外基質|15|外|支撐細胞、傳遞訊號；癌細胞轉移需降解它|細胞住的「鋼筋水泥」
+BL|Basal lamina~基底板|15|外|上皮下方的薄層基質，含第四型膠原與 laminin|上皮的地墊
+FA|Focal adhesion~焦點黏附|15|膜|integrin 連接 ECM 與肌動蛋白絲|爬行時的「腳掌」
+HD|Hemidesmosome~半橋粒|15|膜|integrin 連接基底板與中間絲|半顆鈕扣，扣在地板上
+AJ|Adherens junction~黏著接合|15|膜|cadherin 連接相鄰細胞的肌動蛋白絲|A 配 Actin
+DS|Desmosome~橋粒|15|膜|cadherin 連接相鄰細胞的中間絲，抗拉扯|細胞間的鉚釘
+TJ|Tight junction~緊密接合|15|膜|claudin、occludin 封住細胞間隙|防水膠條
+GJ|Gap junction~間隙接合|15|膜|connexin 組成通道，讓離子與小分子直通|兩戶打通的小門
+GFP|Green fluorescent protein~綠色螢光蛋白|21|質|融合標記，活細胞中追蹤蛋白位置（可到各胞器）|幫蛋白掛綠燈
+FRET|Fluorescence (Förster) resonance energy transfer~螢光共振能量轉移|21|質|兩螢光分子距離小於約 10 nm 才轉移能量，偵測交互作用|靠得夠近才傳電
+FRAP|Fluorescence recovery after photobleaching~光漂白後螢光恢復|21|膜|測量分子移動性|塗黑後看誰補位
+PCR|Polymerase chain reaction~聚合酶連鎖反應|21|核|體外指數放大 DNA|DNA 影印機
+CRISPR|Clustered regularly interspaced short palindromic repeats（Cas9: CRISPR-associated protein 9）~常間回文重複序列叢集（Cas9 基因編輯系統）|21|核|guide RNA 帶 Cas9 切割指定 DNA|有導航的剪刀
+RNAi|RNA interference~RNA 干擾|21|質|降解目標 mRNA，降低基因表現|攔截信件
+SDS-PAGE|Sodium dodecyl sulfate–polyacrylamide gel electrophoresis~十二烷基硫酸鈉－聚丙烯醯胺膠體電泳|21|質|依分子量分離變性蛋白（實驗技術）|蛋白賽跑，小的跑快
+SNARE|Soluble NSF attachment protein receptor~可溶性 NSF 附著蛋白受體|22|胞器|促使囊泡與膜融合、釋放神經傳導物；肉毒桿菌毒素可切割|拉鍊拉上，囊泡併膜
+GPCR|G protein-coupled receptor~G 蛋白偶聯受體|23|膜|配體結合後活化 G 蛋白|穿膜七次
+RTK|Receptor tyrosine kinase~受體酪胺酸激酶|23|膜|二聚化後自體磷酸化，招募下游蛋白|兩人牽手才開機
+cAMP|Cyclic adenosine monophosphate~環腺苷單磷酸|23|質|第二信使，主要活化 PKA|c 是 cyclic，A 找 PKA
+IP₃|Inositol 1,4,5-trisphosphate~肌醇 1,4,5-三磷酸|23|質|打開內質網 Ca²⁺ 通道|IP₃ 放鈣
+Ras|Ras small GTPase（名稱源自 Rat sarcoma）~Ras 小型 GTP 水解酶|23|膜|接 RTK 訊號，啟動 Raf→MEK→ERK|GTP 開、GDP 關
+APC/C|Anaphase-promoting complex/cyclosome~後期促進複合物|24|核|泛素連接酶；標記 securin 與 cyclin B 使其降解|放行姊妹染色分體
+Cdk|Cyclin-dependent kinase~週期素依賴性激酶|24|核|與 cyclin 結合後磷酸化目標，推動週期|引擎 Cdk，鑰匙 cyclin
+NES|Nuclear export signal~核輸出訊號|24|核|讓蛋白（如 cyclin B 複合體）輸出細胞核|Exit 出口證
+ROCK|Rho-associated protein kinase~Rho 相關蛋白激酶|24|質|促進肌凝蛋白輕鏈磷酸化，幫助收縮環收縮|Rho 叫它勒緊腰帶
+ATM|Ataxia-telangiectasia mutated kinase~毛細血管擴張性運動失調突變激酶|24|核|偵測雙股斷裂，活化 Chk2 與 p53|DNA 火警主機
+MRN|MRE11–RAD50–NBS1 complex~MRE11–RAD50–NBS1 複合物|24|核|最先抓住斷裂端，招募 ATM|到場的第一人
+Chk1/2|Checkpoint kinase 1/2~檢查點激酶 1／2|24|核|磷酸化抑制 Cdc25，使週期暫停|Check：先停車檢查
+Cdc25|Cell division cycle 25 phosphatase~細胞分裂週期蛋白 25 磷酸酶|24|核|移除 Cdk 抑制性磷酸，活化 Cdk|鬆開 Cdk 手煞車
+p21|Cyclin-dependent kinase inhibitor 1A（p21）~週期素依賴性激酶抑制蛋白 1A|24|核|由 p53 誘導，抑制 Cdk-cyclin|p53 派出的煞車
+14-3-3σ|14-3-3 sigma protein（Stratifin）~14-3-3σ 轉接蛋白|24|質|將 Cdk1-cyclin B 扣留在細胞質，阻止進入 M 期|門外扣留
+Aurora B|Aurora kinase B~極光激酶 B|24|核|拆除張力不足的動粒微管附著|沒拉緊就重綁
+MPF|Maturation- (M phase-) promoting factor~成熟（M 期）促進因子|25|核|推動進入 M 期與卵母細胞成熟|M-phase 發動器
+Emi2|Early mitotic inhibitor 2~早期有絲分裂抑制蛋白 2|25|質|抑制 APC/C，使卵停在中期 II|等精子才放行
+Sgo|Shugoshin~守護蛋白|25|核|減數分裂 I 保護著絲粒 cohesin|日文「守護神」
+DSB|DNA double-strand break~DNA 雙股斷裂|25|核|損傷型態，也是重組起點（非蛋白）|兩股都斷
+RAD51|RAD51 recombinase（RecA homolog）~RAD51 重組酶（RecA 同源蛋白）|25|核|包覆單股 DNA，尋找同源序列並入侵|DNA 紅娘
+EGFR|Epidermal growth factor receptor~表皮生長因子受體|26|膜|RTK；erbB 致癌基因產物可持續活化|E 找表皮
+HER2|Human epidermal growth factor receptor 2~人類表皮生長因子受體 2|26|膜|EGFR 家族成員，乳癌常擴增|HER2 不等於 EGFR(HER1)
+PDGF|Platelet-derived growth factor~血小板衍生生長因子|26|外|刺激增殖；sis 致癌基因編碼其相關蛋白|傷口叫細胞來補
+TGF-β|Transforming growth factor beta~轉化生長因子 β|26|外|正常時抑制增殖，經 Smad 傳訊|早期踩煞車，晚期可助轉移
+SRC|SRC proto-oncogene tyrosine-protein kinase~SRC 原致癌基因酪胺酸激酶|26|膜|第一個發現的致癌基因產物之一|唸作 sarc（肉瘤）
+RAF|RAF serine/threonine kinase（Rapidly accelerated fibrosarcoma）~RAF 絲胺酸／蘇胺酸激酶|26|質|Ras 下游，活化 MEK|Ras 之後是 Raf
+PI3K|Phosphoinositide 3-kinase~磷脂醯肌醇 3-激酶|26|膜|產生 PIP₃，招募 Akt|生存路線起點
+AKT|AKT serine/threonine kinase（Protein kinase B, PKB）~蛋白激酶 B|26|質|促進存活與生長、抑制凋亡|Akt 讓細胞「活著」
+PTEN|Phosphatase and tensin homolog~磷酸酶與張力蛋白同源物|26|質|去除 PIP₃ 磷酸，拮抗 PI3K|PI3K 的橡皮擦
+RB|Retinoblastoma protein~視網膜母細胞瘤蛋白|26|核|結合 E2F 守住限制點；被 Cdk 磷酸化後放手|G1 的閘門
+E2F|E2F transcription factor（E2 factor）~E2F 轉錄因子|26|核|啟動 S 期基因|Rb 抓住的鑰匙
+p53|Tumor protein p53~腫瘤蛋白 p53|26|核|DNA 損傷時停週期、修復或凋亡|基因體守護者
+MDM2|Mouse double minute 2 homolog~小鼠雙微體 2 同源蛋白|26|核|標記 p53 使其降解|p53 的剋星
+CDKN2A|Cyclin-dependent kinase inhibitor 2A~週期素依賴性激酶抑制基因 2A|26|核|p16 抑制 CDK4/6；ARF 抑制 MDM2|一基因顧 Rb 和 p53
+CCND1|Cyclin D1~週期素 D1|26|核|活化 CDK4/6，過量促進增殖|D 是 G1 的油門
+BCL-2|B-cell lymphoma 2~B 細胞淋巴瘤蛋白 2|26|胞器|粒線體外膜，抑制凋亡|粒線體的保鏢
+MYC|MYC proto-oncogene transcription factor（Myelocytomatosis）~MYC 原致癌轉錄因子|26|核|促進增殖；Burkitt 淋巴瘤中因轉位過度表現|t(8;14) 油門卡住
+HIF|Hypoxia-inducible factor~缺氧誘導因子|26|核|缺氧時啟動血管新生等基因|缺氧求救
+IDH|Isocitrate dehydrogenase~異檸檬酸脫氫酶|26|胞器|把異檸檬酸轉成 α-KG；突變酶產生 2-HG（IDH1 在細胞質，IDH2 在粒線體）|突變做出假貨 2-HG
+2-HG|2-Hydroxyglutarate~2-羥基戊二酸|26|質|致癌代謝物，干擾依賴 α-KG 的去甲基酶|長得像 α-KG 的冒牌貨
+DNMT3A|DNA methyltransferase 3 alpha~DNA 甲基轉移酶 3A|26|核|建立新的 DNA 甲基化|de novo 蓋章
+miRNA|MicroRNA~微小 RNA|26|質|抑制 mRNA；miR-17–92 促癌，miR-15a/16-1 抑癌|小 RNA 可油可煞
+APC|Adenomatous polyposis coli~腺瘤性大腸息肉蛋白|26|質|降解 β-catenin，抑制 Wnt；看門基因|大腸瘜肉守門員
+SMAD4|SMAD family member 4~SMAD 家族成員 4|26|核|入核調控抑制增殖的基因|TGF-β 的信差
+NF1|Neurofibromin 1~神經纖維瘤蛋白 1|26|質|促使 Ras 水解 GTP，關閉 Ras|Ras 的關機鍵
+BRCA1/2|Breast cancer susceptibility proteins 1/2~乳癌易感蛋白 1／2|26|核|同源重組修復雙股斷裂；看守基因|幫 RAD51 上工
+MMR|DNA mismatch repair~DNA 錯配修復|26|核|DNA 錯配修復（MSH4/5 主要用於減數分裂重組）|抓錯字
+XPA–G|Xeroderma pigmentosum complementation group A–G proteins~著色性乾皮症 A–G 群蛋白|26|核|核苷酸切除修復，除去紫外線損傷|剪掉曬傷段落
+POLη|DNA polymerase eta（XPV）~DNA 聚合酶 η|26|核|跨越胸腺嘧啶二聚體合成 DNA|遇路障直接跨`.split("\n").map(s=>s.split("|"));
+const X=[["APC 與 APC/C","APC：抑制 Wnt 的腫瘤抑制基因。APC/C：有絲分裂的泛素連接酶。兩者無關。"],["p16、p21、p53","p53 是轉錄因子；p21 抑制多種 Cdk；p16 專抑 CDK4/6。"],["ATM、Chk、Cdc25","ATM→Chk2 ┤Cdc25 → Cdk 無法活化 → 週期暫停。"],["AJ、DS、HD、FA","細胞對細胞：AJ（肌動蛋白）、DS（中間絲）。細胞對基質：FA（肌動蛋白）、HD（中間絲）。"],["PI3K、PTEN","PI3K 把 PIP₂ 變 PIP₃；PTEN 變回去。"],["看門與看守","看門基因直接管增殖與死亡；看守基因管 DNA 修復，壞了突變會累積。"]];
+const LN={外:"細胞外",膜:"細胞膜",質:"細胞質",核:"細胞核",胞器:"胞器"};
+let mode="瀏覽",loc="",i=0,flip=false,score=[0,0],qz=null,done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem("done")||"[]"))}catch(e){}
+const $=s=>document.querySelector(s);
+ch.innerHTML='<option value="">全部章節</option>'+[15,21,22,23,24,25,26].map(c=>`<option value="${c}">Ch ${c}${c==21?"（補充）":""}</option>`).join("");
+const list=()=>D.filter(d=>(!loc||d[3]==loc)&&(!ch.value||d[2]==ch.value)&&d.join(" ").toLowerCase().includes(q.value.trim().toLowerCase()));
+const card=d=>`<div class="c ${done.has(d[0])?"done":""}"><b>${d[0]}</b><small lang="en">${d[1].split("~")[0]}</small><small>${d[1].split("~")[1]}</small><small>${LN[d[3]]}，Ch ${d[2]}</small><p>${d[4]}</p><p class="hook">${d[5]}</p><button class="mark" data-done="${d[0]}">${done.has(d[0])?"已記住 ✓":"標記記住"}</button></div>`;
+function newQ(L){const a=L[Math.random()*L.length|0],o=new Set([a]);while(o.size<4)o.add(D[Math.random()*D.length|0]);qz={a,o:[...o].sort(()=>Math.random()-.5),p:null}}
+function draw(){
+modes.innerHTML=["瀏覽","翻卡","測驗","易混淆"].map(m=>`<button data-m="${m}" aria-pressed="${m==mode}">${m}</button>`).join("");
+document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==loc));
+let L=list(),h="";
+count.textContent=mode=="易混淆"?"":`${L.length} 個名詞，已記住 ${L.filter(d=>done.has(d[0])).length} 個`;
+if(mode=="易混淆")h='<div class="grid">'+X.map(x=>`<div class="c"><b>${x[0]}</b><p>${x[1]}</p></div>`).join("")+"</div>";
+else if(!L.length)h="<p>找不到名詞，請清除搜尋或改選位置、章節。</p>";
+else if(mode=="瀏覽")h='<div class="grid">'+L.map(card).join("")+"</div>";
+else if(mode=="翻卡"){const U=L.filter(d=>!done.has(d[0])),S=U.length?U:L;i%=S.length;const d=S[i];
+h=`<div class="big">${flip?card(d):`<div class="c"><b>${d[0]}</b><p>它在哪裡？做什麼？先說出口再翻面。</p></div>`}<div class="row"><button data-a="flip">翻面</button><button data-a="next">下一張</button></div></div>`}
+else{if(!qz||!L.includes(qz.a))newQ(L);const{a,o,p}=qz;
+h=`<div class="big c"><p>位於${LN[a[3]]}：${a[4]}</p><div class="row">${o.map(d=>`<button data-p="${d[0]}">${d[0]}${p?(d==a?" ✓":d[0]==p?" ✗":""):""}</button>`).join("")}</div>${p?`<p class="hook">${a[0]}：${a[5]}</p><button data-a="nq">下一題</button>`:""}<small>答對 ${score[0]}／${score[1]}</small></div>`}
+view.innerHTML=h}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const s=b.dataset;
+if(s.m)mode=s.m;if("l"in s){loc=s.l;i=0;flip=false}
+if(s.done){done.has(s.done)?done.delete(s.done):done.add(s.done);flip=false;try{localStorage.setItem("done",JSON.stringify([...done]))}catch(e){}}
+if(s.a=="flip")flip=!flip;if(s.a=="next"){i++;flip=false}if(s.a=="nq")qz=null;
+if(s.p&&qz&&!qz.p){qz.p=s.p;score[1]++;if(s.p==qz.a[0])score[0]++}
+draw()});
+ch.onchange=q.oninput=()=>{i=0;flip=false;draw()};
+draw();
+</script>
+</body>
+</html>
