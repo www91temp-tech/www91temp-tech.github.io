@@ -1,0 +1,2722 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>生物化學互動式視覺指南：脂質、膽固醇與含氮化合物代謝</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Soft semantic tints derived for badges & highlights */
+      --tint-gold: #f5e6c4;
+      --tint-slate: #e4eef2;
+      --tint-pine: #e2efe9;
+      --tint-brick: #f7e4e1;
+      --border-muted: #c8c4b8;
+
+      /* Fonts (Traditional Chinese + Briefing Latin pairing) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --hairline-rule: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared semantic & focus tokens */
+      --positive: #2b6e52;
+      --warning: #b86e00;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+    .dossier-meta-latin {
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      margin-bottom: 0;
+      max-width: 65ch;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    p.section-deck {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 65ch;
+    }
+    h3.card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose-muted {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      margin: 0 0 var(--space-md) 0;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    /* Navigation index strip (in-flow jump links, not tabs) */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--hairline-rule);
+      border-bottom: var(--hairline-rule);
+      margin-top: var(--space-lg);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .toc-link .toc-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Cards and containers */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.35rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+
+    /* Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-even {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 440px) {
+      .card-inner-2col {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 439px) {
+      .card-inner-2col {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Buttons & Segmented Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-muted);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn.is-active, .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-gold.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-pine.is-active {
+      background: var(--data-3);
+      color: var(--surface-container-low);
+      border-color: var(--data-3);
+    }
+    .btn-brick.is-active {
+      background: var(--data-4);
+      color: var(--surface-container-low);
+      border-color: var(--data-4);
+    }
+
+    /* Form Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .select-input, .num-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--border-muted);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .range-input {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Tags & Chips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 600;
+      font-family: var(--font-label);
+    }
+    .tag-gold { background: var(--tint-gold); color: var(--tertiary); }
+    .tag-slate { background: var(--tint-slate); color: var(--data-1); }
+    .tag-pine { background: var(--tint-pine); color: var(--data-3); }
+    .tag-brick { background: var(--tint-brick); color: var(--data-4); }
+    .tag-neutral { background: var(--surface-container); color: var(--on-surface-variant); }
+
+    /* Tables */
+    .data-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    table.data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-rule);
+      vertical-align: top;
+    }
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+    table.data-table td.num, table.data-table th.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    table.data-table tr.is-highlighted {
+      background: var(--tint-gold);
+    }
+
+    /* Interactive SVG Diagram */
+    .svg-stage {
+      width: 100%;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .svg-node:hover .node-box,
+    .svg-node:focus-visible .node-box {
+      stroke-width: 2.5px;
+      stroke: var(--primary-container);
+    }
+    .svg-node.is-selected .node-box {
+      stroke-width: 2.5px;
+      stroke: var(--outline);
+      fill: var(--tint-gold);
+    }
+    .svg-path-dim { opacity: 0.25; }
+    .svg-path-active { opacity: 1; }
+
+    /* Stepper Progress Bars */
+    .step-track {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .step-chip {
+      min-height: 44px;
+      padding: var(--space-sm);
+      background: var(--surface-container);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .step-chip:hover {
+      background: var(--surface-container-high);
+    }
+    .step-chip.is-active {
+      background: var(--surface-container-low);
+      box-shadow: inset 0 0 0 2px var(--secondary);
+    }
+    .step-chip-num {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .step-chip-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Proportional meter bars */
+    .meter-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .meter-val {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .meter-track {
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .fill-1 { background: var(--data-1); }
+    .fill-2 { background: var(--data-2); }
+    .fill-3 { background: var(--data-3); }
+    .fill-4 { background: var(--data-4); }
+
+    /* Chart containers */
+    .chart-box {
+      position: relative;
+      min-height: 330px;
+      width: 100%;
+    }
+
+    /* Collapsible secondary detail */
+    details.note-drawer {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-md);
+    }
+    details.note-drawer summary {
+      cursor: pointer;
+      font-weight: 600;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      color: var(--secondary);
+      list-style: none;
+    }
+    details.note-drawer summary::-webkit-details-marker { display: none; }
+    details.note-drawer summary::before {
+      content: "+";
+      font-family: var(--font-label);
+      font-weight: 700;
+      margin-right: var(--space-sm);
+      color: var(--primary);
+    }
+    details.note-drawer[open] summary::before {
+      content: "−";
+    }
+    details.note-drawer .drawer-body {
+      padding-top: var(--space-sm);
+      border-top: var(--hairline-rule);
+      font-size: 0.9375rem;
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Formula callout */
+    .rxn-formula {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--secondary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      overflow-x: auto;
+      margin: var(--space-sm) 0;
+    }
+
+    /* Amino acid pill grid */
+    .aa-pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .aa-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-muted);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .aa-pill:hover { background: var(--surface-container); }
+    .aa-pill.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .split-grid, .split-even {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  
+:root{color-scheme:light dark;--background:#f5f7f8;--surface-container:#eaeff1;--outline-variant:#d5dde0;--on-surface-variant:#424a4f;--font-headline:'Noto Sans TC',system-ui,sans-serif;--font-body:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;--font-label:'Noto Sans TC',system-ui,sans-serif;--body-size:1rem;--label-size:.875rem;--rounded:8px;--rounded-lg:14px;--label-tracking:.02em;--heading-tracking:0}
+@media(prefers-color-scheme:dark){:root{--background:#111619;--surface-container-low:#1a2126;--surface-container:#232c32;--surface-container-high:#2e3940;--on-surface:#eef1f2;--on-surface-variant:#bcc6cb;--outline:#a9b6bc;--outline-variant:#37434a;--border-muted:#55636b;--primary:#eef1f2;--on-primary:#111619;--secondary:#8fd0e3;--tertiary:#f0c566;--data-1:#7cc3d8;--data-2:#efb23a;--data-3:#74c79d;--data-4:#f0917f;--data-context:#66706f;--tint-gold:#453815;--tint-slate:#17323d;--tint-pine:#173428;--tint-brick:#43221d;--focus:#8fd0e3;}}
+html{font-size:112.5%;scroll-padding-top:5rem}
+body{font-size:1rem;line-height:1.8}
+.topbar{position:sticky;top:0;z-index:20;display:flex;gap:.5rem;align-items:center;justify-content:space-between;padding:.4rem 1rem;background:var(--surface-container-low);border-bottom:1px solid var(--outline-variant)}
+.topbar nav{display:flex;overflow-x:auto;gap:.25rem;min-width:0}
+.topbar a,.fs button{white-space:nowrap;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 .7rem;border-radius:8px;font-size:.9rem;color:var(--on-surface);text-decoration:none;background:none;border:0;cursor:pointer}
+.topbar a[aria-current],.fs button[aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
+.fs{display:flex;flex:none}
+.reveal-section{opacity:1;transform:none}
+section{padding-top:1rem}
+.plain{background:var(--tint-gold);padding:.7rem 1rem;border-radius:8px;max-width:65ch}
+.prose-muted,.drawer-body,table.data-table{font-size:.95rem;line-height:1.8}
+.dossier-meta,.field-label,.tag,.step-chip-num,.step-chip-title{font-size:.875rem}
+.rxn-formula{line-height:1.9;font-variant-numeric:tabular-nums}
+.figure-card{box-shadow:none}
+.select-input{max-width:100%}
+.svg-stage{overflow-x:auto}
+.svg-stage svg{min-width:620px}
+@media(max-width:900px){.split-grid,.split-even{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.topbar{flex-direction:column;align-items:stretch;gap:0}.fs{justify-content:flex-end}.dossier-bar{gap:.25rem}}
+</style>
+</head>
+<body>
+  <div class="topbar"><nav aria-label="快速導覽"><a href="#sec-overview">開頭</a><a href="#sec-hub">總覽</a><a href="#sec-catabolism">脂肪分解</a><a href="#sec-biosynthesis">脂質合成</a><a href="#sec-cholesterol">膽固醇</a><a href="#sec-nitrogen">尿素循環</a><a href="#sec-coenzymes">輔酶</a></nav><div class="fs" role="group" aria-label="字級"><button type="button" data-fs="100%">小</button><button type="button" data-fs="112.5%" aria-pressed="true">中</button><button type="button" data-fs="131.25%">大</button></div></div>
+<main class="page-grid">
+
+    <!-- HERO / OPENING DOSSIER -->
+    <header id="sec-overview">
+      <div class="dossier-bar">
+        <span class="dossier-pill">生物化學互動指南</span>
+        <span class="dossier-meta">中間代謝視覺指南 · 脂質、膽固醇、脂蛋白與含氮化合物</span>
+      </div>
+      <h1 class="title">生命能量的交響：脂質代謝與含氮化合物網路</h1>
+      <p class="standfirst">
+        從脂肪滴動員產生的 108 分子 ATP、18 個乙醯輔酶 A 構築的膽固醇四環骨架，到橫跨粒線體與細胞質的尿素循環與一碳單位輔酶網絡——本互動指南整合五大生化章節，帶您沿著器官與胞器隔室追蹤能量與氮元素的去向。
+      </p>
+
+      <nav class="toc-strip" aria-label="章節目錄">
+        <a class="toc-link" href="#sec-hub"><span class="toc-code">00</span>代謝樞紐圖</a>
+        <a class="toc-link" href="#sec-catabolism"><span class="toc-code">01</span>脂肪酸分解與酮體</a>
+        <a class="toc-link" href="#sec-biosynthesis"><span class="toc-code">02</span>脂質與膜磷脂合成</a>
+        <a class="toc-link" href="#sec-cholesterol"><span class="toc-code">03</span>膽固醇與脂蛋白運輸</a>
+        <a class="toc-link" href="#sec-nitrogen"><span class="toc-code">04</span>含氮代謝與尿素循環</a>
+        <a class="toc-link" href="#sec-coenzymes"><span class="toc-code">05</span>PLP、葉酸與 B₁₂ 輔酶</a>
+      </nav>
+<details class="note-drawer"><summary>第一次讀？先認識 4 個名詞</summary><div class="drawer-body"><p><strong>ATP</strong>：細胞通用的能量貨幣。<br><strong>酵素</strong>：加快體內化學反應的蛋白質。<br><strong>粒線體</strong>：細胞的發電廠。<br><strong>輔酶 A（CoA）</strong>：搬運碳原子片段的分子。</p></div></details>
+    </header>
+
+    <!-- KEY METRICS ROW -->
+    <section aria-label="核心代謝量化指標">
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <div class="dossier-meta">棕櫚醯-CoA 完全氧化</div>
+          <div class="value" style="color: var(--data-1);">108 ATP</div>
+          <p class="prose-muted" style="margin: var(--space-xs) 0 0 0;">7 輪 β-氧化產生 7 FADH₂、7 NADH 與 8 Acetyl-CoA（扣除活化消耗 2 ATP 當量，淨產 <strong>106 ATP</strong>）。</p>
+        </div>
+        <div class="figure-card">
+          <div class="dossier-meta">膽固醇生合成總需求</div>
+          <div class="value" style="color: var(--data-3);">18 Acetyl-CoA</div>
+          <p class="prose-muted" style="margin: var(--space-xs) 0 0 0;">經五階段與 18 分子 ATP、NADPH 及 O₂ 轉化為 27 碳膽固醇，70–80% 於肝臟合成。</p>
+        </div>
+        <div class="figure-card">
+          <div class="dossier-meta">乳糜微粒三酸甘油酯占比</div>
+          <div class="value" style="color: var(--data-2);">85 wt%</div>
+          <p class="prose-muted" style="margin: var(--space-xs) 0 0 0;">密度小於 1.006 g/mL，經淋巴系統將膳食脂肪運至微血管，由 ApoC-II 活化脂蛋白脂解酶（LPL）。</p>
+        </div>
+        <div class="figure-card">
+          <div class="dossier-meta">尿素循環每圈能量代價</div>
+          <div class="value" style="color: var(--data-4);">3 ATP（4 高能鍵）</div>
+          <p class="prose-muted" style="margin: var(--space-xs) 0 0 0;">消耗 2 ATP 生成胺甲醯磷酸，再耗 1 ATP 生成 AMP + PPᵢ，將有毒 NH₄⁺ 與 Asp 轉為無毒尿素。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 00: METABOLIC HUB & COMPARTMENTS -->
+    <section id="sec-hub" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">第 0 章</span>
+        <span class="dossier-meta">細胞隔室與荷爾蒙切換樞紐</span>
+      </div>
+      <h2 class="section-title">乙醯輔酶 A 是分解與合成的分水嶺，細胞隔室防止無效循環</h2>
+<p class="plain"><strong>白話重點　</strong>身體吃飽時把多餘能量存起來，飢餓時再拿出來燒。乙醯輔酶 A 是兩條路的交會點。</p>
+      <p class="section-deck">
+        脂質與胺基酸的代謝並非單一空間的混戰：氧化分解發生在粒線體基質，生合成則鎖定細胞質與平滑內質網。點擊下方圖譜節點或切換荷爾蒙狀態，觀察代謝流向如何受胰島素與升糖素精準調控。
+      </p>
+
+      <div class="split-grid">
+        <div class="figure-card">
+          <div class="control-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+            <div class="btn-row" role="group" aria-label="荷爾蒙代謝狀態切換">
+              <button type="button" class="btn btn-pine is-active" id="btn-state-fed" onclick="setMetabolicState('fed')">進食狀態（高胰島素）</button>
+              <button type="button" class="btn btn-brick" id="btn-state-fasted" onclick="setMetabolicState('fasted')">飢餓／壓力（高升糖素・腎上腺素）</button>
+            </div>
+            <span class="tag tag-slate" id="hub-state-badge">合成主導：糖解與脂質生成</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 680 420" role="img" aria-label="細胞隔室代謝樞紐互動圖">
+              <defs>
+                <marker id="arrow-pine" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--data-3)"/>
+                </marker>
+                <marker id="arrow-brick" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--data-4)"/>
+                </marker>
+                <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--data-2)"/>
+                </marker>
+              </defs>
+              <!-- Cytosol background zone -->
+              <rect x="10" y="10" width="660" height="400" rx="8" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="24" y="34" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface-variant)">CYTOSOL 細胞質（NADPH 還原力・ACP 載體）</text>
+
+              <!-- Mitochondrion compartment -->
+              <rect x="28" y="155" width="380" height="238" rx="16" fill="var(--tint-slate)" stroke="var(--data-1)" stroke-width="2"/>
+              <text x="44" y="180" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--data-1)">MITOCHONDRION 粒線體基質（CoA 載體・NADH / FADH₂）</text>
+
+              <!-- Smooth ER compartment -->
+              <rect x="430" y="155" width="224" height="238" rx="12" fill="var(--tint-pine)" stroke="var(--data-3)" stroke-width="1.8"/>
+              <text x="444" y="180" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--data-3)">SMOOTH ER 平滑內質網</text>
+
+              <!-- Connecting flux arrows -->
+              <!-- Glucose -> Pyruvate -> Acetyl-CoA (fed) -->
+              <path id="flux-glycolysis" d="M 110 102 L 155 204" stroke="var(--data-3)" stroke-width="3" fill="none" marker-end="url(#arrow-pine)"/>
+              <!-- Citrate shuttle Mito -> Cytosol (fed) -->
+              <path id="flux-citrate" d="M 270 206 C 300 140, 320 120, 340 104" stroke="var(--data-3)" stroke-width="3" fill="none" stroke-dasharray="5 3" marker-end="url(#arrow-pine)"/>
+              <!-- Malonyl-CoA inhibits CPT-I -->
+              <path id="flux-cpt1-block" d="M 330 102 L 145 278" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="4 4" fill="none" marker-end="url(#arrow-brick)"/>
+              <!-- Lipolysis -> Beta-oxidation (fasted) -->
+              <path id="flux-lipolysis" d="M 90 104 L 90 276" stroke="var(--data-4)" stroke-width="3" fill="none" marker-end="url(#arrow-brick)"/>
+              <!-- Ketogenesis (fasted) -->
+              <path id="flux-ketone" d="M 235 258 L 245 320" stroke="var(--data-2)" stroke-width="3" fill="none" marker-end="url(#arrow-gold)"/>
+              <!-- Acetyl-CoA -> Cholesterol in ER -->
+              <path id="flux-chol" d="M 420 102 L 495 202" stroke="var(--data-3)" stroke-width="2.5" fill="none" marker-end="url(#arrow-pine)"/>
+              <!-- Urea cycle Mito <-> Cytosol -->
+              <path id="flux-urea" d="M 340 340 C 400 340, 420 330, 446 325" stroke="var(--data-4)" stroke-width="2.5" fill="none" marker-end="url(#arrow-brick)"/>
+
+              <!-- Clickable Nodes -->
+              <g class="svg-node is-selected" id="hub-node-acetyl" tabindex="0" onclick="selectHubNode('acetyl')" onkeydown="if(event.key==='Enter'||event.key===' ')selectHubNode('acetyl')">
+                <rect class="node-box" x="148" y="206" width="154" height="52" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="225" y="229" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">乙醯輔酶 A（Acetyl-CoA）</text>
+                <text x="225" y="247" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">中央代謝交叉樞紐</text>
+              </g>
+
+              <g class="svg-node" id="hub-node-betaox" tabindex="0" onclick="selectHubNode('betaox')" onkeydown="if(event.key==='Enter'||event.key===' ')selectHubNode('betaox')">
+                <rect class="node-box" x="42" y="280" width="136" height="52" rx="6" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="1.5"/>
+                <text x="110" y="303" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--on-surface)">β-氧化螺旋</text>
+                <text x="110" y="321" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--data-1)">CPT-I 肉鹼穿梭</text>
+              </g>
+
+              <g class="svg-node" id="hub-node-ketone" tabindex="0" onclick="selectHubNode('ketone')" onkeydown="if(event.key==='Enter'||event.key===' ')selectHubNode('ketone')">
+                <rect class="node-box" x="192" y="324" width="128" height="52" rx="6" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="1.5"/>
+                <text x="256" y="347" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--on-surface)">酮體生成與 CAC</text>
+                <text x="256" y="365" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">OAA 耗竭轉向酮體</text>
+              </g>
+
+              <g class="svg-node" id="hub-node-fas" tabindex="0" onclick="selectHubNode('fas')" onkeydown="if(event.key==='Enter'||event.key===' ')selectHubNode('fas')">
+                <rect class="node-box" x="284" y="48" width="184" height="54" rx="6" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="1.5"/>
+                <text x="376" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">ACC → Malonyl-CoA → FAS</text>
+                <text x="376" y="90" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--data-3)">檸檬酸穿梭＋蘋果酸酶 NADPH</text>
+              </g>
+
+              <g class="svg-node" id="hub-node-chol" tabindex="0" onclick="selectHubNode('chol')" onkeydown="if(event.key==='Enter'||event.key===' ')selectHubNode('chol')">
+                <rect class="node-box" x="450" y="206" width="186" height="62" rx="6" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="1.5"/>
+                <text x="543" y="229" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--on-surface)">膽固醇＆磷脂＆神經醯胺</text>
+                <text x="543" y="247" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--data-3)">HMG-CoA 還原酶・ACAT・MTP</text>
+                <text x="543" y="261" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">SCAP-SREBP-Insig 感測</text>
+              </g>
+
+              <g class="svg-node" id="hub-node-urea" tabindex="0" onclick="selectHubNode('urea')" onkeydown="if(event.key==='Enter'||event.key===' ')selectHubNode('urea')">
+                <rect class="node-box" x="450" y="294" width="186" height="62" rx="6" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="1.5"/>
+                <text x="543" y="317" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--on-surface)">尿素循環＆轉胺作用</text>
+                <text x="543" y="335" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--data-4)">CPS I (粒) ↔ 胞質四步反應</text>
+                <text x="543" y="349" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">PLP・THF・SAM・B₁₂ 輔酶</text>
+              </g>
+
+              <g class="svg-node" id="hub-node-glucose" tabindex="0" onclick="selectHubNode('glucose')" onkeydown="if(event.key==='Enter'||event.key===' ')selectHubNode('glucose')">
+                <rect class="node-box" x="30" y="48" width="182" height="54" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                <text x="121" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--on-surface)">葡萄糖／脂肪動員輸入</text>
+                <text x="121" y="90" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">糖解丙酮酸 vs 脂肪滴 HSL</text>
+              </g>
+
+              <g class="svg-node" id="hub-node-onecarbon" tabindex="0" onclick="selectHubNode('onecarbon')" onkeydown="if(event.key==='Enter'||event.key===' ')selectHubNode('onecarbon')">
+                <rect class="node-box" x="492" y="48" width="162" height="54" rx="6" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="1.5"/>
+                <text x="573" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--on-surface)">一碳循環＆蛋白週轉</text>
+                <text x="573" y="90" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--data-4)">26S 蛋白酶體・葉酸・SAM</text>
+              </g>
+            </svg>
+          </div>
+          <p class="dossier-meta" style="margin-top: var(--space-sm); margin-bottom: 0;">點擊圖中任意節點，右側面板將顯示該隔室的核心酵素、電子載體與調節開關。</p>
+        </div>
+
+        <aside class="aside-box" id="hub-detail-panel" aria-live="polite">
+          <div class="dossier-meta" id="hub-detail-kicker">節點解析 · MITOCHONDRIA</div>
+          <h3 class="card-title" id="hub-detail-title" style="margin-top: var(--space-xs);">乙醯輔酶 A（Acetyl-CoA）</h3>
+          <p class="prose-muted" id="hub-detail-desc">
+            來自糖解丙酮酸脫氫酶（PDH）、脂肪酸 β-氧化與生酮胺基酸分解的共同雙碳單元。在粒線體內可進入檸檬酸循環（CAC）完全氧化為 CO₂，或於飢餓時在肝臟合成酮體；於進食飽足時，則必須先縮合為檸檬酸（Citrate）才能穿越粒線體膜進入細胞質進行脂質合成。
+          </p>
+          <div class="rxn-formula" id="hub-detail-rxn">
+            丙酮酸 / 脂肪酸 / 胺基酸 → Acetyl-CoA → CAC (2 CO₂ + 3 NADH + 1 FADH₂ + 1 GTP)
+          </div>
+          <div id="hub-detail-tags" class="btn-row" style="margin-top: var(--space-sm);">
+            <span class="tag tag-slate">載體：CoA-SH（含泛酸 Vit B₅）</span>
+            <span class="tag tag-gold">雙向開關：PDH 磷酸化／檸檬酸輸出</span>
+          </div>
+          <div style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--hairline-rule);">
+            <strong style="font-size: 0.9rem;">當前荷爾蒙效應（進食高胰島素）：</strong>
+            <p class="prose-muted" id="hub-hormone-effect" style="margin: var(--space-xs) 0 0 0;">
+              胰島素活化 PDH 磷酸酶與乙醯輔酶 A 羧化酶（ACC），細胞質累積的 Malonyl-CoA 直接抑制 CPT-I，確保新合成的脂肪酸不會立即進入粒線體被燒毀。
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 01: FATTY ACID CATABOLISM -->
+    <section id="sec-catabolism" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">第 1 章</span>
+        <span class="dossier-meta">脂質動員、肉鹼穿梭、β-氧化與酮體生成</span>
+      </div>
+      <h2 class="section-title">為何動物選擇脂肪作為長期能量庫？還原度更高且不帶水</h2>
+<p class="plain"><strong>白話重點　</strong>脂肪是身體的長期電池。這章看它如何被拆開、運進粒線體、換成能量（ATP）。</p>
+      <p class="section-deck">
+        飲食三酸甘油酯供給人體約 1/3 的能量需求，哺乳動物心臟與肝臟更有多達 80% 能量仰賴脂肪酸氧化。相較於親水性的肝醣，高度還原且非極性的脂肪酸每克碳鏈能釋放倍數計的能量。
+      </p>
+
+      <!-- Mobilization & Carnitine Shuttle Stepper -->
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <h3 class="card-title">從脂肪滴到粒線體基質：五階段動員與肉鹼穿梭步驟機</h3>
+          <span class="index-num" id="mob-step-counter">STEP 01 / 05</span>
+        </div>
+
+        <div class="step-track" role="tablist" aria-label="脂肪酸動員步驟">
+          <button type="button" class="step-chip is-active" onclick="setMobStep(0)" id="mob-btn-0">
+            <span class="step-chip-num">01 · 消化與吸收</span>
+            <span class="step-chip-title">膽鹽乳化與乳糜微粒</span>
+          </button>
+          <button type="button" class="step-chip" onclick="setMobStep(1)" id="mob-btn-1">
+            <span class="step-chip-num">02 · 荷爾蒙動員</span>
+            <span class="step-chip-title">PKA、Perilipin 與脂解酶</span>
+          </button>
+          <button type="button" class="step-chip" onclick="setMobStep(2)" id="mob-btn-2">
+            <span class="step-chip-num">03 · 甘油分支</span>
+            <span class="step-chip-title">甘油激酶進入糖解作用</span>
+          </button>
+          <button type="button" class="step-chip" onclick="setMobStep(3)" id="mob-btn-3">
+            <span class="step-chip-num">04 · 細胞質活化</span>
+            <span class="step-chip-title">Acyl-CoA 合成酶耗 2 ATP</span>
+          </button>
+          <button type="button" class="step-chip" onclick="setMobStep(4)" id="mob-btn-4">
+            <span class="step-chip-num">05 · 跨膜運輸</span>
+            <span class="step-chip-title">CPT-I / 肉鹼 / CPT-II</span>
+          </button>
+        </div>
+
+        <div class="split-grid" style="align-items: center;">
+          <div>
+            <h4 id="mob-title" style="margin: 0 0 var(--space-xs) 0; font-size: 1.15rem;">膽鹽乳化、胰脂解酶水解與乳糜微粒配送</h4>
+            <p id="mob-desc" class="prose-muted">
+              膽囊釋放的膽鹽在十二指腸將不溶於水的膳食脂肪乳化為混合微胞（mixed micelles），胰脂解酶將三酸甘油酯水解為脂肪酸與單酸甘油酯。小腸黏膜細胞吸收後重新組裝為 TAG，與膽固醇及 ApoB-48 包裹成乳糜微粒，經淋巴管進入血液後再自 HDL 取得 ApoC-II；微血管壁的脂蛋白脂解酶（LPL）受 ApoC-II 活化釋出游離脂肪酸供肌細胞氧化或脂肪細胞儲存。
+            </p>
+            <div class="rxn-formula" id="mob-rxn">
+              膳食 TAG →（膽鹽 + 胰脂解酶）→ FA + MG → 腸道黏膜重組 → 乳糜微粒（ApoC-II 活化 LPL）→ FFA
+            </div>
+            <div class="btn-row" style="margin-top: var(--space-md);">
+              <button type="button" class="btn" id="mob-prev" onclick="shiftMobStep(-1)" disabled>上一步</button>
+              <button type="button" class="btn btn-primary" id="mob-next" onclick="shiftMobStep(1)">下一步</button>
+            </div>
+          </div>
+
+          <div class="aside-box" id="mob-callout">
+            <div class="dossier-meta">關鍵調節與臨床聯繫</div>
+            <p id="mob-clinical" style="margin: var(--space-xs) 0 0 0; font-size: 0.9375rem;">
+              腎上腺素傳達「我們現在就需要能量」，升糖素傳達「我們缺乏葡萄糖」。在脂肪細胞內，ATGL 需輔助蛋白 <strong>CGI-58（ABHD5）</strong> 才能有效將 TG 水解為 DG；CGI-58 突變會導致魚鱗癬（Ichthyosis）。游離脂肪酸在血液中需結合<strong>血清白蛋白（Serum albumin）</strong>才能運輸。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Beta-Oxidation & ATP Yield Simulator -->
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <div class="dossier-bar" style="margin-bottom: var(--space-md);">
+          <span class="dossier-pill">互動試算</span>
+          <span class="dossier-meta">β-氧化四步驟螺旋與 ATP 產量精算器</span>
+        </div>
+
+        <div class="control-row" style="margin-bottom: var(--space-lg);">
+          <div class="control-group" style="flex: 1; min-width: 240px;">
+            <label class="field-label" for="fa-select">選擇氧化受質（飽和、不飽和與奇數碳脂肪酸）</label>
+            <select id="fa-select" class="select-input" onchange="updateBetaOxSim()">
+              <option value="palmitate">棕櫚酸 Palmitate（C16:0 偶數飽和）</option>
+              <option value="stearate">硬脂酸 Stearate（C18:0 偶數飽和）</option>
+              <option value="myristate">肉豆蔻酸 Myristate（C14:0 偶數飽和）</option>
+              <option value="oleate">油酸 Oleate（C18:1 cis-Δ⁹ 單元不飽和）</option>
+              <option value="linoleate">亞麻油酸 Linoleate（C18:2 cis-Δ⁹,¹² 多元不飽和）</option>
+              <option value="pentadecanoate">十五碳酸 Pentadecanoate（C15:0 奇數碳飽和）</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label class="field-label" for="fa-activation-toggle">是否扣除活化步驟消耗（2 ATP 當量）</label>
+            <select id="fa-activation-toggle" class="select-input" onchange="updateBetaOxSim()">
+              <option value="net">淨產量 Net Yield（已扣除活化 ATP→AMP+PPᵢ）</option>
+              <option value="gross">總產量 Gross Yield（以 Acyl-CoA 直接起始）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <h3 class="card-title">每輪 β-氧化四步核心反應（對應檸檬酸循環三步驟）</h3>
+            <div class="data-table-wrap" style="margin-top: var(--space-sm);">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>步驟</th>
+                    <th>酵素與輔酶</th>
+                    <th>化學變化與產物</th>
+                    <th>CAC 類比反應</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="num">01</td>
+                    <td><strong>Acyl-CoA 去氫酶</strong><br><span class="tag tag-gold">FAD → FADH₂</span></td>
+                    <td>烷鏈脫氫形成 <em>trans</em>-Δ²-烯醯-CoA（電子經 ETF 傳遞）</td>
+                    <td>琥珀酸去氫酶</td>
+                  </tr>
+                  <tr>
+                    <td class="num">02</td>
+                    <td><strong>Enoyl-CoA 水合酶</strong><br><span class="tag tag-neutral">H₂O</span></td>
+                    <td>雙鍵加水生成立體專一的 <strong>L-β-羥醯-CoA</strong></td>
+                    <td>延胡索酸酶</td>
+                  </tr>
+                  <tr>
+                    <td class="num">03</td>
+                    <td><strong>β-Hydroxyacyl-CoA 去氫酶</strong><br><span class="tag tag-slate">NAD⁺ → NADH</span></td>
+                    <td>醇氧化為 β-酮醯-CoA（僅接受 L-異構物）</td>
+                    <td>蘋果酸去氫酶</td>
+                  </tr>
+                  <tr>
+                    <td class="num">04</td>
+                    <td><strong>硫解酶 Thiolase</strong><br><span class="tag tag-pine">CoA-SH</span></td>
+                    <td>活性位硫醇親核攻擊，釋出 1 分子 <strong>Acetyl-CoA</strong></td>
+                    <td>碳-碳硫解斷裂</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p id="fa-special-note" class="prose-muted" style="margin-top: var(--space-sm);">
+              棕櫚醯-CoA（C16）需進行 7 輪 β-氧化，切出 8 分子 Acetyl-CoA，同時產生 23 分子代謝水（沙漠跳鼠與駱駝賴以維生）。長鏈（≥12C）的水合酶、去氫酶與硫解酶組成位於粒線體內膜的三功能蛋白（Trifunctional protein α₄β₄）進行受質通道效應（substrate channeling）。
+            </p>
+          </div>
+
+          <div class="aside-box" aria-live="polite">
+            <div class="dossier-meta">能量產出帳本（1 NADH = 2.5 ATP；1 FADH₂ = 1.5 ATP）</div>
+            <div style="display: flex; align-items: baseline; justify-content: space-between; margin: var(--space-sm) 0 var(--space-md) 0;">
+              <span style="font-weight: 700;">總計可用能量</span>
+              <span id="sim-total-atp" style="font-family: var(--font-headline); font-size: 2.25rem; font-weight: 700; color: var(--data-1); font-variant-numeric: tabular-nums;">106 ATP</span>
+            </div>
+
+            <div class="meter-row">
+              <div class="meter-head">
+                <span>β-氧化直接產出（<span id="sim-beta-carriers">7 FADH₂ + 7 NADH</span>）</span>
+                <span class="meter-val" id="sim-beta-atp">28.0 ATP</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill fill-2" id="bar-beta" style="width: 26%;"></div></div>
+            </div>
+
+            <div class="meter-row">
+              <div class="meter-head">
+                <span>檸檬酸循環（<span id="sim-cac-acetyl">8 Acetyl-CoA</span>）</span>
+                <span class="meter-val" id="sim-cac-atp">80.0 ATP</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill fill-1" id="bar-cac" style="width: 74%;"></div></div>
+            </div>
+
+            <div class="meter-row" id="sim-prop-row" style="display: none;">
+              <div class="meter-head">
+                <span><span id="sim-adj-label">額外修正</span></span>
+                <span class="meter-val" id="sim-prop-atp">+3.5 ATP</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill fill-3" id="bar-prop" style="width: 8%;"></div></div>
+            </div>
+
+            <div style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--hairline-rule); font-size: 0.875rem;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                <span>輔酶耗用／輔助酵素：</span>
+                <strong id="sim-aux-enzymes" style="font-family: var(--font-label); color: var(--secondary);">無需額外異構酶</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>完全氧化需氧量：</span>
+                <strong id="sim-water-o2" style="font-family: var(--font-label);">23 O₂</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ketone Bodies & Alternative Oxidations -->
+      <div class="split-even">
+        <div class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <h3 class="card-title" style="margin: 0;">肝臟酮體生成：飢餓時的替代燃料</h3>
+            <button type="button" class="btn btn-gold is-active" id="btn-ketone-mode" onclick="toggleKetoneExplain()">顯示飢餓與酮酸中毒機制</button>
+          </div>
+          <p class="prose-muted" id="ketone-explain-text">
+            當飢餓或未受控糖尿病促使大量糖質新生時，粒線體中的<strong>草醯乙酸（Oxaloacetate, OAA）</strong>被抽離用於合成葡萄糖，導致乙醯輔酶 A 無法順利進入檸檬酸循環。肝臟遂透過兩分子 Acetyl-CoA 逆行硫解酶反應形成 Acetoacetyl-CoA，經 <strong>HMG-CoA 合成酶</strong>與 <strong>HMG-CoA 裂解酶</strong>轉化為<strong>乙醯乙酸（Acetoacetate）</strong>，再還原為 <strong>D-β-羥丁酸</strong>或自發脫羧為<strong>丙酮（Acetone）</strong>。
+          </p>
+          <div class="rxn-formula">
+            2 Acetyl-CoA → Acetoacetyl-CoA —(+Acetyl-CoA)→ HMG-CoA → Acetoacetate ↔ D-β-Hydroxybutyrate
+          </div>
+          <p class="prose-muted" style="margin-bottom: 0;">
+            肝臟缺乏 <strong>β-酮醯-CoA 轉移酶（Thiophorase）</strong>，無法自行消耗酮體，遂將其輸出供心臟、骨骼肌、腎臟與大腦轉回 2 分子 Acetyl-CoA 產能；但血中過高會導致血液 pH 值危險下降（酮酸中毒）。
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <h3 class="card-title">過氧化體 β/α-氧化與內質網 ω-氧化比較</h3>
+          <div class="data-table-wrap" style="margin-top: var(--space-sm);">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>途徑與胞器</th>
+                  <th>特殊受質與電子去向</th>
+                  <th>生理功能／缺陷疾病</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>過氧化體 β-氧化</strong><br><span class="tag tag-neutral">Peroxisome</span></td>
+                  <td>極長鏈脂肪酸；FADH₂ 直接將電子交給 <strong>O₂ 生成 H₂O₂</strong>（由觸酶 Catalase 清除）</td>
+                  <td>不直接生成 ATP，能量以<strong>熱能</strong>釋放；縮短後的醯基輸出至粒線體。</td>
+                </tr>
+                <tr>
+                  <td><strong>過氧化體 α-氧化</strong><br><span class="tag tag-brick">Phytanic acid</span></td>
+                  <td>植烷酸（β-碳具甲基支鏈，阻礙 β-氧化）；經羥化與裂解移除 C1 甲酸/CO₂</td>
+                  <td>Phytanoyl-CoA 羥化酶缺陷導致 <strong>Refsum 氏病</strong>（神經病變）。</td>
+                </tr>
+                <tr>
+                  <td><strong>內質網 ω-氧化</strong><br><span class="tag tag-slate">肝腎 ER</span></td>
+                  <td>C10–12 脂肪酸末端 ω-碳經 <strong>Cytochrome P450</strong> 單加氧酶氧化為二羧酸</td>
+                  <td>當 β-氧化受阻時作為輔助途徑（生成琥珀酸、己二酸）。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: LIPID BIOSYNTHESIS -->
+    <section id="sec-biosynthesis" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">第 2 章</span>
+        <span class="dossier-meta">脂肪酸合成酶擺臂機制、磷脂路徑與鞘脂溶體儲積症</span>
+      </div>
+      <h2 class="section-title">生合成不是氧化的簡單逆轉：細胞質、ACP 載體與 NADPH 還原力</h2>
+<p class="plain"><strong>白話重點　</strong>吃太多醣類也會變成脂肪。這章看身體怎麼「組裝」脂肪與細胞膜。</p>
+      <p class="section-deck">
+        動物能輕易將碳水化合物轉化為脂肪，卻無法將脂肪酸淨轉化為葡萄糖。脂肪酸生合成主要發生在肝臟與脂肪細胞的細胞質中，藉由 Malonyl-CoA 脫羧驅動碳-碳鍵形成，並由 I 型脂肪酸合成酶（FAS）的長擺臂完成組裝。
+      </p>
+
+      <!-- Catabolism vs Anabolism + Citrate Shuttle & FAS -->
+      <div class="split-grid" style="margin-bottom: var(--space-lg);">
+        <div class="figure-card">
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn is-active" id="btn-fas-shuttle" onclick="setFasTab('shuttle')">檸檬酸穿梭與 ACC 調節</button>
+            <button type="button" class="btn" id="btn-fas-cycle" onclick="setFasTab('cycle')">FAS 四步擺臂組裝線</button>
+            <button type="button" class="btn" id="btn-fas-desat" onclick="setFasTab('desat')">去飽和酶與必需脂肪酸</button>
+          </div>
+
+          <div id="fas-panel-shuttle">
+            <h3 class="card-title">檸檬酸穿梭輸出 Acetyl-CoA，ACC 為限速決定步驟</h3>
+            <p class="prose-muted">
+              粒線體內無法直接透過內膜輸出 Acetyl-CoA。飽食高糖時，Acetyl-CoA 與 OAA 縮合為<strong>檸檬酸（Citrate）</strong>運至細胞質，由 ATP-檸檬酸裂解酶重新釋出 Acetyl-CoA；同時經蘋果酸去氫酶與<strong>蘋果酸酶（Malic enzyme）</strong>轉為丙酮酸，為合成提供關鍵的 <strong>NADPH</strong>（其餘來自五碳糖磷酸途徑 PPP），每循環消耗 2 ATP。
+            </p>
+            <div class="rxn-formula">
+              Acetyl-CoA + HCO₃⁻ + ATP —[ACC (Biotin)]→ Malonyl-CoA + ADP + Pᵢ
+            </div>
+            <p class="prose-muted" style="margin-bottom: 0;">
+              <strong>乙醯輔酶 A 羧化酶（ACC）</strong>包含生物素羧化酶與轉羧化酶雙功能域：<strong>檸檬酸</strong>使其聚合活化，長鏈醯基-CoA 回饋抑制；<strong>胰島素</strong>透過磷酸酶去磷酸化活化 ACC，而<strong>升糖素／AMPK</strong> 則磷酸化使其去活化（同時使聚合體解離）。
+            </p>
+          </div>
+
+          <div id="fas-panel-cycle" style="display: none;">
+            <h3 class="card-title">Type I FAS 多酶複合體：ACP 4'-磷酸泛醯巰基乙胺擺臂</h3>
+            <p class="prose-muted">
+              真核生物脂肪酸合成由同型二聚體巨型合成酶（Type I FAS）執行。MAT 先將乙醯基轉至 KS 半胱胺酸硫醇（Acetyl-KS），再將丙二醯基裝載至 ACP 硫醇（Malonyl-ACP）。每輪七個循環重複四步反應：
+            </p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>循環步驟</th>
+                    <th>功能域酵素</th>
+                    <th>關鍵反應（與分解差異）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="num">1</td>
+                    <td><strong>KS</strong>（β-酮醯-ACP 合成酶）</td>
+                    <td>縮合反應，同時<strong>釋放 CO₂</strong> 作為熱力學驅動力</td>
+                  </tr>
+                  <tr>
+                    <td class="num">2</td>
+                    <td><strong>KR</strong>（β-酮醯-ACP 還原酶）</td>
+                    <td>消耗 NADPH，生成 <strong>D-β-羥丁醯-ACP</strong>（D 型立體組態）</td>
+                  </tr>
+                  <tr>
+                    <td class="num">3</td>
+                    <td><strong>DH</strong>（去水酶）</td>
+                    <td>脫水形成 <em>trans</em>-Δ²-烯醯-ACP</td>
+                  </tr>
+                  <tr>
+                    <td class="num">4</td>
+                    <td><strong>ER</strong>（烯醯-ACP 還原酶）</td>
+                    <td>第二次消耗 NADPH 還原為飽和丁醯-ACP，隨後轉移回 KS（第 7 輪由 <strong>TE 硫酯酶</strong>釋出棕櫚酸）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="fas-panel-desat" style="display: none;">
+            <h3 class="card-title">Δ⁹ 去飽和酶電子鏈與哺乳動物必需脂肪酸（ω-6 / ω-3）</h3>
+            <p class="prose-muted">
+              內質網的 <strong>Δ⁹ 去飽和酶</strong>透過 NADH → Cyt b₅ 還原酶（FAD）→ Cyt b₅（Fe²⁺/Fe³⁺）將電子與 O₂ 結合，把硬脂醯-CoA（18:0）轉為油醯-CoA（18:1 Δ⁹）。然而脊椎動物缺乏 Δ¹² 與 Δ¹⁵ 去飽和酶，無法在 C10 與末端甲基之間導入雙鍵。
+            </p>
+            <div class="rxn-formula">
+              植物專屬：18:1 (Δ⁹) —[Δ¹²]→ 亞麻油酸 Linoleic (18:2 Δ⁹,¹²) —[Δ¹⁵]→ α-亞麻油酸 (18:3 Δ⁹,¹²,¹⁵)
+            </div>
+            <p class="prose-muted" style="margin-bottom: 0;">
+              因此 <strong>Linoleate</strong> 與 <strong>α-Linolenate</strong> 成為人類必需脂肪酸；哺乳動物攝取後可再經 Δ⁶、Δ⁵ 去飽和與延長反應（以及過氧化體 β-氧化修剪），分別生合成花生四烯酸（Arachidonate, 20:4）、EPA（20:5）與 DHA（22:6）。相關細菌／真菌聚酮體合成酶（PKS，如 DEBS1–3）亦採用類似組裝模組合成紅黴素與史他汀藥物前驅物。
+            </p>
+          </div>
+        </div>
+
+        <div class="aside-box">
+          <div class="dossier-meta">脂質分解 vs. 脂質生合成系統對照</div>
+          <div class="data-table-wrap" style="margin-top: var(--space-sm);">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>比較項目</th>
+                  <th>β-氧化分解</th>
+                  <th>脂肪酸生合成</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>胞器位置</strong></td>
+                  <td>粒線體基質</td>
+                  <td>細胞質（植物在葉綠體）</td>
+                </tr>
+                <tr>
+                  <td><strong>醯基載體</strong></td>
+                  <td>CoA-SH</td>
+                  <td>ACP（泛醯巰基乙胺）</td>
+                </tr>
+                <tr>
+                  <td><strong>雙碳供體/產物</strong></td>
+                  <td>產出 Acetyl-CoA</td>
+                  <td>需 Malonyl-CoA（釋出 CO₂）</td>
+                </tr>
+                <tr>
+                  <td><strong>電子載體</strong></td>
+                  <td>產生 NADH、FADH₂</td>
+                  <td>消耗 <strong>NADPH</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>β-羥基異構物</strong></td>
+                  <td>L-β-羥醯-CoA</td>
+                  <td>D-β-羥醯-ACP</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phosphatidic Acid Branch, Glyceroneogenesis & Sphingolipid Storage Diseases -->
+      <div class="split-even">
+        <div class="figure-card">
+          <h3 class="card-title">磷脂酸（PA）分叉點：三酸甘油酯循環與甘油質新生</h3>
+          <p class="prose-muted">
+            真核細胞可經甘油-3-磷酸、DHAP 或回收的二酸甘油酯（DAG）三條路線合成<strong>磷脂酸（Phosphatidic acid）</strong>。在脂肪組織的 <strong>GL/FFA 循環</strong>中，脂質水解出的游離脂肪酸約有 <strong>75%</strong> 會被重新酯化回 TAG，所需的甘油骨架主要來自<strong>甘油質新生（Glyceroneogenesis）</strong>（由丙酮酸經丙酮酸羧化酶與 <strong>PEPCK</strong> 逆行至 DHAP）。
+          </p>
+          <div class="aside-box" style="margin-top: var(--space-sm);">
+            <div class="dossier-meta">臨床藥物與磷脂合成策略</div>
+            <p class="prose-muted" style="margin: var(--space-xs) 0 0 0;">
+              <strong>Thiazolidinediones</strong>（如 Rosiglitazone、Pioglitazone）活化 PPARγ 促進脂肪組織 PEPCK 表現，增加 FFA 再酯化而降低血中游離脂肪酸；反之 <strong>Glucocorticoids</strong>（如 Cortisol）抑制脂肪組織 PEPCK。磷脂頭基組裝則分兩大策略：細菌與真核粒線體以 <strong>CDP-DAG</strong> 活化骨架（生成 PG、Cardiolipin、PI/PIP₂）；哺乳動物大量經 <strong>CDP-膽鹼／CDP-乙醇胺</strong> 挽救途徑生成 PC 與 PE，或由 PS 脫羧及 <strong>SAM（AdoMet）</strong>三次甲基化合成 PC。此外，磷脂酶 A₁/A₂/C/D 負責膜重塑（如肺泡表面活性物質 dipalmitoyl-PC）及產出 DAG/IP₃ 第二信使。
+            </p>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm);">
+            <h3 class="card-title">神經鞘脂代謝與溶體儲積症（Lysosomal Storage Disorders）</h3>
+            <span class="tag tag-brick">點擊疾病查看缺陷酵素</span>
+          </div>
+          <p class="prose-muted" style="margin-bottom: var(--space-sm);">
+            神經醯胺（Ceramide）由棕櫚醯-CoA 與絲胺酸於內質網細胞質側合成，再於高基氏體加上磷酸膽鹼（生成髓鞘富含的<strong>鞘磷脂 Sphingomyelin</strong>）或糖基（生成腦苷脂與<strong>神經節苷脂 GM1/GM2/GM3</strong>）。溶體分解酵素的遺傳缺失將引發致命儲積症：
+          </p>
+          <div class="aa-pill-grid" id="lsd-buttons" style="margin-bottom: var(--space-md);"></div>
+          <div class="aside-box" id="lsd-detail" aria-live="polite">
+            <div class="dossier-meta" id="lsd-kicker">LYSOSOMAL STORAGE DISORDER</div>
+            <strong id="lsd-name" style="font-size: 1.05rem;">泰-薩克斯病（Tay-Sachs disease）</strong>
+            <p class="prose-muted" id="lsd-info" style="margin: var(--space-xs) 0 0 0;">
+              缺陷酵素：<strong>β-N-乙醯己糖胺酶 A（Hexosaminidase A）</strong>｜累積中間物：<strong>GM₂ 神經節苷脂</strong>。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: CHOLESTEROL & LIPOPROTEINS -->
+    <section id="sec-cholesterol" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">第 3 章</span>
+        <span class="dossier-meta">膽固醇五階段生合成、SREBP/LXR/FXR 調控與血漿脂蛋白運輸</span>
+      </div>
+      <h2 class="section-title">從 18 個乙醯輔酶 A 到心血管防線：膽固醇合成與脂蛋白逆向運輸</h2>
+<p class="plain"><strong>白話重點　</strong>膽固醇是必要原料，但血中 LDL 過高會傷血管。這章看它怎麼做、怎麼運送。</p>
+      <p class="section-deck">
+        膽固醇（C₂₇H₄₆O）的所有 27 個碳原子皆來自乙醯輔酶 A。肝臟合成全體約 70–80% 的膽固醇，並透過微球狀的「脂蛋白」解決疏水分子在血液中運輸的難題。
+      </p>
+
+      <!-- 5-Stage Cholesterol Synthesis Stepper -->
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <h3 class="card-title">膽固醇五階段生合成路徑與調控點互動導覽</h3>
+          <span class="index-num" id="chol-step-counter">STAGE 01 / 05</span>
+        </div>
+
+        <div class="step-track" role="tablist" aria-label="膽固醇合成五階段">
+          <button type="button" class="step-chip is-active" onclick="setCholStage(0)" id="chol-btn-0">
+            <span class="step-chip-num">STAGE 01</span>
+            <span class="step-chip-title">Acetyl-CoA → 甲羥戊酸</span>
+          </button>
+          <button type="button" class="step-chip" onclick="setCholStage(1)" id="chol-btn-1">
+            <span class="step-chip-num">STAGE 02</span>
+            <span class="step-chip-title">活化異戊二烯（IPP / DMAPP）</span>
+          </button>
+          <button type="button" class="step-chip" onclick="setCholStage(2)" id="chol-btn-2">
+            <span class="step-chip-num">STAGE 03</span>
+            <span class="step-chip-title">聚合為 30 碳角鯊烯</span>
+          </button>
+          <button type="button" class="step-chip" onclick="setCholStage(3)" id="chol-btn-3">
+            <span class="step-chip-num">STAGE 04</span>
+            <span class="step-chip-title">環化為羊毛脂醇</span>
+          </button>
+          <button type="button" class="step-chip" onclick="setCholStage(4)" id="chol-btn-4">
+            <span class="step-chip-num">STAGE 05</span>
+            <span class="step-chip-title">19 步修剪為膽固醇與去向</span>
+          </button>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <h4 id="chol-title" style="margin: 0 0 var(--space-xs) 0; font-size: 1.15rem;">第一階段：HMG-CoA 還原酶生成甲羥戊酸（Mevalonate, C₆）</h4>
+            <p id="chol-desc" class="prose-muted">
+              兩分子 Acetyl-CoA 縮合為 Acetoacetyl-CoA，再經 HMG-CoA 合成酶結合第三分子 Acetyl-CoA 生成 HMG-CoA。位於平滑內質網膜上的 <strong>HMG-CoA 還原酶</strong>消耗 2 分子 NADPH 將其還原為甲羥戊酸——這是膽固醇合成最關鍵的調控點與限速步驟。
+            </p>
+            <div class="rxn-formula" id="chol-rxn">
+              3 Acetyl-CoA → HMG-CoA (C₆) —[HMG-CoA Reductase, 2 NADPH]→ Mevalonate (C₆)
+            </div>
+          </div>
+          <div class="aside-box" aria-live="polite">
+            <div class="dossier-meta">藥物標的與轉錄調控機制</div>
+            <p id="chol-reg" class="prose-muted" style="margin: var(--space-xs) 0 0 0;">
+              <strong>史他汀類藥物（Statins，如 Lovastatin、Simvastatin、Pravastatin）</strong>結構模擬甲羥戊酸，競爭性抑制 HMG-CoA 還原酶。此外膽固醇恆定受多層調控：AMPK 磷酸化抑制、氧化固醇促進蛋白酶體降解、ACAT 將過量膽固醇酯化儲存（非直接作用於此酶），以及低固醇時 <strong>SCAP–SREBP-2</strong> 脫離 <strong>Insig</strong> 赴高基氏體經蛋白酶切割後入核促進轉錄；高固醇時 <strong>LXR/RXR</strong> 活化 ABCA1（齧齒類亦活化 CYP7A1，人類此效應不明顯），高膽酸則經 <strong>FXR/SHP</strong> 負回饋抑制 CYP7A1。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lipoprotein Composition Chart & Apolipoprotein Reference -->
+      <div class="split-grid" style="margin-bottom: var(--space-lg);">
+        <div class="figure-card">
+          <h3 class="card-title">人類血漿四大脂蛋白組成重量百分比（wt%）</h3>
+          <p class="dossier-meta" style="margin-bottom: var(--space-md);">
+            非極性核心（TAG＋膽固醇酯）與兩性單層表面（磷脂＋游離膽固醇＋載脂蛋白）比例決定顆粒密度
+          </p>
+          <div class="chart-box">
+            <canvas id="lipoproteinChart" aria-label="血漿脂蛋白組成比例堆疊長條圖"></canvas>
+          </div>
+          <p class="dossier-meta" style="margin-top: var(--space-sm); margin-bottom: 0;">
+            資料來源：Lehninger Principles of Biochemistry Table 21-1 / Kritchevsky (1986)。密度 (g/mL)：Chylomicrons &lt;1.006；VLDL 0.95–1.006；LDL 1.006–1.063；HDL 1.063–1.210。
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <h3 class="card-title">關鍵載脂蛋白（Apolipoproteins）功能索引</h3>
+          <div class="data-table-wrap" style="margin-top: var(--space-sm);">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>載脂蛋白</th>
+                  <th>主要所在脂蛋白</th>
+                  <th>核心生化功能</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ApoB-48</strong></td>
+                  <td>Chylomicrons</td>
+                  <td>腸道合成，為乳糜微粒不可交換結構蛋白</td>
+                </tr>
+                <tr>
+                  <td><strong>ApoB-100</strong></td>
+                  <td>VLDL、IDL、LDL</td>
+                  <td>肝臟合成（MTP 協助組裝），作為 <strong>LDL 受體</strong>專一結合配體</td>
+                </tr>
+                <tr>
+                  <td><strong>ApoC-II</strong></td>
+                  <td>CM、VLDL、HDL</td>
+                  <td>由 HDL 轉移供給，為微血管 <strong>LPL</strong> 必要活化輔因子（ApoC-III 則抑制 LPL）</td>
+                </tr>
+                <tr>
+                  <td><strong>ApoE</strong></td>
+                  <td>CM、VLDL、HDL</td>
+                  <td>介導乳糜微粒殘骸與 VLDL 殘骸經肝臟 LDLR / LRP1 清除</td>
+                </tr>
+                <tr>
+                  <td><strong>ApoA-I</strong></td>
+                  <td>HDL（及腸道 CM）</td>
+                  <td>活化 <strong>LCAT</strong> 將游離膽固醇酯化，並與 <strong>ABCA1</strong> 互動接收膽固醇</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Lipoprotein Transport Pathways & Clinical Targets -->
+      <div class="figure-card">
+        <div class="control-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <h3 class="card-title" style="margin: 0;">血漿脂蛋白三大運輸路徑與臨床調控標的</h3>
+            <p class="dossier-meta" style="margin: var(--space-xs) 0 0 0;">切換路徑高亮，追蹤外源性、內源性與 HDL 逆向膽固醇運輸</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="脂蛋白路徑切換">
+            <button type="button" class="btn btn-gold is-active" id="btn-lp-exo" onclick="setLpPath('exo')">外源性路徑（乳糜微粒）</button>
+            <button type="button" class="btn btn-brick" id="btn-lp-endo" onclick="setLpPath('endo')">內源性路徑（VLDL → LDL）</button>
+            <button type="button" class="btn btn-pine" id="btn-lp-rct" onclick="setLpPath('rct')">HDL 逆向運輸與膽酸循環</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="svg-stage">
+            <svg viewBox="0 0 640 310" role="img" aria-label="脂蛋白運輸路徑示意圖">
+              <!-- Organs -->
+              <rect x="20" y="24" width="136" height="68" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="88" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">小腸絨毛細胞</text>
+              <text x="88" y="72" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">B-48・淋巴管輸出</text>
+
+              <rect x="252" y="24" width="144" height="68" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="324" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">肝臟（肝細胞）</text>
+              <text x="324" y="72" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">MTP・LDLR・SR-BI・HL</text>
+
+              <rect x="476" y="24" width="144" height="68" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="548" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">膽囊與腸肝循環</text>
+              <text x="548" y="72" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">95% 膽鹽回收再吸收</text>
+
+              <!-- Capillary / Peripheral Tissues -->
+              <rect x="20" y="185" width="260" height="96" rx="8" fill="var(--tint-gold)" stroke="var(--data-2)" stroke-width="1.5"/>
+              <text x="150" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">微血管內皮（LPL + GPIHBP1）</text>
+              <text x="150" y="232" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">ApoC-II 活化 LPL 釋出 FFA 供肌肉／脂肪</text>
+              <text x="150" y="252" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">ANGPTL3/4/8 抑制 LPL｜肝素可釋放 HSPG 上之 LPL</text>
+
+              <rect x="348" y="185" width="272" height="96" rx="8" fill="var(--tint-brick)" stroke="var(--data-4)" stroke-width="1.5"/>
+              <text x="484" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">周邊組織與動脈壁巨噬細胞</text>
+              <text x="484" y="232" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--data-4)">LDLR 胞吞 LDL（PCSK9 促進 LDLR 降解）</text>
+              <text x="484" y="252" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">OxLDL → 泡沫細胞斑塊｜ABCA1/G1 輸出至 HDL</text>
+
+              <!-- Exogenous arrows -->
+              <g id="lp-group-exo">
+                <path d="M 88 94 L 88 182" stroke="var(--data-2)" stroke-width="3.5" fill="none"/>
+                <path d="M 160 182 L 290 94" stroke="var(--data-2)" stroke-width="3" stroke-dasharray="5 3" fill="none"/>
+                <text x="42" y="144" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--tertiary)">乳糜微粒</text>
+                <text x="165" y="135" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--tertiary)">殘骸 (ApoE→LRP1)</text>
+              </g>
+
+              <!-- Endogenous arrows -->
+              <g id="lp-group-endo" class="svg-path-dim">
+                <path d="M 308 94 L 220 182" stroke="var(--data-4)" stroke-width="3.5" fill="none"/>
+                <path d="M 282 232 L 346 232" stroke="var(--data-4)" stroke-width="3.5" fill="none"/>
+                <path d="M 390 182 L 346 94" stroke="var(--data-4)" stroke-width="2.5" stroke-dasharray="4 3" fill="none"/>
+                <text x="205" y="155" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-4)">VLDL (B-100)</text>
+                <text x="288" y="222" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-4)">IDL→LDL</text>
+              </g>
+
+              <!-- Reverse Cholesterol Transport arrows -->
+              <g id="lp-group-rct" class="svg-path-dim">
+                <path d="M 484 182 L 368 94" stroke="var(--data-3)" stroke-width="3.5" fill="none"/>
+                <path d="M 398 58 L 474 58" stroke="var(--data-3)" stroke-width="3" fill="none"/>
+                <path d="M 548 94 C 548 135, 190 135, 130 94" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+                <text x="435" y="142" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-3)">HDL (LCAT + SR-BI)</text>
+                <text x="415" y="48" font-family="var(--font-label)" font-size="10.5" font-weight="700" fill="var(--data-3)">膽酸輸出</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="aside-box" id="lp-detail-panel" aria-live="polite">
+            <div class="dossier-meta" id="lp-detail-kicker">PATHWAY 01 · EXOGENOUS</div>
+            <h4 id="lp-detail-title" style="margin: var(--space-xs) 0; font-size: 1.1rem;">外源性路徑：膳食三酸甘油酯的乳糜微粒旅程</h4>
+            <p class="prose-muted" id="lp-detail-desc">
+              小腸上皮細胞在內質網組裝富含膳食 TAG 與 ApoB-48 的新生乳糜微粒，經胞吐進入淋巴管（胸導管）並匯入血液。循環中自 HDL 獲得 ApoC-II 與 ApoE 後成熟；微血管壁的內皮細胞透過 <strong>GPIHBP1</strong> 將脂肪細胞/肌細胞分泌的 <strong>LPL</strong> 錨定於管腔表面，ApoC-II 隨即活化 LPL 水解 TAG 釋出 FFA。失去 TAG 的乳糜微粒殘骸藉 ApoE 與肝臟 LDLR/LRP1 結合回收。
+            </p>
+            <div class="rxn-formula" id="lp-detail-clinical">
+              臨床相關：肝素（Heparin）與 HSPG 結構相似，可競爭性將 LPL 從血管壁釋放至血液中。
+            </div>
+          </div>
+        </div>
+
+        <details class="note-drawer">
+          <summary>展開臨床脂質遺傳缺陷與新藥機制（FH、PCSK9、NPC1/2、Tangier、CETP）</summary>
+          <div class="drawer-body card-grid">
+            <div>
+              <strong>家族性高膽固醇血症（FH）與 PCSK9 抑制劑</strong>
+              <p class="prose-muted">LDLR、APOB 或 PCSK9 基因突變導致血漿 LDL-C 大幅升高（異型合子成人常 ≥190 mg/dL）並加速動脈粥狀硬化。正常時 LDLR 會在酸性內體釋放 LDL 後回收至細胞膜；但分泌型 <strong>PCSK9</strong> 會綁定 LDLR 引導其進入溶體降解。抗 PCSK9 單株抗體可阻斷此降解，大幅增加肝細胞膜 LDLR 回收量以清除血中 LDL。</p>
+            </div>
+            <div>
+              <strong>Niemann-Pick C 型（NPC1/2）與 Tangier 氏病</strong>
+              <p class="prose-muted">LDL 經胞吞於溶體分解後，游離膽固醇需透過可溶性 <strong>NPC2</strong> 與穿膜蛋白 <strong>NPC1</strong> 運出溶體；突變導致膽固醇堆滿溶體並引發漸進性神經協調障礙（Ataxia）。而 <strong>ABCA1</strong> 缺陷則引發 Tangier 氏病，使細胞膽固醇無法輸出至脂貧乏的 ApoA-I（家族性 HDL 缺乏）。</p>
+            </div>
+            <div>
+              <strong>VLDL 組裝與 CETP 抑制劑</strong>
+              <p class="prose-muted">肝臟在內質網需藉 <strong>MTP</strong> 協助將 TG 轉入 ApoB-100 形成 VLDL2，經 COPII 運至高基氏體後，再由小 GTP 酶 <strong>ARF-1</strong> 活化磷脂酶 D（PLD）產生磷脂酸促使與富含 TG 液滴融合為 VLDL1 分泌。血中 <strong>CETP</strong> 負責 HDL 與 VLDL/LDL 間的膽固醇酯/TG 交換，抑制劑 Obicetrapib 可降低 LDL-C、提升 HDL-C，已於 2026 年獲歐盟（9 月）與英國（11 月）核准。</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION 04: NITROGEN METABOLISM & UREA CYCLE -->
+    <section id="sec-nitrogen" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">第 4 章</span>
+        <span class="dossier-meta">氮循環、氨同化、泛素蛋白酶體、尿素循環與胺基酸分解</span>
+      </div>
+      <h2 class="section-title">從大氣固氮到肝臟尿素循環：精密控管劇毒氨離子的生與去</h2>
+<p class="plain"><strong>白話重點　</strong>蛋白質用不完時會產生有毒的氨，肝臟把它變成尿素，隨尿液排出。</p>
+      <p class="section-deck">
+        生物體必須先將惰性 N₂ 還原為氨並固定成麩胺酸與麩醯胺酸，再藉轉胺作用分配至各類胺基酸與核苷酸；當蛋白質分解產生過量 NH₄⁺ 時，陸生脊椎動物則動員橫跨粒線體與細胞質的尿素循環安全排出。
+      </p>
+
+      <!-- Nitrogen Fixation, Assimilation & Proteasome -->
+      <div class="card-grid" style="margin-bottom: var(--space-lg);">
+        <div class="figure-card">
+          <div class="dossier-meta">01 · INORGANIC NITROGEN</div>
+          <h3 class="card-title">固氮酶與硝酸還原</h3>
+          <p class="prose-muted">
+            根瘤菌（<em>Rhizobium</em>）等固氮微生物以含鉬（Mo）的<strong>固氮酶（Nitrogenase）</strong>在常溫常壓下耗能還原氮氣（工業哈柏法則需 450°C, 270 atm）：
+          </p>
+          <div class="rxn-formula">
+            N₂ + 8 H⁺ + 16 MgATP + 8 e⁻ → 2 NH₃ + H₂ + 16 MgADP + 16 Pᵢ
+          </div>
+          <p class="prose-muted" style="margin-bottom: 0;">
+            植物與真菌則藉含 FAD、Mo 與 Cyt b₅ 的<strong>硝酸還原酶</strong>將 NO₃⁻ 轉為 NO₂⁻，再由含 Fe₄S₄ 與<strong>西羅血紅素（Siroheme）</strong>的亞硝酸還原酶以 6 電子還原為 NH₃。
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-meta">02 · AMMONIA ASSIMILATION</div>
+          <h3 class="card-title">氨進入有機分子的四大門戶</h3>
+          <p class="prose-muted">
+            高氨環境下由<strong>麩胺酸去氫酶（GDH）</strong>對 α-酮戊二酸進行還原胺化；低氨環境下微生物與植物則以消耗 ATP 的<strong>麩醯胺酸合成酶（GS，經 γ-麩醯基磷酸中間物）</strong>搭配<strong>麩胺酸合酶</strong>運作。細菌 GS 受 8 種終產物進行<strong>累積回饋抑制（Cumulative feedback inhibition）</strong>與 AT/PII 系統之 Tyr397 <strong>腺苷酸化（Adenylylation）</strong>調控。
+          </p>
+          <p class="prose-muted" style="margin-bottom: 0;">
+            動物體內則以麩醯胺酸（而非游離 NH₃）作為嘧啶、嘌呤與胺基糖的主要氮源（經由麩醯胺酸醯胺轉移酶與 CPS II）。
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-meta">03 · PROTEIN TURNOVER</div>
+          <h3 class="card-title">泛素標記與 26S 蛋白酶體</h3>
+          <p class="prose-muted">
+            細胞內蛋白半衰期差異達千倍（鳥胺酸脫羧酶 &lt;2 小時；組蛋白 &gt;200 小時）。決定降解速度的化學訊號包含<strong>泛素化（Ubiquitination）</strong>、金屬催化氧化、Ca²⁺ 活化的 Calpains、<strong>PEST 序列</strong>與 <strong>N-去穩定子（N-degrons）</strong>。
+          </p>
+          <p class="prose-muted" style="margin-bottom: 0;">
+            76 胺基酸的泛素經 <strong>E1</strong>（消耗 ATP 形成硫酯）→ <strong>E2</strong> → <strong>E3</strong>（HECT 或 RING 型連接酶）在目標蛋白 Lys 形成多聚泛素鏈，引導進入 <strong>19S 調控蓋/基座</strong>去折疊，送入 <strong>20S 核心（28 次單元）</strong>內部蛋白水解腔分解。
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Urea Cycle & Ammonia Shuttles -->
+      <div class="figure-card" style="margin-bottom: var(--space-lg);">
+        <div class="control-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <h3 class="card-title" style="margin: 0;">克雷布斯–漢塞萊特尿素循環（Urea Cycle）與跨器官氨運輸</h3>
+            <p class="dossier-meta" style="margin: var(--space-xs) 0 0 0;">點擊五步驟酵素節點或切換「臨床降氨藥物機制」，檢視肝臟粒線體與細胞質的精準協作</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-brick is-active" id="btn-urea-normal" onclick="setUreaView('normal')">五步循環與胺運輸</button>
+            <button type="button" class="btn" id="btn-urea-drug" onclick="setUreaView('drug')">臨床降氨藥物繞道（苯丁酸／苯甲酸）</button>
+          </div>
+        </div>
+
+        <div id="urea-view-normal">
+          <div class="step-track" role="tablist" aria-label="尿素循環五步驟">
+            <button type="button" class="step-chip is-active" onclick="selectUreaStep(0)" id="urea-btn-0">
+              <span class="step-chip-num">STEP 1 · 粒線體</span>
+              <span class="step-chip-title">CPS I（+ N-乙醯麩胺酸）</span>
+            </button>
+            <button type="button" class="step-chip" onclick="selectUreaStep(1)" id="urea-btn-1">
+              <span class="step-chip-num">STEP 2 · 粒線體</span>
+              <span class="step-chip-title">OTC（轉氨甲醯基酶）</span>
+            </button>
+            <button type="button" class="step-chip" onclick="selectUreaStep(2)" id="urea-btn-2">
+              <span class="step-chip-num">STEP 3 · 細胞質</span>
+              <span class="step-chip-title">精胺琥珀酸合成酶</span>
+            </button>
+            <button type="button" class="step-chip" onclick="selectUreaStep(3)" id="urea-btn-3">
+              <span class="step-chip-num">STEP 4 · 細胞質</span>
+              <span class="step-chip-title">精胺琥珀酸裂解酶</span>
+            </button>
+            <button type="button" class="step-chip" onclick="selectUreaStep(4)" id="urea-btn-4">
+              <span class="step-chip-num">STEP 5 · 細胞質</span>
+              <span class="step-chip-title">精胺酸酶（Arginase）</span>
+            </button>
+          </div>
+
+          <div class="split-grid">
+            <div class="aside-box" aria-live="polite">
+              <div class="dossier-meta" id="urea-step-loc">步驟 1 · 粒線體基質（第一次獲得氮原子）</div>
+              <h4 id="urea-step-title" style="margin: var(--space-xs) 0; font-size: 1.1rem;">胺甲醯磷酸合成酶 I（CPS I）</h4>
+              <p id="urea-step-desc" class="prose-muted">
+                碳酸氫根先被 1 分子 ATP 磷酸化為羧基磷酸酐，氨親核取代生成胺甲酸（Carbamate），再消耗第 2 分子 ATP 生成高能的<strong>胺甲醯磷酸（Carbamoyl phosphate）</strong>。CPS I 必須依賴異位活化劑 <strong>N-乙醯麩胺酸（NAG）</strong>才能運作；而 NAGS 受到高濃度精胺酸活化，確保蛋白分解旺盛時尿素循環同步加速。
+              </p>
+              <div class="rxn-formula" id="urea-step-rxn">
+                NH₄⁺ + HCO₃⁻ + 2 ATP —[CPS I, +NAG]→ Carbamoyl phosphate + 2 ADP + Pᵢ
+              </div>
+            </div>
+
+            <div>
+              <h4 style="margin: 0 0 var(--space-xs) 0; font-size: 1.05rem;">組織間氨的安全快遞：兩大穿梭系統</h4>
+              <p class="prose-muted">
+                游離氨對腦與神經具高度毒性，周邊組織不直接將 NH₄⁺ 釋入血液：
+              </p>
+              <ul style="margin: 0; padding-left: var(--space-lg); color: var(--on-surface-variant);">
+                <li style="margin-bottom: var(--space-sm);"><strong>多數周邊組織（麩醯胺酸路徑）：</strong>以消耗 ATP 的麩醯胺酸合成酶將氨固定為無毒中性的 <strong>Glutamine</strong> 運至肝臟，再由粒線體<strong>麩醯胺酸酶（Glutaminase）</strong>水解回麩胺酸與 NH₄⁺ 進入尿素循環。</li>
+                <li style="margin-bottom: var(--space-sm);"><strong>骨骼肌（葡萄糖–丙胺酸循環）：</strong>肌肉蛋白分解產生的胺基先轉給麩胺酸，再藉 <strong>ALT（SGPT）</strong>轉給糖解產生的丙酮酸形成<strong>丙胺酸（Alanine）</strong>運至肝臟；肝臟將丙酮酸轉回葡萄糖（糖質新生）供回肌肉，胺基則轉為尿素。</li>
+                <li><strong>物種排泄策略差異：</strong>水生硬骨魚與兩棲類幼體為排氨型（Ammonotelic）；多數陸生脊椎動物與鯊魚為排尿素型（Ureotelic）；鳥類與爬蟲類則省水排尿酸（Uricotelic）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div id="urea-view-drug" style="display: none;">
+          <div class="split-even">
+            <div class="aside-box">
+              <div class="dossier-meta">高血氨症治療機制 · ALTERNATIVE NITROGEN EXCRETION</div>
+              <h4 style="margin: var(--space-xs) 0;">苯丁酸（Phenylbutyrate）與苯甲酸（Benzoate）的尿液排氮策略</h4>
+              <p class="prose-muted">
+                當尿素循環酵素先天缺陷導致高血氨時，臨床可利用共價結合胺基酸並隨尿液排出的「分子海綿」繞過尿素循環：
+              </p>
+              <ul style="margin: 0; padding-left: var(--space-lg); color: var(--on-surface-variant);">
+                <li style="margin-bottom: var(--space-xs);"><strong>Phenylbutyrate（苯丁酸）：</strong>經 β-氧化縮短為 Phenylacetate → 活化為 Phenylacetyl-CoA → 與帶有 2 個氮原子的<strong>麩醯胺酸（Glutamine）</strong>結合形成水溶性的 <strong>Phenylacetylglutamine</strong> 自尿液排出（每分子移除 2 個氮）。</li>
+                <li><strong>Benzoate（苯甲酸）：</strong>活化為 Benzoyl-CoA → 與<strong>甘胺酸（Glycine）</strong>結合形成<strong>馬尿酸（Hippurate / Benzoylglycine）</strong>排出（每分子移除 1 個氮）。</li>
+              </ul>
+            </div>
+            <div class="aside-box">
+              <div class="dossier-meta">NAGS 缺乏的治療與臨床轉胺酶指標</div>
+              <h4 style="margin: var(--space-xs) 0;">Carbamoyl glutamate 與 SGOT / SGPT 血清檢測</h4>
+              <p class="prose-muted">
+                若 N-乙醯麩胺酸合成酶（NAGS）缺乏，可投予結構類似物 <strong>Carbamoyl glutamate（Carbaglu）</strong>直接活化 CPS I 重啟尿素循環。此外，心肌或肝臟細胞受損（如心肌梗塞或傳染性肝炎）時，心肝細胞富含的兩種轉胺酶會釋入血液，成為重要診斷指標：
+              </p>
+              <div class="rxn-formula">
+                SGOT (AST)：Glutamate + Oxaloacetate ↔ α-Ketoglutarate + Aspartate<br>
+                SGPT (ALT)：Glutamate + Pyruvate ↔ α-Ketoglutarate + Alanine
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Glucogenic vs Ketogenic Amino Acid Explorer -->
+      <div class="figure-card">
+        <div class="control-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <h3 class="card-title" style="margin: 0;">20 種胺基酸碳骨架分解去向與遺傳代謝病圖譜</h3>
+            <p class="dossier-meta" style="margin: var(--space-xs) 0 0 0;">依據分解產物為葡萄糖前驅物（生糖性）或乙醯輔酶 A／乙醯乙酸（生酮性）篩選探索</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="胺基酸代謝分類篩選">
+            <button type="button" class="btn is-active" id="aa-filter-all" onclick="filterAA('all')">全部 20 種</button>
+            <button type="button" class="btn btn-pine" id="aa-filter-gluco" onclick="filterAA('gluco')">純生糖性（13 種）</button>
+            <button type="button" class="btn btn-brick" id="aa-filter-keto" onclick="filterAA('keto')">純生酮性（Leu, Lys）</button>
+            <button type="button" class="btn btn-gold" id="aa-filter-both" onclick="filterAA('both')">兼具生糖與生酮（5 種）</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <div class="aa-pill-grid" id="aa-grid"></div>
+            <p class="dossier-meta" style="margin-top: var(--space-md); margin-bottom: 0;">
+              人類成人<strong>必需胺基酸</strong>（9 種）：His、Ile、Leu、Lys、Met、Phe、Thr、Trp、Val；Arg 為條件性必需（如生長期）。
+            </p>
+          </div>
+
+          <div class="aside-box" id="aa-detail-box" aria-live="polite">
+            <div class="dossier-meta" id="aa-detail-type">生酮與生糖兼具 · KETOGENIC + GLUCOGENIC</div>
+            <h4 id="aa-detail-name" style="margin: var(--space-xs) 0; font-size: 1.15rem;">苯丙胺酸（Phenylalanine, Phe）</h4>
+            <p class="prose-muted" id="aa-detail-pathway">
+              先經 <strong>苯丙胺酸羥化酶（Phenylalanine hydroxylase）</strong>與輔因子四氫生物蝶呤（BH₄）及 O₂ 轉化為酪胺酸（Tyr），後續經 NIH shift 形成尿黑酸，最終裂解為 <strong>延胡索酸（Fumarate，生糖）</strong> 與 <strong>乙醯乙酸（Acetoacetate，生酮）</strong>。
+            </p>
+            <div class="rxn-formula" id="aa-detail-entry">
+              產物入口：Fumarate ＋ Acetoacetate
+            </div>
+            <p id="aa-detail-clinical" style="margin: var(--space-sm) 0 0 0; font-size: 0.9rem; color: var(--data-4); font-weight: 600;">
+              臨床缺陷：苯丙酮尿症（PKU）— 缺損導致高苯丙胺酸血症，轉胺產生大量苯丙酮酸（Phenylpyruvate）、苯乳酸與苯乙酸隨尿排出（1–2 g/日）。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: COENZYMES & ONE-CARBON POOL -->
+    <section id="sec-coenzymes" class="reveal-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">第 5 章</span>
+        <span class="dossier-meta">PLP 希夫鹼共振、四氫葉酸一碳階梯、SAM 與維生素 B₁₂「葉酸陷阱」</span>
+      </div>
+      <h2 class="section-title">三大輔酶交織一碳單位網絡：維生素 B₁₂ 缺乏如何鎖死葉酸與 DNA 合成？</h2>
+<p class="plain"><strong>白話重點　</strong>維生素 B6、葉酸、B12 是酵素的幫手，缺一個就可能造成貧血等問題。</p>
+      <p class="section-deck">
+        胺基酸的轉胺、脫羧與一碳基團（甲基、亞甲基、甲醯基）的轉移仰賴 PLP、四氫葉酸（THF）與甲鈷胺／腺苷鈷胺（Vitamin B₁₂）的緊密接力。其中甲硫胺酸合成酶是葉酸與維生素 B₁₂ 唯一交會的十字路口。
+      </p>
+
+      <div class="figure-card">
+        <div class="btn-row" style="margin-bottom: var(--space-lg);">
+          <button type="button" class="btn is-active" id="btn-co-trap" onclick="setCoenzymeTab('trap')">維生素 B₁₂「葉酸陷阱」與 SAM 循環模擬器</button>
+          <button type="button" class="btn" id="btn-co-thf" onclick="setCoenzymeTab('thf')">THF 一碳氧化態與抗癌／抗菌藥物靶點</button>
+          <button type="button" class="btn" id="btn-co-plp" onclick="setCoenzymeTab('plp')">PLP（維生素 B₆）希夫鹼電子槽機制</button>
+        </div>
+
+        <!-- Tab 1: Folate Trap Simulator -->
+        <div id="co-panel-trap">
+          <div class="control-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+            <div>
+              <h3 class="card-title" style="margin: 0;">惡性貧血（Pernicious Anemia）中的「葉酸陷阱（Folate Trap）」</h3>
+              <p class="dossier-muted" style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">切換維生素 B₁₂ 狀態，觀察為何 5-methyl-THF 無法逆轉而導致全身其他葉酸輔酶枯竭</p>
+            </div>
+            <div class="btn-row" role="group" aria-label="維生素 B12 狀態模擬">
+              <button type="button" class="btn btn-pine is-active" id="btn-b12-normal" onclick="setB12State('normal')">B₁₂ 充足（正常運轉）</button>
+              <button type="button" class="btn btn-brick" id="btn-b12-def" onclick="setB12State('deficient')">B₁₂ 缺乏（葉酸陷阱觸發）</button>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div class="svg-stage">
+              <svg viewBox="0 0 600 265" role="img" aria-label="葉酸陷阱與 SAM 循環機制圖">
+                <!-- Methylene-THF -->
+                <rect x="24" y="24" width="175" height="58" rx="6" fill="var(--tint-pine)" stroke="var(--data-3)" stroke-width="1.8" id="trap-box-ch2"/>
+                <text x="111" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">N⁵,N¹⁰-亞甲基-THF</text>
+                <text x="111" y="68" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--data-3)" id="trap-txt-ch2">供給 dUMP → dTMP (DNA 合成)</text>
+
+                <!-- Arrow Methylene -> Methyl (irreversible!) -->
+                <path d="M 111 84 L 111 154" stroke="var(--data-1)" stroke-width="3" fill="none"/>
+                <text x="122" y="122" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-1)">不可逆還原 (NADPH)</text>
+
+                <!-- 5-Methyl-THF -->
+                <rect x="24" y="158" width="175" height="64" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8" id="trap-box-ch3"/>
+                <text x="111" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">N⁵-甲基-THF（5-methyl-THF）</text>
+                <text x="111" y="206" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" id="trap-txt-ch3">正常流量：穩定釋出甲基</text>
+
+                <!-- Methionine Synthase (B12) Bridge -->
+                <path d="M 202 190 L 368 190" stroke="var(--data-3)" stroke-width="3.5" fill="none" id="trap-bridge-line"/>
+                <rect x="234" y="160" width="110" height="52" rx="6" fill="var(--tint-gold)" stroke="var(--outline)" stroke-width="1.5" id="trap-enzyme-box"/>
+                <text x="289" y="183" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">甲硫胺酸合成酶</text>
+                <text x="289" y="201" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)" id="trap-enzyme-status">需要 CH₃-B₁₂</text>
+
+                <!-- Return THF -->
+                <path d="M 289 158 C 289 100, 250 53, 204 53" stroke="var(--data-3)" stroke-width="2.5" stroke-dasharray="5 3" fill="none" id="trap-return-line"/>
+                <text x="275" y="92" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-3)" id="trap-return-txt">THF 再生回收</text>
+
+                <!-- Homocysteine -> Methionine -> SAM -->
+                <rect x="372" y="158" width="204" height="64" rx="6" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="1.5" id="trap-box-hcy"/>
+                <text x="474" y="184" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">Homocysteine → Methionine</text>
+                <text x="474" y="205" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--data-1)" id="trap-txt-hcy">SAM 甲基供體循環正常</text>
+
+                <!-- SAM -> Transsulfuration -->
+                <rect x="372" y="24" width="204" height="58" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                <text x="474" y="49" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--on-surface)">SAM (AdoMet) ＆ 轉硫途徑</text>
+                <text x="474" y="68" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">CBS 缺損 → 高半胱胺酸尿症</text>
+                <path d="M 474 156 L 474 84" stroke="var(--data-1)" stroke-width="2" fill="none"/>
+              </svg>
+            </div>
+
+            <div class="aside-box" aria-live="polite">
+              <div class="dossier-meta" id="b12-status-kicker">METABOLIC STATUS · NORMAL</div>
+              <h4 id="b12-status-title" style="margin: var(--space-xs) 0;">正常循環：THF 再生與甲基化同時運作</h4>
+              <p class="prose-muted" id="b12-status-desc">
+                甲硫胺酸合成酶利用 <strong>Methylcobalamin（CH₃-B₁₂）</strong> 作為有機金屬輔酶，將 N⁵-甲基-THF 的甲基轉給高半胱胺酸（Homocysteine）再生甲硫胺酸，同時釋出游離 <strong>THF</strong> 重新從絲胺酸（SHMT）或甘胺酸裂解系統接收一碳單位，維持嘌呤與 dTMP（胸苷酸）合成。
+              </p>
+              <p class="prose-muted" style="margin-bottom: 0;">
+                此外，維生素 B₁₂ 的另一種活性型態 <strong>5'-去氧腺苷鈷胺（Ado-B₁₂）</strong> 則作為粒線體 <strong>甲基丙二醯-CoA 變位酶</strong>的自由基催化輔酶，協助奇數碳脂肪酸與支鏈胺基酸轉化為 Succinyl-CoA。B₁₂ 缺乏也會造成神經病變；只補葉酸可能改善貧血，卻掩蓋並延誤神經損傷的治療。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: THF Oxidation States & Drugs -->
+        <div id="co-panel-thf" style="display: none;">
+          <div class="split-even">
+            <div>
+              <h3 class="card-title">四氫葉酸（THF）一碳基團的三種氧化態</h3>
+              <p class="prose-muted">
+                細胞內的葉酸會接上多聚 γ-麩胺酸鏈（Poly-γ-glutamate）以留滯於胞內並提高對酵素的親和力。一碳單位主要源自絲胺酸的 β-碳（SHMT, PLP 依賴）與粒線體甘胺酸裂解系統：
+              </p>
+              <div class="data-table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>氧化態（還原 → 氧化）</th>
+                      <th>THF 衍生物</th>
+                      <th>主要生合成用途</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>-CH₃</code>（最還原）</td>
+                      <td><strong>N⁵-Methyl-THF</strong></td>
+                      <td>經 B₁₂ 轉為甲硫胺酸 / SAM</td>
+                    </tr>
+                    <tr>
+                      <td><code>-CH₂-</code>（亞甲基）</td>
+                      <td><strong>N⁵,N¹⁰-Methylene-THF</strong></td>
+                      <td>dUMP → dTMP（胸苷酸合成）與絲胺酸轉換</td>
+                    </tr>
+                    <tr>
+                      <td><code>-CH=</code>（次甲基）</td>
+                      <td><strong>N⁵,N¹⁰-Methenyl-THF</strong></td>
+                      <td>與 N⁵-Formimino-THF（組胺酸降解）互通</td>
+                    </tr>
+                    <tr>
+                      <td><code>-CHO</code>（最氧化，與次甲基同一氧化級）</td>
+                      <td><strong>N¹⁰-Formyl-THF</strong></td>
+                      <td><strong>嘌呤環</strong>合成與原核 fMet-tRNA</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="aside-box">
+              <div class="dossier-meta">ANTIMETABOLITES · 抗癌與抗菌藥物靶點</div>
+              <h3 class="card-title" style="margin-top: var(--space-xs);">二氫葉酸還原酶（DHFR）與 PABA 抗代謝物</h3>
+              <p class="prose-muted">
+                膳食葉酸需經 <strong>DHFR</strong> 消耗兩分子 NADPH 還原為 DHF 再至活性的 THF。在 X 光晶體結構中，葉酸呈彎曲構型緊鄰 NADPH 的吡啶環進行氫負離子轉移。
+              </p>
+              <ul style="margin: 0; padding-left: var(--space-lg); color: var(--on-surface-variant);">
+                <li style="margin-bottom: var(--space-xs);"><strong>胺甲喋呤（Methotrexate）與 Aminopterin：</strong>額外胺基增加與人類 DHFR 的氫鍵結合力，強效阻斷 THF 再生以抑制快速分裂癌細胞的 DNA 合成。</li>
+                <li style="margin-bottom: var(--space-xs);"><strong>Trimethoprim（抗菌）與 Pyrimethamine（抗瘧原蟲）：</strong>選擇性抑制微生物的 DHFR。</li>
+                <li><strong>磺胺藥（Sulfanilamide）：</strong>結構模擬細菌合成葉酸所需的對胺基苯甲酸（<strong>PABA</strong>）作為「抗代謝物（Antimetabolite）」，因人類直接自飲食攝取葉酸而不受其害。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: PLP Mechanism -->
+        <div id="co-panel-plp" style="display: none;">
+          <div class="split-even">
+            <div>
+              <h3 class="card-title">磷酸吡哆醛（PLP）：作為「電子槽」的多功能胺基酸催化劑</h3>
+              <p class="prose-muted">
+                衍生自維生素 B₆（Pyridoxine）的 <strong>PLP</strong>，其核心為連接於吡啶環上的醛基（-CHO）。催化循環始於酶活性位離胺酸（Lys）與 PLP 形成的<strong>內部醛亞胺（Internal aldimine）</strong>，隨後與進入的 L-胺基酸 α-胺基交換形成<strong>外部醛亞胺（External aldimine / 希夫鹼）</strong>。
+              </p>
+              <p class="prose-muted" style="margin-bottom: 0;">
+                帶正電的吡啶氮原子如同「電子槽（Electron sink）」，透過共振穩定 α-碳斷鍵後產生的負電<strong>醌類中間物（Quinonoid intermediate）</strong>；依據酵素定向斷裂 α-碳上三條鍵中的哪一條，PLP 即可分別催化<strong>轉胺作用</strong>（生成 α-酮酸與 PMP 中間型）、<strong>脫羧作用</strong>（如組胺酸轉為組織胺）或<strong>消旋作用</strong>。
+              </p>
+            </div>
+            <div class="aside-box">
+              <div class="dossier-meta">PLP 催化反應三分支</div>
+              <div class="rxn-formula">
+                1. 轉胺反應（起始斷 Cα–H 鍵）：L-胺基酸 + α-KG ↔ α-酮酸 + Glutamate（經 PMP）<br>
+                2. 脫羧反應（斷 Cα–COO⁻ 鍵）：Histidine —[PLP]→ Histamine + CO₂<br>
+                3. 羥甲基轉移（斷 Cα–Cβ 鍵）：Serine + THF —[SHMT, PLP]→ Glycine + 5,10-CH₂-THF
+              </div>
+              <p class="prose-muted" style="margin: var(--space-sm) 0 0 0;">
+                臨床聯繫：組織胺過多引發過敏與胃酸分泌，抗組織胺藥物（如 Diphenhydramine、Desloratadine）阻斷 H1 受體緩解過敏；胃酸分泌則由 H2 受體阻斷劑（如 Famotidine）抑制。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES FOOTER -->
+    <footer style="border-top: var(--section-rule); padding-top: var(--space-lg); color: var(--on-surface-variant); font-size: 0.9rem;">
+      <div class="dossier-meta" style="margin-bottom: var(--space-xs);">資料來源</div>
+      <p style="margin: 0; max-width: 75ch;">
+        本互動指南所有生化數據、酵素名稱與病理機制均整理自教學講義《17 Fatty Acid Catabolism》、《20 Metabolism of Nitrogenous Compounds》、《21 Lipid Biosynthesis》、《21-4 Cholesterol》及《25 Lipid Transport &amp; Storage》，並依循 <em>Lehninger Principles of Biochemistry</em>（第 5、6、8 版）與 <em>Harper's Illustrated Biochemistry</em>（第 31 版）之標準數值與圖表架構編製。
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    /* Utility to read CSS tokens safely without hardcoding hex in JS */
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    /* --------------------------------------------------------------------------
+       SECTION 00: Metabolic Hub Diagram & Hormonal Switch
+    -------------------------------------------------------------------------- */
+    var currentMetabolicState = 'fed';
+    var hubNodesData = {
+      acetyl: {
+        kicker: `節點解析 · MITOCHONDRIA HUB`,
+        title: `乙醯輔酶 A（Acetyl-CoA）`,
+        desc: `來自糖解丙酮酸脫氫酶（PDH）、脂肪酸 β-氧化與生酮胺基酸分解的共同雙碳單元。在粒線體內可進入檸檬酸循環（CAC）完全氧化為 CO₂，或於飢餓時在肝臟合成酮體；於進食飽足時，則必須先縮合為檸檬酸（Citrate）才能穿越粒線體膜進入細胞質進行脂質合成。`,
+        rxn: `丙酮酸 / 脂肪酸 / 胺基酸 → Acetyl-CoA → CAC (2 CO₂ + 3 NADH + 1 FADH₂ + 1 GTP)`,
+        tags: [`載體：CoA-SH（含泛酸 Vit B₅）`, `雙向開關：PDH 磷酸化／檸檬酸輸出`],
+        fedEffect: `胰島素活化 PDH 磷酸酶與乙醯輔酶 A 羧化酶（ACC），細胞質累積的 Malonyl-CoA 直接抑制 CPT-I，確保新合成的脂肪酸不會立即進入粒線體被燒毀。`,
+        fastedEffect: `升糖素與腎上腺素促進脂肪組織脂解，大量游離脂肪酸湧入肝臟與肌肉粒線體氧化，產出高量 Acetyl-CoA 與 NADH（抑制 PDH），並活化丙酮酸羧化酶驅動糖質新生。`
+      },
+      betaox: {
+        kicker: `節點解析 · MITOCHONDRIAL MATRIX`,
+        title: `β-氧化螺旋與 CPT-I 肉鹼穿梭`,
+        desc: `長鏈脂肪酸（≥14 碳）需在細胞質耗費 2 個 ATP 當量活化為 Acyl-CoA，經由肉鹼醯基轉移酶 I（CPT-I）置換為肉鹼才得以進入粒線體基質。每輪四步反應產生 1 FADH₂、1 NADH 與 1 Acetyl-CoA。`,
+        rxn: `Acyl(Cₙ)-CoA + FAD + NAD⁺ + H₂O + CoA → Acyl(Cₙ₋₂)-CoA + Acetyl-CoA + FADH₂ + NADH + H⁺`,
+        tags: [`電子載體：FADH₂ (ETF) / NADH`, `限速抑制物：Malonyl-CoA 抑制 CPT-I`],
+        fedEffect: `細胞質 Malonyl-CoA 濃度高，強力關閉 CPT-I 大門，長鏈脂肪酸被導向三酸甘油酯儲存而非氧化。`,
+        fastedEffect: `AMPK 與 PKA 抑制 ACC 使 Malonyl-CoA 驟降，CPT-I 全面解鎖，心臟與肝臟高達 80% 能量改由 β-氧化供應。`
+      },
+      ketone: {
+        kicker: `節點解析 · LIVER MITOCHONDRIA`,
+        title: `酮體生成（Ketogenesis）與 CAC`,
+        desc: `當肝臟全力進行糖質新生時，檸檬酸循環的草醯乙酸（OAA）被抽走轉為蘋果酸與 PEP，致使過剩的 Acetyl-CoA 無法進入 CAC，轉而縮合生成乙醯乙酸、D-β-羥丁酸與丙酮輸出血液。`,
+        rxn: `2 Acetyl-CoA → Acetoacetyl-CoA —(+Acetyl-CoA)→ HMG-CoA —[Lyase]→ Acetoacetate ↔ D-β-Hydroxybutyrate`,
+        tags: [`核心酵素：HMG-CoA synthase & lyase`, `肝臟不具 Thiophorase，僅產不耗`],
+        fedEffect: `OAA 充足且脂解受抑，乙醯輔酶 A 優先進入檸檬酸循環或以檸檬酸形式送出合成脂肪酸，血酮極低。`,
+        fastedEffect: `OAA 耗竭迫使肝臟大量產酮，心臟、骨骼肌與大腦適應後可依賴酮體作為高效替代燃料。`
+      },
+      fas: {
+        kicker: `節點解析 · CYTOSOL`,
+        title: `ACC → Malonyl-CoA → 脂肪酸合成酶（FAS）`,
+        desc: `飽食時檸檬酸自粒線體輸出並異位活化 ACC，生成 Malonyl-CoA 作為雙碳供體。Type I FAS 透過 ACP 擺臂與兩分子 NADPH 還原力，歷經 7 輪四步組裝產出 16 碳棕櫚酸。`,
+        rxn: `Acetyl-CoA + 7 Malonyl-CoA + 14 NADPH + 14 H⁺ → Palmitate + 7 CO₂ + 8 CoA + 14 NADP⁺ + 6 H₂O`,
+        tags: [`還原力：NADPH（PPP＋蘋果酸酶）`, `生物素（Biotin）為 ACC 輔酶`],
+        fedEffect: `胰島素透過磷酸酶活化 ACC，並經 LXR/SREBP-1c 誘導 ACC 與 FAS 基因表現，高速進行脂肪生成（Lipogenesis）。`,
+        fastedEffect: `升糖素活化 PKA 及細胞能量下降活化 AMPK，雙重磷酸化並解離 ACC 聚合體，立即終止脂肪酸合成。`
+      },
+      chol: {
+        kicker: `節點解析 · SMOOTH ER & GOLGI`,
+        title: `膽固醇、磷脂與神經鞘脂生合成`,
+        desc: `平滑內質網是細胞膜脂質與固醇類的工廠。18 分子 Acetyl-CoA 在此經 HMG-CoA 還原酶（Statins 標的）與鯊烯環化生成膽固醇；磷脂酸（PA）則在此分支為 TAG、甘油磷脂或由神經醯胺轉為鞘磷脂。`,
+        rxn: `18 Acetyl-CoA + 18 ATP + NADPH + O₂ → Cholesterol (C₂₇H₄₆O) → 膽酸 / 固醇荷爾蒙 / 膽固醇酯`,
+        tags: [`調控中樞：SCAP-SREBP-Insig`, `組裝 VLDL：MTP & ARF-1/PLD`],
+        fedEffect: `胰島素促進 SREBP 路徑與肝臟 VLDL 分泌，將過剩糖類合成的 TAG 送往脂肪組織儲存。`,
+        fastedEffect: `低 ATP 活化 AMPK 磷酸化抑制 HMG-CoA 還原酶；升糖素亦抑制膽固醇從頭合成。`
+      },
+      urea: {
+        kicker: `節點解析 · LIVER MITO + CYTOSOL`,
+        title: `轉胺作用與克雷布斯–漢塞萊特尿素循環`,
+        desc: `肌肉以丙胺酸、周邊組織以麩醯胺酸將有毒氨運至肝臟。胺基先於粒線體透過 CPS I（需 N-乙醯麩胺酸活化）固定為胺甲醯磷酸，再與天門冬胺酸在細胞質共同完成尿素合成，排出時結合水分子。`,
+        rxn: `CO₂ + NH₄⁺ + 3 ATP + Aspartate + 2 H₂O → Urea + 2 ADP + 2 Pᵢ + AMP + PPᵢ + Fumarate`,
+        tags: [`耗能：4 個高能磷酸鍵 / 每分子尿素`, `轉胺輔酶：PLP（Vit B₆）`],
+        fedEffect: `飲食蛋白質充足時，過剩胺基酸進行轉胺與降解，產生的精胺酸刺激 NAGS 合成 NAG 啟動尿素循環。`,
+        fastedEffect: `飢餓期間骨骼肌蛋白週轉加速，大量丙胺酸運至肝臟進行糖質新生，尿素排泄量隨之維持高檔。`
+      },
+      glucose: {
+        kicker: `節點解析 · PLASMA & CYTOSOL INPUTS`,
+        title: `葡萄糖輸入 vs. 脂肪滴動員`,
+        desc: `細胞燃料來源於兩大儲備庫的消長：GLUT4 受胰島素調控大量攝入葡萄糖進行糖解；脂肪細胞則受荷爾蒙活化 PKA 磷酸化 Perilipin 與 HSL，偕同 ATGL/CGI-58 釋放游離脂肪酸與甘油。`,
+        rxn: `進食：Glucose → Pyruvate (糖解)｜飢餓：TAG —[ATGL/HSL/MGL]→ 3 FFA + Glycerol`,
+        tags: [`血液運輸：乳糜微粒 vs 白蛋白結合 FFA`, `甘油 → 甘油-3-磷酸進入糖解`],
+        fedEffect: `高胰島素促使 GLUT4 移位至細胞膜加速葡萄糖攝取，並透過磷酸二酯酶降解 cAMP 關閉脂肪分解。`,
+        fastedEffect: `升糖素與腎上腺素升高 cAMP 活化 PKA，同時使脂肪組織脂解加速釋出 FFA 供全身氧化。`
+      },
+      onecarbon: {
+        kicker: `節點解析 · PROTEIN & ONE-CARBON NETWORK`,
+        title: `一碳單位輔酶網絡與 26S 蛋白酶體週轉`,
+        desc: `細胞蛋白不斷透過 E1–E2–E3 泛素化送入 26S 蛋白酶體回收胺基酸；同時 PLP、四氫葉酸（THF）、S-腺苷甲硫胺酸（SAM）與維生素 B₁₂ 共同驅動甲基、亞甲基與甲醯基的轉移，支援磷脂（PC）與核酸生合成。`,
+        rxn: `Serine + THF —[SHMT, PLP]→ Glycine + 5,10-CH₂-THF → 5-CH₃-THF —[B₁₂]→ Methionine → SAM`,
+        tags: [`甲基供體：SAM（AdoMet）`, `缺乏 B₁₂ 觸發葉酸陷阱`],
+        fedEffect: `合成代謝旺盛時，SAM 積極參與膽鹼不足時的 PE→PC 三次甲基化與蛋白質、DNA 修飾。`,
+        fastedEffect: `細胞透過泛素-蛋白酶體與自噬加速蛋白質週轉，釋出之生糖與生酮胺基酸投入能量與血糖維持。`
+      }
+    };
+    var selectedHubNode = 'acetyl';
+
+    function setMetabolicState(state) {
+      currentMetabolicState = state;
+      var btnFed = document.getElementById('btn-state-fed');
+      var btnFasted = document.getElementById('btn-state-fasted');
+      var badge = document.getElementById('hub-state-badge');
+      if (btnFed) btnFed.classList.toggle('is-active', state === 'fed');
+      if (btnFasted) btnFasted.classList.toggle('is-active', state === 'fasted');
+      if (badge) {
+        if (state === 'fed') {
+          badge.textContent = `合成主導：糖解與脂質生成`;
+          badge.className = `tag tag-pine`;
+        } else {
+          badge.textContent = `分解主導：脂肪動員、β-氧化與產酮`;
+          badge.className = `tag tag-brick`;
+        }
+      }
+
+      var fluxIdsFed = ['flux-glycolysis', 'flux-citrate', 'flux-cpt1-block', 'flux-chol'];
+      var fluxIdsFast = ['flux-lipolysis', 'flux-ketone'];
+      fluxIdsFed.forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.classList.toggle('svg-path-active', state === 'fed');
+          el.classList.toggle('svg-path-dim', state !== 'fed');
+        }
+      });
+      fluxIdsFast.forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.classList.toggle('svg-path-active', state === 'fasted');
+          el.classList.toggle('svg-path-dim', state !== 'fasted');
+        }
+      });
+      renderHubDetail();
+    }
+
+    function selectHubNode(nodeKey) {
+      if (!hubNodesData[nodeKey]) return;
+      selectedHubNode = nodeKey;
+      Object.keys(hubNodesData).forEach(function(k) {
+        var el = document.getElementById('hub-node-' + k);
+        if (el) el.classList.toggle('is-selected', k === nodeKey);
+      });
+      renderHubDetail();
+    }
+
+    function renderHubDetail() {
+      var data = hubNodesData[selectedHubNode];
+      if (!data) return;
+      var kicker = document.getElementById('hub-detail-kicker');
+      var title = document.getElementById('hub-detail-title');
+      var desc = document.getElementById('hub-detail-desc');
+      var rxn = document.getElementById('hub-detail-rxn');
+      var tags = document.getElementById('hub-detail-tags');
+      var hormone = document.getElementById('hub-hormone-effect');
+
+      if (kicker) kicker.textContent = data.kicker;
+      if (title) title.textContent = data.title;
+      if (desc) desc.textContent = data.desc;
+      if (rxn) rxn.textContent = data.rxn;
+      if (tags) {
+        tags.innerHTML = data.tags.map(function(t, idx) {
+          var cls = idx === 0 ? 'tag-slate' : 'tag-gold';
+          return `<span class="tag ${cls}">${t}</span>`;
+        }).join('');
+      }
+      if (hormone) {
+        hormone.textContent = currentMetabolicState === 'fed' ? data.fedEffect : data.fastedEffect;
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       SECTION 01: Mobilization Stepper & Beta-Oxidation Simulator
+    -------------------------------------------------------------------------- */
+    var mobSteps = [
+      {
+        title: `膽鹽乳化、胰脂解酶水解與乳糜微粒配送`,
+        desc: `膽囊釋放的膽鹽在十二指腸將不溶於水的膳食脂肪乳化為混合微胞（mixed micelles），胰脂解酶將三酸甘油酯水解為脂肪酸與單酸甘油酯。小腸黏膜細胞吸收後重新組裝為 TAG，與膽固醇及 ApoB-48 包裹成乳糜微粒，經淋巴管進入血液後再自 HDL 取得 ApoC-II；微血管壁的脂蛋白脂解酶（LPL）受 ApoC-II 活化釋出游離脂肪酸供肌細胞氧化或脂肪細胞儲存。`,
+        rxn: `膳食 TAG →（膽鹽 + 胰脂解酶）→ FA + MG → 腸道黏膜重組 → 乳糜微粒（ApoC-II 活化 LPL）→ FFA`,
+        clinical: `脂肪細胞與肌細胞合成之 LPL 藉 GPIHBP1 固定於血管內皮，並受 ApoC-II 活化；過剩脂肪酸於脂肪組織酯化儲存於含水量極低的脂肪滴中。`
+      },
+      {
+        title: `荷爾蒙訊號啟動脂解：PKA、Perilipin 與三階段脂解酶`,
+        desc: `升糖素（「我們缺少葡萄糖」）或腎上腺素（「我們現在需要能量」）結合脂肪細胞受體活化 Gs 蛋白與腺苷酸環化酶，使 cAMP 上升並活化 PKA。PKA 磷酸化脂肪滴表面的圍脂蛋白（Perilipin）與荷爾蒙敏感脂解酶（HSL），並釋出結合在 Perilipin 上的輔助蛋白 CGI-58 活化 ATGL，依序將 TG → DG → MG 水解為 3 分子游離脂肪酸與甘油。`,
+        rxn: `TAG —[ATGL/CGI-58]→ DAG —[HSL-P]→ MAG —[MGL]→ Glycerol + 3 FFA（結合血清白蛋白運輸）`,
+        clinical: `CGI-58（亦稱 α/β-hydrolase domain 5, ABHD5）基因突變會阻礙脂肪動員並導致魚鱗癬（Ichthyosis）。游離脂肪酸疏水性高，在血液中必須與血清白蛋白結合才能運往骨骼肌與肝臟。`
+      },
+      {
+        title: `甘油骨架的出路：經甘油激酶進入糖解／糖質新生`,
+        desc: `脂解釋放的甘油無法在脂肪組織直接再利用，經血液送至肝臟後，由甘油激酶消耗 1 分子 ATP 生成 L-甘油-3-磷酸，再經甘油-3-磷酸去氫酶產生 NADH 並轉為磷酸二羥丙酮（DHAP），最後由磷酸丙糖異構酶轉為 D-甘油醛-3-磷酸（GAP）匯入糖解作用（可提供有限度的厭氧分解產能）或糖質新生。`,
+        rxn: `Glycerol + ATP —[Glycerol kinase]→ L-Glycerol 3-P —[NAD⁺→NADH]→ DHAP ↔ D-Glyceraldehyde 3-P`,
+        clinical: `後續糖解反應產生的 ATP 遠超過甘油激酶初始投入的 1 分子 ATP，使脂肪中的甘油成為少數能在無氧環境下小幅產能的脂質片段。`
+      },
+      {
+        title: `細胞質脂肪酸活化：消耗兩個高能磷酸鍵的不可逆推動`,
+        desc: `進入細胞質的脂肪酸由外膜上的脂肪醯基-CoA 合成酶催化，先與 ATP 反應生成酵素結合的「脂肪醯基腺苷酸（Fatty acyl-adenylate）」混合酸酐與焦磷酸（PPᵢ），再由 CoA-SH 硫醇基親核攻擊釋出 AMP。焦磷酸隨即被無機焦磷酸酶水解為 2 分子 Pᵢ（ΔG'° = -19 kJ/mol）；活化反應本身 ΔG'° = -15 kJ/mol，兩者合計約 -34 kJ/mol，成為不可逆的熱力學拉動。`,
+        rxn: `Fatty acid + ATP + CoA-SH —[Acyl-CoA synthetase + PPase]→ Fatty acyl-CoA + AMP + 2 Pᵢ（等值耗 2 ATP）`,
+        clinical: `雖然計帳時通常記為「消耗 1 ATP 至 AMP + PPᵢ」，但細胞內 AMP 需再耗 1 ATP 經腺苷酸激酶回復為 2 ADP，故實際能量成本等於 2 分子 ATP。`
+      },
+      {
+        title: `肉鹼穿梭系統（Carnitine Shuttle）：長鏈脂肪酸跨過粒線體內膜`,
+        desc: `碳數 12 以下的短中鏈脂肪酸可直接擴散進入粒線體；然而 ≥14 碳的長鏈脂肪酸無法穿透內膜，必須由粒線體外膜的肉鹼醯基轉移酶 I（CPT-I）將醯基轉移至肉鹼形成醯基肉鹼（Acyl-carnitine），經肉鹼轉運蛋白進入基質後，再由內膜內側的 CPT-II 換回 CoA-SH 進入 β-氧化。`,
+        rxn: `Acyl-CoA (胞質) + Carnitine —[CPT-I]→ Acyl-carnitine —[Transporter]→ 進入基質 —[CPT-II]→ Acyl-CoA (基質)`,
+        clinical: `CPT-I 是脂肪酸氧化的總閘門：脂質合成的中間物 Malonyl-CoA 會強烈抑制 CPT-I，徹底避免「邊合成脂肪、邊氧化分解」的無效循環。`
+      }
+    ];
+    var currentMobStep = 0;
+
+    function setMobStep(idx) {
+      if (idx < 0 || idx >= mobSteps.length) return;
+      currentMobStep = idx;
+      for (var i = 0; i < mobSteps.length; i++) {
+        var btn = document.getElementById('mob-btn-' + i);
+        if (btn) btn.classList.toggle('is-active', i === idx);
+      }
+      var s = mobSteps[idx];
+      var counter = document.getElementById('mob-step-counter');
+      var title = document.getElementById('mob-title');
+      var desc = document.getElementById('mob-desc');
+      var rxn = document.getElementById('mob-rxn');
+      var clinical = document.getElementById('mob-clinical');
+      var prevBtn = document.getElementById('mob-prev');
+      var nextBtn = document.getElementById('mob-next');
+
+      if (counter) counter.textContent = `STEP 0${idx + 1} / 05`;
+      if (title) title.textContent = s.title;
+      if (desc) desc.textContent = s.desc;
+      if (rxn) rxn.textContent = s.rxn;
+      if (clinical) clinical.textContent = s.clinical;
+      if (prevBtn) prevBtn.disabled = idx === 0;
+      if (nextBtn) nextBtn.disabled = idx === mobSteps.length - 1;
+    }
+
+    function shiftMobStep(delta) {
+      setMobStep(currentMobStep + delta);
+    }
+
+    var faModels = {
+      palmitate: {
+        rounds: 7,
+        fadh2: 7,
+        nadh: 7,
+        acetyl: 8,
+        propionyl: 0,
+        propAdj: 0,
+        o2: 23,
+        h2o: 23,
+        aux: `無需額外異構酶`,
+        note: `棕櫚醯-CoA（C16）需進行 7 輪 β-氧化，切出 8 分子 Acetyl-CoA，同時產生 23 分子代謝水（沙漠跳鼠與駱駝賴以維生）。長鏈（≥12C）酵素組成粒線體內膜三功能蛋白（α₄β₄）進行受質通道效應。`
+      },
+      stearate: {
+        rounds: 8,
+        fadh2: 8,
+        nadh: 8,
+        acetyl: 9,
+        propionyl: 0,
+        propAdj: 0,
+        o2: 26,
+        h2o: 26,
+        aux: `無需額外異構酶`,
+        note: `硬脂酸（C18:0）比棕櫚酸多 2 個碳，需進行 8 輪 β-氧化切出 9 分子 Acetyl-CoA（總計 122 ATP，扣除活化後淨產 120 ATP）。`
+      },
+      myristate: {
+        rounds: 6,
+        fadh2: 6,
+        nadh: 6,
+        acetyl: 7,
+        propionyl: 0,
+        propAdj: 0,
+        o2: 20,
+        h2o: 20,
+        aux: `無需額外異構酶`,
+        note: `肉豆蔻酸（C14:0）進行 6 輪 β-氧化，產生 7 分子 Acetyl-CoA（總計 94 ATP，淨產 92 ATP）。`
+      },
+      oleate: {
+        rounds: 8,
+        fadh2: 7,
+        nadh: 8,
+        acetyl: 9,
+        propionyl: 0,
+        propAdj: 0,
+        o2: 25.5,
+        h2o: 25,
+        aux: `Δ³,Δ²-enoyl-CoA 異構酶（跳過 1 次 FAD 脫氫）`,
+        note: `油醯-CoA（C18:1 cis-Δ⁹）經過 3 輪 β-氧化後形成 cis-Δ³-十二烯醯-CoA，需由 Δ³,Δ²-enoyl-CoA 異構酶轉為 trans-Δ² 雙鍵以繼續進行，因此比硬脂酸少生成 1 分子 FADH₂（-1.5 ATP）。`
+      },
+      linoleate: {
+        rounds: 8,
+        fadh2: 7,
+        nadh: 8,
+        acetyl: 9,
+        propionyl: 0,
+        propAdj: -2.5,
+        o2: 25,
+        h2o: 24,
+        aux: `Δ³,Δ²-異構酶 ＋ 2,4-二烯醯-CoA 還原酶（耗 1 NADPH）`,
+        note: `亞麻油酸（C18:2 cis-Δ⁹,¹²）除需異構酶外，在共軛雙鍵處還需 2,4-二烯醯-CoA 還原酶消耗 1 分子 NADPH（相當於少 2.5 ATP 還原力），且原有雙鍵跳過 1 次 FADH₂ 生成，共計比 C18:0 少 4 ATP。`
+      },
+      pentadecanoate: {
+        rounds: 6,
+        fadh2: 6,
+        nadh: 6,
+        acetyl: 6,
+        propionyl: 1,
+        propAdj: 4.0,
+        o2: 21.5,
+        h2o: 21,
+        aux: `丙醯-CoA 羧化酶（Biotin, -1 ATP）＋ 甲基丙二醯-CoA 變位酶（Vit B₁₂）`,
+        note: `奇數碳脂肪酸於第 6 輪最後切出 Acetyl-CoA 與 3 碳的 Propionyl-CoA。Propionyl-CoA 耗 1 ATP 羧化並經 Vit B₁₂ 自由基重排為 Succinyl-CoA 進入 CAC（額外貢獻 1 GTP + 1 FADH₂ + 1 NADH = 5 ATP，扣除羧化 1 ATP 淨得 +4 ATP）。此為教科書簡化算法；若要把琥珀醯-CoA 完全氧化，還需經蘋果酸酶轉回乙醯-CoA，ATP 會更高。`
+      }
+    };
+
+    function updateBetaOxSim() {
+      var sel = document.getElementById('fa-select');
+      var act = document.getElementById('fa-activation-toggle');
+      if (!sel || !act) return;
+      var m = faModels[sel.value] || faModels.palmitate;
+      var isNet = act.value === 'net';
+
+      var betaAtp = m.fadh2 * 1.5 + m.nadh * 2.5;
+      var cacAtp = m.acetyl * 10.0;
+      var total = betaAtp + cacAtp + m.propAdj - (isNet ? 2.0 : 0);
+
+      var totalEl = document.getElementById('sim-total-atp');
+      var carriersEl = document.getElementById('sim-beta-carriers');
+      var betaAtpEl = document.getElementById('sim-beta-atp');
+      var cacAcetylEl = document.getElementById('sim-cac-acetyl');
+      var cacAtpEl = document.getElementById('sim-cac-atp');
+      var propRow = document.getElementById('sim-prop-row');
+      var propAtpEl = document.getElementById('sim-prop-atp');
+      var auxEl = document.getElementById('sim-aux-enzymes');
+      var waterEl = document.getElementById('sim-water-o2');
+      var noteEl = document.getElementById('fa-special-note');
+
+      if (totalEl) totalEl.textContent = `${total.toFixed(1).replace(/\.0$/, '')} ATP`;
+      if (carriersEl) carriersEl.textContent = `${m.fadh2} FADH₂ + ${m.nadh} NADH`;
+      if (betaAtpEl) betaAtpEl.textContent = `${betaAtp.toFixed(1)} ATP`;
+      if (cacAcetylEl) cacAcetylEl.textContent = `${m.acetyl} Acetyl-CoA`;
+      if (cacAtpEl) cacAtpEl.textContent = `${cacAtp.toFixed(1)} ATP`;
+
+      var maxBase = Math.max(betaAtp + cacAtp, 1);
+      var barBeta = document.getElementById('bar-beta');
+      var barCac = document.getElementById('bar-cac');
+      if (barBeta) barBeta.style.width = `${Math.round((betaAtp / maxBase) * 100)}%`;
+      if (barCac) barCac.style.width = `${Math.round((cacAtp / maxBase) * 100)}%`;
+
+      if (propRow && propAtpEl) {
+        if (m.propAdj !== 0) {
+          propRow.style.display = 'flex';
+          document.getElementById('sim-adj-label').textContent = m.propionyl ? '丙醯-CoA → 琥珀醯-CoA（淨修正）' : 'NADPH 消耗（扣除）';
+          var sign = m.propAdj > 0 ? '+' : '';
+          propAtpEl.textContent = `${sign}${m.propAdj.toFixed(1)} ATP`;
+        } else {
+          propRow.style.display = 'none';
+        }
+      }
+
+      if (auxEl) auxEl.textContent = m.aux;
+      if (waterEl) waterEl.textContent = `${m.o2} O₂`;
+      if (noteEl) noteEl.textContent = m.note;
+    }
+
+    var ketoneDetailExpanded = false;
+    function toggleKetoneExplain() {
+      ketoneDetailExpanded = !ketoneDetailExpanded;
+      var btn = document.getElementById('btn-ketone-mode');
+      var txt = document.getElementById('ketone-explain-text');
+      if (!btn || !txt) return;
+      if (ketoneDetailExpanded) {
+        btn.textContent = `切換為飢餓生酮視角`;
+        txt.innerHTML = `在肝臟粒線體中，當飢餓或糖尿病迫使草醯乙酸（OAA）大量轉向糖質新生時，檸檬酸循環受阻，Acetyl-CoA 濃度急遽累積。雙分子乙醯輔酶 A 經硫解酶與 HMG-CoA 合成酶／裂解酶形成<strong>乙醯乙酸（pKa ≈ 3.6）</strong>與 <strong>D-β-羥丁酸（pKa ≈ 4.7）</strong>。這兩種中等強度有機酸一旦過度累積超過血液緩衝極限，便會引發致命的<strong>代謝性酮酸中毒（Ketoacidosis）</strong>，同時丙酮揮發造成呼氣果香味。`;
+      } else {
+        btn.textContent = `顯示飢餓與酮酸中毒機制`;
+        txt.innerHTML = `當飢餓或未受控糖尿病促使大量糖質新生時，粒線體中的<strong>草醯乙酸（Oxaloacetate, OAA）</strong>被抽離用於合成葡萄糖，導致乙醯輔酶 A 無法順利進入檸檬酸循環。肝臟遂透過兩分子 Acetyl-CoA 逆行硫解酶反應形成 Acetoacetyl-CoA，經 <strong>HMG-CoA 合成酶</strong>與 <strong>HMG-CoA 裂解酶</strong>轉化為<strong>乙醯乙酸（Acetoacetate）</strong>，再還原為 <strong>D-β-羥丁酸</strong>或自發脫羧為<strong>丙酮（Acetone）</strong>。`;
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       SECTION 02: FAS Tabs & Lysosomal Storage Disorders
+    -------------------------------------------------------------------------- */
+    function setFasTab(tab) {
+      var tabs = ['shuttle', 'cycle', 'desat'];
+      tabs.forEach(function(t) {
+        var btn = document.getElementById('btn-fas-' + t);
+        var panel = document.getElementById('fas-panel-' + t);
+        if (btn) btn.classList.toggle('is-active', t === tab);
+        if (panel) panel.style.display = t === tab ? 'block' : 'none';
+      });
+    }
+
+    var lsdList = [
+      { name: `泰-薩克斯病 Tay-Sachs`, enzyme: `β-N-乙醯己糖胺酶 A (Hexosaminidase A)`, lipid: `GM₂ 神經節苷脂（Tay-Sachs ganglioside）` },
+      { name: `高雪氏病 Gaucher`, enzyme: `葡萄糖腦苷脂酶 (β-Glucosidase / Glucocerebrosidase)`, lipid: `葡萄糖腦苷脂（Glucosylceramide）` },
+      { name: `尼曼-匹克 A/B 型 Niemann-Pick`, enzyme: `鞘磷脂酶 (Sphingomyelinase)`, lipid: `鞘磷脂（Sphingomyelin）` },
+      { name: `法布瑞氏症 Fabry`, enzyme: `α-半乳糖苷酶 A (α-Galactosidase A)`, lipid: `三己糖神經醯胺（Trihexosylceramide）` },
+      { name: `克拉伯氏症 Krabbe`, enzyme: `半乳糖腦苷脂酶 (Galactocerebrosidase)`, lipid: `半乳糖神經醯胺（Galactosylceramide）` },
+      { name: `異染性腦白質失養症 MLD`, enzyme: `芳基硫酸酯酶 A (Arylsulfatase A)`, lipid: `3-硫酸半乳糖神經醯胺` },
+      { name: `桑德霍夫病 Sandhoff`, enzyme: `β-N-乙醯己糖胺酶 A 與 B`, lipid: `GM₂ 神經節苷脂與紅細胞糖苷脂（Globoside）` },
+      { name: `法伯氏肉芽腫 Farber`, enzyme: `神經醯胺酶 (Ceramidase)`, lipid: `神經醯胺（Ceramide）` }
+    ];
+
+    function initLsdButtons() {
+      var container = document.getElementById('lsd-buttons');
+      if (!container) return;
+      container.innerHTML = lsdList.map(function(item, idx) {
+        var active = idx === 0 ? ' is-selected' : '';
+        return `<button type="button" class="aa-pill${active}" id="lsd-pill-${idx}" onclick="selectLsd(${idx})">${item.name}</button>`;
+      }).join('');
+    }
+
+    function selectLsd(idx) {
+      var item = lsdList[idx];
+      if (!item) return;
+      lsdList.forEach(function(_, i) {
+        var el = document.getElementById('lsd-pill-' + i);
+        if (el) el.classList.toggle('is-selected', i === idx);
+      });
+      var nameEl = document.getElementById('lsd-name');
+      var infoEl = document.getElementById('lsd-info');
+      if (nameEl) nameEl.textContent = item.name;
+      if (infoEl) {
+        infoEl.innerHTML = `缺陷酵素：<strong>${item.enzyme}</strong>｜累積中間物：<strong>${item.lipid}</strong>。`;
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       SECTION 03: Cholesterol Stages, Chart.js & Lipoprotein Pathways
+    -------------------------------------------------------------------------- */
+    var cholStages = [
+      {
+        title: `第一階段：HMG-CoA 還原酶生成甲羥戊酸（Mevalonate, C₆）`,
+        desc: `兩分子 Acetyl-CoA 縮合為 Acetoacetyl-CoA，再經 HMG-CoA 合成酶結合第三分子 Acetyl-CoA 生成 HMG-CoA。位於平滑內質網膜上的 HMG-CoA 還原酶消耗 2 分子 NADPH 將其還原為甲羥戊酸——這是膽固醇合成最關鍵的調控點與限速步驟。`,
+        rxn: `3 Acetyl-CoA → HMG-CoA (C₆) —[HMG-CoA Reductase, 2 NADPH]→ Mevalonate (C₆)`,
+        reg: `史他汀類藥物（Statins，如 Lovastatin、Simvastatin、Pravastatin）結構模擬甲羥戊酸，競爭性抑制 HMG-CoA 還原酶。此外膽固醇恆定受多層調控：AMPK 磷酸化抑制、氧化固醇促進蛋白酶體降解、ACAT 將過量膽固醇酯化儲存（非直接作用於此酶），以及低固醇時 SCAP–SREBP-2 脫離 Insig 赴高基氏體切割入核促進轉錄；高固醇時 LXR/RXR 活化 ABCA1（齧齒類亦活化 CYP7A1，人類此效應不明顯），高膽酸則經 FXR/SHP 負回饋抑制。`
+      },
+      {
+        title: `第二階段：甲羥戊酸轉化為兩種活化異戊二烯（C₅）`,
+        desc: `三分子 ATP 依序將三個磷酸基團轉移至甲羥戊酸形成 3-磷酸-5-焦磷酸甲羥戊酸，隨後經焦磷酸甲羥戊酸脫羧酶（Pyrophosphomevalonate decarboxylase）脫除 CO₂ 與 Pᵢ 生成雙鍵，產生第一個活化異戊二烯 Δ³-異戊烯基焦磷酸（IPP），並經異構酶平衡生成第二個單元二甲基烯丙基焦磷酸（DMAPP）。`,
+        rxn: `Mevalonate (C₆) + 3 ATP → 3-Phospho-5-pyrophosphomevalonate → IPP (C₅) ↔ DMAPP (C₅)`,
+        reg: `IPP 是類異戊二烯生物合成的通用積木，除了合成膽固醇外，亦是維生素 A、D、E、K、泛醌（CoQ）、多萜醇（Dolichols）、胡蘿蔔素與橡膠的前驅物；其中法尼基（C₁₅）與牻牛兒基牻牛兒基（C₂₀）更負責 HRas、RhoB、Lamin B 與 CDC42 等蛋白的「異戊二烯化（Prenylation）」膜錨定修飾。`
+      },
+      {
+        title: `第三階段：六個異戊二烯聚合形成 30 碳線性角鯊烯（Squalene）`,
+        desc: `異戊烯基轉移酶（Prenyl transferase）先催化 IPP 與 DMAPP 進行「頭接尾（Head-to-tail）」縮合釋出 PPᵢ 生成 10 碳牻牛兒基焦磷酸（GPP），再與另一分子 IPP 頭接尾縮合為 15 碳法尼基焦磷酸（FPP）；最後由角鯊烯合成酶（Squalene synthase）將兩分子 FPP 進行「頭接頭（Head-to-head）」還原縮合（消耗 NADPH）生成 30 碳對稱的角鯊烯。`,
+        rxn: `DMAPP (5) + IPP (5) → GPP (10) + IPP (5) → 2 FPP (15) —[Squalene synthase, NADPH]→ Squalene (30)`,
+        reg: `FPP 處於代謝分叉路口：既可往下形成膽固醇，也可分支用於合成輔酶 Q 電子載體與蛋白質法尼基化修飾。`
+      },
+      {
+        title: `第四階段：角鯊烯環氧化並精準折疊成母體類固醇羊毛脂醇（Lanosterol）`,
+        desc: `角鯊烯單加氧酶（Squalene monooxygenase，需 O₂ 與 NADPH）在角鯊烯末端加上一個氧原子形成 2,3-環氧角鯊烯。接著動物體內的氧化角鯊烯：羊毛脂醇環化酶（Oxidosqualene:lanosterol cyclase）引導一連串精妙的雙鍵遷移與兩個 1,2-甲基位移，將線性分子閉環形成具有四環結構的羊毛脂醇（C₃₀）。`,
+        rxn: `Squalene (30) —[O₂, NADPH]→ Squalene 2,3-epoxide —[Cyclase]→ Lanosterol (30)`,
+        reg: `此環化步驟展現物種分歧：動物環化為羊毛脂醇後生成膽固醇（C₂₇）；植物先環化為環阿屯醇（cycloartenol），再轉為豆固醇（Stigmasterol, C₂₉）；真菌則生成麥角固醇（Ergosterol, C₂₈，為多種抗真菌藥物之靶點）。`
+      },
+      {
+        title: `第五階段：19 步修剪為膽固醇並分流至四大生理去向`,
+        desc: `羊毛脂醇需經過 19 個酵素催化步驟（包含移除三個甲基放出 1 分子甲酸與 2 分子 CO₂、雙鍵異構化與還原，最後由 24-還原酶作用將 24-去氫膽固醇還原），才能形成完全活性的 27 碳膽固醇（C₂₇H₄₆O）。`,
+        rxn: `Lanosterol (C₃₀) —[19 reactions, O₂, NADPH]→ Cholesterol (C₂₇) → 膽酸 / 膽固醇酯 / 固醇荷爾蒙`,
+        reg: `肝臟生成的膽固醇多數出口至四條途徑：(1) 膽汁膽固醇（可被燕麥 β-葡聚醣等水溶性膳食纖維結合阻斷再吸收而排出體外）；(2) 膽酸（如膽酸、牛磺膽酸，助脂肪乳化並有 95% 經腸肝循環回收）；(3) 由 ACAT 催化加上脂肪酸形成高度疏水的膽固醇酯儲存於脂滴或裝入 VLDL；(4) 在固醇生成組織粒線體內由細胞色素 P-450 與 Adrenodoxin 切除側鏈形成孕烯醇酮，進而合成皮質醇、醛固酮與性荷爾蒙。`
+      }
+    ];
+
+    function setCholStage(idx) {
+      if (idx < 0 || idx >= cholStages.length) return;
+      for (var i = 0; i < cholStages.length; i++) {
+        var btn = document.getElementById('chol-btn-' + i);
+        if (btn) btn.classList.toggle('is-active', i === idx);
+      }
+      var s = cholStages[idx];
+      var counter = document.getElementById('chol-step-counter');
+      var title = document.getElementById('chol-title');
+      var desc = document.getElementById('chol-desc');
+      var rxn = document.getElementById('chol-rxn');
+      var reg = document.getElementById('chol-reg');
+      if (counter) counter.textContent = `STAGE 0${idx + 1} / 05`;
+      if (title) title.textContent = s.title;
+      if (desc) desc.textContent = s.desc;
+      if (rxn) rxn.textContent = s.rxn;
+      if (reg) reg.textContent = s.reg;
+    }
+
+    var lpPaths = {
+      exo: {
+        kicker: `PATHWAY 01 · EXOGENOUS`,
+        title: `外源性路徑：膳食三酸甘油酯的乳糜微粒旅程`,
+        desc: `小腸上皮細胞在內質網組裝富含膳食 TAG 與 ApoB-48 的新生乳糜微粒，經胞吐進入淋巴管（胸導管）並匯入血液。循環中自 HDL 獲得 ApoC-II 與 ApoE 後成熟；微血管壁的內皮細胞透過 GPIHBP1 將脂肪細胞/肌細胞分泌的 LPL 錨定於管腔表面，ApoC-II 隨即活化 LPL 水解 TAG 釋出 FFA。失去 TAG 的乳糜微粒殘骸藉 ApoE 與肝臟 LDLR/LRP1 結合回收。`,
+        clinical: `臨床相關：肝素（Heparin）與硫酸乙醯肝素蛋白聚醣（HSPG）結構相似，可競爭性將 LPL 從血管壁釋放至血液中。`
+      },
+      endo: {
+        kicker: `PATHWAY 02 · ENDOGENOUS`,
+        title: `內源性路徑：肝臟 VLDL 輸出與 LDL 受體胞吞`,
+        desc: `肝臟在飽食與高碳水化合物（特別是蔗糖與果糖）飲食時高速組裝 VLDL（含 ApoB-100），經微血管 LPL 水解出 FFA 轉變為 IDL，再經肝脂解酶（HL）移除殘餘 TAG 並失去 ApoE 成為富含膽固醇酯的 LDL。周邊組織與肝臟透過 LDL 受體辨識 ApoB-100 進行受體媒介胞吞供給膽固醇；但過量氧化的 OxLDL 會被動脈內膜巨噬細胞吞噬成為泡沫細胞形成斑塊。`,
+        clinical: `臨床相關：PCSK9 突變或過度表現會促使 LDLR 進入溶體降解，減少 LDL 清除；PCSK9 單株抗體抑制劑可阻斷此作用大幅降血脂。`
+      },
+      rct: {
+        kicker: `PATHWAY 03 · REVERSE CHOLESTEROL TRANSPORT`,
+        title: `逆向膽固醇運輸：HDL 回收清道夫與腸肝膽酸循環`,
+        desc: `肝臟與小腸分泌圓盤狀的新生 HDL（含 ApoA-I），經周邊細胞的 ABCA1 與 ABCG1 轉運蛋白吸收過剩的游離膽固醇，並由 ApoA-I 活化的 LCAT 將卵磷脂醯基轉移至膽固醇形成疏水膽固醇酯，使 HDL 膨脹為成熟的球狀顆粒（HDL₃ → HDL₂）。肝臟再透過清道夫受體 SR-BI「選擇性攝取」膽固醇酯（不吞噬整個 HDL 顆粒），轉為膽酸隨膽汁排出（約 95% 經腸肝循環再吸收）。`,
+        clinical: `臨床相關：CETP 介導 HDL 與 VLDL/LDL 間交換 CE 與 TAG；肝脂解酶（HL）水解 HDL₂ 使之再生為 HDL₃ 繼續執行清除任務。`
+      }
+    };
+
+    function setLpPath(key) {
+      var keys = ['exo', 'endo', 'rct'];
+      keys.forEach(function(k) {
+        var btn = document.getElementById('btn-lp-' + k);
+        var grp = document.getElementById('lp-group-' + k);
+        if (btn) btn.classList.toggle('is-active', k === key);
+        if (grp) {
+          grp.classList.toggle('svg-path-active', k === key);
+          grp.classList.toggle('svg-path-dim', k !== key);
+        }
+      });
+      var d = lpPaths[key];
+      if (!d) return;
+      var kEl = document.getElementById('lp-detail-kicker');
+      var tEl = document.getElementById('lp-detail-title');
+      var descEl = document.getElementById('lp-detail-desc');
+      var clinEl = document.getElementById('lp-detail-clinical');
+      if (kEl) kEl.textContent = d.kicker;
+      if (tEl) tEl.textContent = d.title;
+      if (descEl) descEl.textContent = d.desc;
+      if (clinEl) clinEl.textContent = d.clinical;
+    }
+
+    function initLipoproteinChart() {
+      var canvas = document.getElementById('lipoproteinChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      var c1 = getCssToken('--data-1');
+      var c2 = getCssToken('--data-2');
+      var c3 = getCssToken('--data-3');
+      var c4 = getCssToken('--data-4');
+      var cCtx = getCssToken('--data-context');
+      var ink = getCssToken('--on-surface');
+
+      new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: [
+            `乳糜微粒 (<1.006)`,
+            `VLDL (0.95–1.006)`,
+            `LDL (1.006–1.063)`,
+            `HDL (1.063–1.210)`
+          ],
+          datasets: [
+            { label: `三酸甘油酯 TAG`, data: [85, 50, 10, 4], backgroundColor: c2 },
+            { label: `膽固醇酯 CE`, data: [3, 12, 37, 15], backgroundColor: c4 },
+            { label: `游離膽固醇 FC`, data: [1, 7, 8, 2], backgroundColor: cCtx },
+            { label: `磷脂 Phospholipids`, data: [9, 18, 20, 24], backgroundColor: c3 },
+            { label: `蛋白質 Protein`, data: [2, 10, 23, 55], backgroundColor: c1 }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: ink, boxWidth: 12, padding: 14 }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return `${ctx.dataset.label}: ${ctx.raw} wt%`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              stacked: true,
+              max: 100,
+              ticks: {
+                color: ink,
+                callback: function(v) { return `${v}%`; }
+              },
+              grid: { color: getCssToken('--outline-variant') }
+            },
+            y: {
+              stacked: true,
+              ticks: { color: ink },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    /* --------------------------------------------------------------------------
+       SECTION 04: Urea Cycle Stepper & Amino Acid Explorer
+    -------------------------------------------------------------------------- */
+    var ureaSteps = [
+      {
+        loc: `步驟 1 · 粒線體基質（第一次獲得氮原子）`,
+        title: `胺甲醯磷酸合成酶 I（CPS I）`,
+        desc: `碳酸氫根先被 1 分子 ATP 磷酸化為羧基磷酸酐，氨親核取代生成胺甲酸（Carbamate），再消耗第 2 分子 ATP 生成高能的胺甲醯磷酸（Carbamoyl phosphate）。CPS I 必須依賴異位活化劑 N-乙醯麩胺酸（NAG）才能運作；而 NAGS 受到高濃度精胺酸活化，確保蛋白分解旺盛時尿素循環同步加速。`,
+        rxn: `NH₄⁺ + HCO₃⁻ + 2 ATP —[CPS I, +NAG]→ Carbamoyl phosphate + 2 ADP + Pᵢ`
+      },
+      {
+        loc: `步驟 2 · 粒線體基質`,
+        title: `鳥胺酸轉胺甲醯基酶（Ornithine transcarbamoylase, OTC）`,
+        desc: `胺甲醯磷酸的高能磷酸基團離去，將胺甲醯基團轉移至鳥胺酸（Ornithine）側鏈生成瓜胺酸（Citrulline）。瓜胺酸隨後經特定轉運體送出粒線體進入肝細胞質進行後續反應。`,
+        rxn: `Carbamoyl phosphate + Ornithine —[OTC]→ Citrulline + Pᵢ`
+      },
+      {
+        loc: `步驟 3 · 細胞質（第二次獲得氮原子）`,
+        title: `精胺琥珀酸合成酶（Argininosuccinate synthetase）`,
+        desc: `瓜胺酸的羰基氧攻擊 ATP 的 α-磷酸，形成酵素結合的瓜胺醯-AMP（Citrullyl-AMP）並釋放焦磷酸（PPᵢ，立即水解驅動反應）。接著天門冬胺酸（Aspartate）的 α-胺基取代 AMP，為尿素分子注入第二個氮原子。`,
+        rxn: `Citrulline + Aspartate + ATP —[Argininosuccinate synthetase]→ Argininosuccinate + AMP + PPᵢ`
+      },
+      {
+        loc: `步驟 4 · 細胞質（連結檸檬酸循環：Aspartate–Argininosuccinate 旁路）`,
+        title: `精胺琥珀酸裂解酶（Argininosuccinase）`,
+        desc: `將精胺琥珀酸裂解為精胺酸（Arginine）與延胡索酸（Fumarate）。釋出的延胡索酸於細胞質水合為蘋果酸並進入粒線體氧化為草醯乙酸（OAA），經轉胺重新生成天門冬胺酸補充尿素循環（形成 Krebs 雙循環連結）。`,
+        rxn: `Argininosuccinate —[Argininosuccinase]→ Arginine + Fumarate`
+      },
+      {
+        loc: `步驟 5 · 細胞質（水解釋出尿素並再生鳥胺酸）`,
+        title: `精胺酸酶（Arginase）`,
+        desc: `精胺酸酶水解精胺酸的胍基，釋出無毒高度水溶性的尿素（Urea，隨血液送往腎臟排出）並再生鳥胺酸（Ornithine），鳥胺酸重新進入粒線體展開下一輪循環。`,
+        rxn: `Arginine + H₂O —[Arginase]→ Urea + Ornithine`
+      }
+    ];
+
+    function setUreaView(view) {
+      var btnNorm = document.getElementById('btn-urea-normal');
+      var btnDrug = document.getElementById('btn-urea-drug');
+      var viewNorm = document.getElementById('urea-view-normal');
+      var viewDrug = document.getElementById('urea-view-drug');
+      if (btnNorm) btnNorm.classList.toggle('is-active', view === 'normal');
+      if (btnDrug) btnDrug.classList.toggle('is-active', view === 'drug');
+      if (viewNorm) viewNorm.style.display = view === 'normal' ? 'block' : 'none';
+      if (viewDrug) viewDrug.style.display = view === 'drug' ? 'block' : 'none';
+    }
+
+    function selectUreaStep(idx) {
+      if (idx < 0 || idx >= ureaSteps.length) return;
+      for (var i = 0; i < ureaSteps.length; i++) {
+        var btn = document.getElementById('urea-btn-' + i);
+        if (btn) btn.classList.toggle('is-active', i === idx);
+      }
+      var s = ureaSteps[idx];
+      var locEl = document.getElementById('urea-step-loc');
+      var titleEl = document.getElementById('urea-step-title');
+      var descEl = document.getElementById('urea-step-desc');
+      var rxnEl = document.getElementById('urea-step-rxn');
+      if (locEl) locEl.textContent = s.loc;
+      if (titleEl) titleEl.textContent = s.title;
+      if (descEl) descEl.textContent = s.desc;
+      if (rxnEl) rxnEl.textContent = s.rxn;
+    }
+
+    var aminoAcidsData = [
+      { code: `Phe`, name: `苯丙胺酸 Phenylalanine`, cat: `both`, essential: true, entry: `Fumarate + Acetoacetate`, pathway: `先經苯丙胺酸羥化酶（需 BH₄ 輔因子與 O₂）轉化為酪胺酸，經 p-羥苯丙酮酸（NIH shift 形成尿黑酸）最終裂解為延胡索酸與乙醯乙酸。`, clinical: `臨床缺陷：苯丙酮尿症（PKU）導致高苯丙胺酸血症，轉胺產生苯丙酮酸、苯乳酸與苯乙酸大量排出。` },
+      { code: `Tyr`, name: `酪胺酸 Tyrosine`, cat: `both`, essential: false, entry: `Fumarate + Acetoacetate`, pathway: `經酪胺酸轉胺酶生成 p-羥苯丙酮酸，再由含鐵雙加氧酶催化羥化、脫羧與側鏈遷移（NIH shift，需維生素 C 抗壞血酸）成為尿黑酸後分解。`, clinical: `臨床聯繫：p-羥苯丙酮酸雙加氧酶反應機制與前膠原脯胺酸羥化酶相似，均仰賴 Fe²⁺ 與抗壞血酸。` },
+      { code: `Trp`, name: `色胺酸 Tryptophan`, cat: `both`, essential: true, entry: `Pyruvate (經 Ala) + Acetoacetyl-CoA`, pathway: `主途徑經色胺酸 2,3-雙加氧酶生成犬尿胺酸（Kynurenine），經 PLP 依賴酶釋出丙胺酸（生糖）並經 α-酮己二酸形成乙醯乙酸（生酮）；旁路經喹啉酸（Quinolinate）可合成菸鹼醯胺核苷酸 NAD⁺。`, clinical: `生理重要性：為內生性合成 NAD⁺/NADP⁺ 輔酶的原料之一，同時連結生糖與生酮途徑。` },
+      { code: `Ile`, name: `異白胺酸 Isoleucine`, cat: `both`, essential: true, entry: `Acetyl-CoA + Propionyl-CoA (→ Succinyl-CoA)`, pathway: `支鏈胺基酸經轉胺與支鏈 α-酮酸去氫酶（BCKDH）氧化脫羧，歷經類 β-氧化反應切出 Acetyl-CoA 與 Propionyl-CoA（經 Vit B₁₂ 轉為 Succinyl-CoA）。`, clinical: `臨床缺陷：BCKDH 複合體缺乏造成楓糖尿症（Maple syrup urine disease），尿液帶焦糖甜味且伴隨嚴重神經發育障礙。` },
+      { code: `Thr`, name: `蘇胺酸 Threonine`, cat: `both`, essential: true, entry: `Succinyl-CoA (人類主路徑) / Pyruvate + Acetyl-CoA`, pathway: `在人類主要經蘇胺酸脫水酶（PLP）轉為 α-酮丁酸，再氧化脫羧為 Propionyl-CoA 進而轉為琥珀醯-CoA；次要路徑（約 1/3）經脫氫裂解為甘胺酸與乙醯輔酶 A。`, clinical: `代謝特點：兼具生糖與生酮潛力，在人類主路徑歸入琥珀醯-CoA 家族。` },
+      { code: `Leu`, name: `白胺酸 Leucine`, cat: `keto`, essential: true, entry: `Acetyl-CoA + Acetoacetate`, pathway: `純生酮性支鏈胺基酸。經 BCKDH 後生成異戊醯-CoA，羧化（Biotin）並水合生成 HMG-CoA，隨即裂解為乙醯乙酸與乙醯輔酶 A（與肝臟酮體合成共享 HMG-CoA）。`, clinical: `臨床缺陷：與 Ile、Val 共享 BCKDH，缺乏會導致楓糖尿症（MSUD）。` },
+      { code: `Lys`, name: `離胺酸 Lysine`, cat: `keto`, essential: true, entry: `Acetoacetyl-CoA (經 α-Ketoadipate)`, pathway: `純生酮性胺基酸。哺乳動物主要經雙功能酶「α-胺基己二酸半醛合成酶」形成酵母胺酸（Saccharopine）中間物移除 ε-胺基，最終生成戊二醯-CoA 與乙醯乙醯-CoA。`, clinical: `臨床缺陷：酵母胺酸去氫酶缺陷可導致高離胺酸血症（Hyperlysinemia）。` },
+      { code: `Ala`, name: `丙胺酸 Alanine`, cat: `gluco`, essential: false, entry: `Pyruvate`, pathway: `透過丙胺酸轉胺酶（ALT/SGPT，PLP 依賴）一步可逆轉胺直接生成丙酮酸，為葡萄糖–丙胺酸循環核心成員。`, clinical: `臨床檢測：肝細胞受損時血清 SGPT 活性顯著上升。` },
+      { code: `Cys`, name: `半胱胺酸 Cysteine`, cat: `gluco`, essential: false, entry: `Pyruvate`, pathway: `先轉胺為 β-巰基丙酮酸，再經硫轉移酶脫硫轉為丙酮酸。分解過程釋放之硫化氫（H₂S）是調節血管舒張與血壓的關鍵氣體訊號分子。`, clinical: `訊號功能：H₂S 與 NO、CO 並列體內三大氣體訊號分子。` },
+      { code: `Gly`, name: `甘胺酸 Glycine`, cat: `gluco`, essential: false, entry: `Pyruvate (經 Serine) / 5,10-CH₂-THF`, pathway: `經絲胺酸羥甲基轉移酶（SHMT）與 5,10-亞甲基-THF 結合轉為絲胺酸後進入丙酮酸；或由粒線體甘胺酸裂解系統產出額外 5,10-CH₂-THF 與 NADH。`, clinical: `解毒結合：與苯甲酸結合形成馬尿酸（Hippurate）幫助排氮。` },
+      { code: `Ser`, name: `絲胺酸 Serine`, cat: `gluco`, essential: false, entry: `Pyruvate`, pathway: `由細胞質絲胺酸脫水酶（PLP 依賴，經胺基丙烯酸/亞胺中間物）直接脫氨生成丙酮酸；同時是體內一碳單位最主要來源，亦是磷脂醯絲胺酸與神經醯胺合成原料。`, clinical: `與同半胱胺酸縮合為胱硫醚（Cystathionine）以清除過多高半胱胺酸。` },
+      { code: `Arg`, name: `精胺酸 Arginine`, cat: `gluco`, essential: false, entry: `α-Ketoglutarate`, pathway: `於尿素循環由精胺酸酶水解為尿素與鳥胺酸；鳥胺酸經 δ-轉胺酶（PLP）轉為麩胺酸 γ-半醛，再氧化為麩胺酸與 α-酮戊二酸。`, clinical: `尿素循環引擎：精胺酸濃度升高會活化 NAGS 加速生成 NAG 啟動尿素循環。` },
+      { code: `Glu`, name: `麩胺酸 Glutamate`, cat: `gluco`, essential: false, entry: `α-Ketoglutarate`, pathway: `為轉胺反應的萬用氮接受者，可經由 GDH 氧化脫氨直接轉為 α-酮戊二酸並產生 NAD(P)H 與 NH₄⁺。`, clinical: `代謝總匯：多數胺基酸降解與合成皆以 Glu / α-KG 為中繼對。` },
+      { code: `Gln`, name: `麩醯胺酸 Glutamine`, cat: `gluco`, essential: false, entry: `α-Ketoglutarate`, pathway: `血液中含量最豐富的胺基酸與氨載體，進入肝臟或腎臟後由麩醯胺酸酶水解為麩胺酸與 NH₄⁺。`, clinical: `高血氨症治療藥物苯丁酸即與麩醯胺酸結合排出氮原子。` },
+      { code: `His`, name: `組胺酸 Histidine`, cat: `gluco`, essential: true, entry: `α-Ketoglutarate`, pathway: `經組胺酸酶生成尿刊酸（Urocanate）→ 4-咪唑酮-5-丙酸 → N-亞胺甲基麩胺酸（FIGLU），將亞胺甲基交給 THF 形成 5-formimino-THF 後生成麩胺酸。亦可經 PLP 脫羧生成組織胺。`, clinical: `臨床關聯：組胺酸脫羧產生的組織胺促進胃酸分泌與發炎血管擴張（抗組織胺阻斷其受體）。` },
+      { code: `Pro`, name: `脯胺酸 Proline`, cat: `gluco`, essential: false, entry: `α-Ketoglutarate`, pathway: `由脯胺酸氧化酶（FAD）氧化為 Δ¹-吡咯啉-5-羧酸，自發開環為麩胺酸 γ-半醛後氧化為麩胺酸進入 α-酮戊二酸。`, clinical: `亦參與膠原蛋白結構（前膠原脯胺酸羥化酶需維生素 C）。` },
+      { code: `Met`, name: `甲硫胺酸 Methionine`, cat: `gluco`, essential: true, entry: `Succinyl-CoA`, pathway: `與 ATP 反應形成通用甲基供體 S-腺苷甲硫胺酸（SAM），釋出甲基後轉為高半胱胺酸，可經 Vit B₁₂ 再甲基化回收，或與絲胺酸經轉硫途徑（CBS）轉為 α-酮丁酸進而成為 Propionyl-CoA → Succinyl-CoA。`, clinical: `臨床缺陷：胱硫醚 β-合酶（CBS）缺乏引起高半胱胺酸尿症（Homocystinuria），造成血管損傷、水晶體脫位與智能障礙。` },
+      { code: `Val`, name: `纈胺酸 Valine`, cat: `gluco`, essential: true, entry: `Succinyl-CoA`, pathway: `純生糖性支鏈胺基酸。經轉胺與 BCKDH 成為異丁醯-CoA，經羥化、去氫形成甲基丙二酸半醛，再轉為 Propionyl-CoA 或直接轉為甲基丙二醯-CoA，最終經 Vit B₁₂ 變位酶生成琥珀醯-CoA。`, clinical: `臨床缺陷：BCKDH 缺乏引發楓糖尿症（MSUD）。` },
+      { code: `Asp`, name: `天門冬胺酸 Aspartate`, cat: `gluco`, essential: false, entry: `Oxaloacetate`, pathway: `由天門冬胺酸轉胺酶（AST/SGOT，PLP）一步直接轉為草醯乙酸（OAA），同時為尿素循環與嘌呤／嘧啶合成提供氮源。`, clinical: `臨床檢測：心肌梗塞或肝炎時血清 SGOT 升高。` },
+      { code: `Asn`, name: `天門冬醯胺 Asparagine`, cat: `gluco`, essential: false, entry: `Oxaloacetate`, pathway: `由天門冬醯胺酶（Asparaginase）水解醯胺鍵成為天門冬胺酸與 NH₄⁺，再轉胺為草醯乙酸。`, clinical: `血液腫瘤應用：部分白血病細胞缺乏天門冬醯胺合成酶，臨床利用 L-Asparaginase 耗盡血中 Asn 餓死腫瘤細胞。` }
+    ];
+
+    var currentAaFilter = 'all';
+    var selectedAaCode = 'Phe';
+
+    function filterAA(cat) {
+      currentAaFilter = cat;
+      ['all', 'gluco', 'keto', 'both'].forEach(function(c) {
+        var btn = document.getElementById('aa-filter-' + c);
+        if (btn) btn.classList.toggle('is-active', c === cat);
+      });
+      renderAaGrid();
+    }
+
+    function renderAaGrid() {
+      var grid = document.getElementById('aa-grid');
+      if (!grid) return;
+      var filtered = aminoAcidsData.filter(function(item) {
+        return currentAaFilter === 'all' || item.cat === currentAaFilter;
+      });
+      if (!filtered.some(function(a) { return a.code === selectedAaCode; }) && filtered.length > 0) {
+        selectedAaCode = filtered[0].code;
+      }
+      grid.innerHTML = filtered.map(function(a) {
+        var selClass = a.code === selectedAaCode ? ' is-selected' : '';
+        var tagDot = a.cat === 'keto' ? '生酮' : (a.cat === 'both' ? '雙向' : '生糖');
+        return `<button type="button" class="aa-pill${selClass}" onclick="selectAA('${a.code}')"><span>${a.name}</span><span style="opacity:0.75;font-size:0.75rem;">(${tagDot})</span></button>`;
+      }).join('');
+      renderAaDetail();
+    }
+
+    function selectAA(code) {
+      selectedAaCode = code;
+      renderAaGrid();
+    }
+
+    function renderAaDetail() {
+      var item = aminoAcidsData.find(function(a) { return a.code === selectedAaCode; });
+      if (!item) return;
+      var typeEl = document.getElementById('aa-detail-type');
+      var nameEl = document.getElementById('aa-detail-name');
+      var pathEl = document.getElementById('aa-detail-pathway');
+      var entryEl = document.getElementById('aa-detail-entry');
+      var clinEl = document.getElementById('aa-detail-clinical');
+
+      var catMap = {
+        both: `生酮與生糖兼具 · KETOGENIC + GLUCOGENIC`,
+        keto: `純生酮性 · KETOGENIC ONLY`,
+        gluco: `純生糖性 · GLUCOGENIC ONLY`
+      };
+      if (typeEl) typeEl.textContent = `${catMap[item.cat]} ｜ ${item.essential ? '人體必需胺基酸' : (item.code === 'Arg' ? '條件性必需胺基酸' : '人體非必需胺基酸')}`;
+      if (nameEl) nameEl.textContent = item.name;
+      if (pathEl) pathEl.textContent = item.pathway;
+      if (entryEl) entryEl.textContent = `產物入口：${item.entry}`;
+      if (clinEl) clinEl.textContent = item.clinical;
+    }
+
+    /* --------------------------------------------------------------------------
+       SECTION 05: Coenzyme Tabs & Folate Trap Simulator
+    -------------------------------------------------------------------------- */
+    function setCoenzymeTab(tab) {
+      ['trap', 'thf', 'plp'].forEach(function(t) {
+        var btn = document.getElementById('btn-co-' + t);
+        var panel = document.getElementById('co-panel-' + t);
+        if (btn) btn.classList.toggle('is-active', t === tab);
+        if (panel) panel.style.display = t === tab ? 'block' : 'none';
+      });
+    }
+
+    function setB12State(state) {
+      var isDef = state === 'deficient';
+      var btnNorm = document.getElementById('btn-b12-normal');
+      var btnDef = document.getElementById('btn-b12-def');
+      if (btnNorm) btnNorm.classList.toggle('is-active', !isDef);
+      if (btnDef) btnDef.classList.toggle('is-active', isDef);
+
+      var boxCh2 = document.getElementById('trap-box-ch2');
+      var txtCh2 = document.getElementById('trap-txt-ch2');
+      var boxCh3 = document.getElementById('trap-box-ch3');
+      var txtCh3 = document.getElementById('trap-txt-ch3');
+      var bridgeLine = document.getElementById('trap-bridge-line');
+      var enzBox = document.getElementById('trap-enzyme-box');
+      var enzStatus = document.getElementById('trap-enzyme-status');
+      var retLine = document.getElementById('trap-return-line');
+      var retTxt = document.getElementById('trap-return-txt');
+      var boxHcy = document.getElementById('trap-box-hcy');
+      var txtHcy = document.getElementById('trap-txt-hcy');
+
+      var kicker = document.getElementById('b12-status-kicker');
+      var title = document.getElementById('b12-status-title');
+      var desc = document.getElementById('b12-status-desc');
+
+      if (isDef) {
+        if (boxCh2) { boxCh2.setAttribute('fill', 'var(--tint-brick)'); boxCh2.setAttribute('stroke', 'var(--data-4)'); }
+        if (txtCh2) { txtCh2.textContent = `枯竭！dUMP → dTMP 受阻`; txtCh2.setAttribute('fill', 'var(--data-4)'); }
+        if (boxCh3) { boxCh3.setAttribute('fill', 'var(--tint-gold)'); boxCh3.setAttribute('stroke', 'var(--data-4)'); }
+        if (txtCh3) { txtCh3.textContent = `大量堆積！無法逆回受困`; txtCh3.setAttribute('fill', 'var(--data-4)'); }
+        if (bridgeLine) { bridgeLine.setAttribute('stroke', 'var(--data-4)'); bridgeLine.setAttribute('stroke-dasharray', '4 4'); }
+        if (enzBox) { enzBox.setAttribute('fill', 'var(--tint-brick)'); enzBox.setAttribute('stroke', 'var(--data-4)'); }
+        if (enzStatus) { enzStatus.textContent = `缺乏 B₁₂ 而停擺！`; enzStatus.setAttribute('fill', 'var(--data-4)'); }
+        if (retLine) { retLine.setAttribute('stroke', 'var(--data-context)'); }
+        if (retTxt) { retTxt.textContent = `THF 再生斷裂`; retTxt.setAttribute('fill', 'var(--data-4)'); }
+        if (boxHcy) { boxHcy.setAttribute('fill', 'var(--tint-brick)'); boxHcy.setAttribute('stroke', 'var(--data-4)'); }
+        if (txtHcy) { txtHcy.textContent = `高半胱胺酸堆積、SAM 不足`; txtHcy.setAttribute('fill', 'var(--data-4)'); }
+
+        if (kicker) kicker.textContent = `METABOLIC STATUS · FOLATE TRAP TRIGGERED`;
+        if (title) title.textContent = `B₁₂ 缺乏觸發葉酸陷阱：假性葉酸缺乏與巨母紅血球貧血`;
+        if (desc) desc.innerHTML = `惡性貧血因缺乏腸道吸收所需的醣蛋白（內在因子），造成細胞內維生素 B₁₂ 缺乏。由於 <strong>N⁵,N¹⁰-亞甲基-THF 還原為 N⁵-甲基-THF 在生理上幾乎不可逆</strong>，當甲硫胺酸合成酶因缺乏 CH₃-B₁₂ 而停擺時，體內葉酸全數被困死在 5-methyl-THF 型態，導致合成胸苷酸（dTMP）與嘌呤所需的其他 THF 輔酶枯竭，引發 DNA 複製障礙、心血管風險與高半胱胺酸上升。`;
+      } else {
+        if (boxCh2) { boxCh2.setAttribute('fill', 'var(--tint-pine)'); boxCh2.setAttribute('stroke', 'var(--data-3)'); }
+        if (txtCh2) { txtCh2.textContent = `供給 dUMP → dTMP (DNA 合成)`; txtCh2.setAttribute('fill', 'var(--data-3)'); }
+        if (boxCh3) { boxCh3.setAttribute('fill', 'var(--surface-container-low)'); boxCh3.setAttribute('stroke', 'var(--outline)'); }
+        if (txtCh3) { txtCh3.textContent = `正常流量：穩定釋出甲基`; txtCh3.setAttribute('fill', 'var(--on-surface-variant)'); }
+        if (bridgeLine) { bridgeLine.setAttribute('stroke', 'var(--data-3)'); bridgeLine.removeAttribute('stroke-dasharray'); }
+        if (enzBox) { enzBox.setAttribute('fill', 'var(--tint-gold)'); enzBox.setAttribute('stroke', 'var(--outline)'); }
+        if (enzStatus) { enzStatus.textContent = `需要 CH₃-B₁₂`; enzStatus.setAttribute('fill', 'var(--tertiary)'); }
+        if (retLine) { retLine.setAttribute('stroke', 'var(--data-3)'); }
+        if (retTxt) { retTxt.textContent = `THF 再生回收`; retTxt.setAttribute('fill', 'var(--data-3)'); }
+        if (boxHcy) { boxHcy.setAttribute('fill', 'var(--surface-container-low)'); boxHcy.setAttribute('stroke', 'var(--data-1)'); }
+        if (txtHcy) { txtHcy.textContent = `SAM 甲基供體循環正常`; txtHcy.setAttribute('fill', 'var(--data-1)'); }
+
+        if (kicker) kicker.textContent = `METABOLIC STATUS · NORMAL`;
+        if (title) title.textContent = `正常循環：THF 再生與甲基化同時運作`;
+        if (desc) desc.innerHTML = `甲硫胺酸合成酶利用 <strong>Methylcobalamin（CH₃-B₁₂）</strong> 作為有機金屬輔酶，將 N⁵-甲基-THF 的甲基轉給高半胱胺酸（Homocysteine）再生甲硫胺酸，同時釋出游離 <strong>THF</strong> 重新從絲胺酸（SHMT）或甘胺酸裂解系統接收一碳單位，維持嘌呤與 dTMP（胸苷酸）合成。`;
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       INIT & SCROLL REVEAL
+    -------------------------------------------------------------------------- */
+    function initScrollReveal() {
+      var sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) {
+        sections.forEach(function(s) { s.classList.add('is-visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function(entries, obs) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(function(s) { observer.observe(s); });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      setMetabolicState('fed');
+      selectHubNode('acetyl');
+      setMobStep(0);
+      updateBetaOxSim();
+      initLsdButtons();
+      selectLsd(0);
+      setCholStage(0);
+      initLipoproteinChart();
+      setLpPath('exo');
+      selectUreaStep(0);
+      renderAaGrid();
+      setB12State('normal');
+      initScrollReveal();
+    });
+  </script>
+<script>
+document.querySelectorAll('.fs button').forEach(function(b){b.onclick=function(){document.documentElement.style.fontSize=b.dataset.fs;document.querySelectorAll('.fs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
+(function(){var links=[].slice.call(document.querySelectorAll('.topbar a'));function f(){var cur=links[0];links.forEach(function(a){if(document.querySelector(a.getAttribute('href')).getBoundingClientRect().top<140)cur=a});links.forEach(function(a){a===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})}addEventListener('scroll',f,{passive:true});f()})();
+</script>
+</body>
+</html>
