@@ -712,6 +712,26 @@ section{padding-top:1rem}
 @media(max-width:900px){.split-grid,.split-even{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.topbar{flex-direction:column;align-items:stretch;gap:0}.fs{justify-content:flex-end}.dossier-bar{gap:.25rem}}
 </style>
+<style id="type-scale">
+/* 統一字級：內文與互動區 1、輔助 .9375、小標 1.125、大標 1.3、頁首 1.6 (rem) */
+:root{--display-size:1.6rem;--headline-size:1.3rem;--subhead-size:1.125rem;--body-size:1rem;--label-size:.9375rem;--pill-size:.9375rem}
+html body{font-size:1rem;line-height:1.8}
+body :is(.title,.hero-title){font-size:var(--display-size)!important;line-height:1.4}
+body :is(.section-title){font-size:var(--headline-size)!important;line-height:1.45}
+body :is(h3,.card-title,.figure-title,.detail-panel h4,.figure-card .value,.stat-value){font-size:var(--subhead-size)!important;line-height:1.5}
+body :is(h4:not(.detail-panel h4),h5,.aside-box-title,.standfirst,.hero-standfirst,.section-deck,.section-standfirst,p,li,td,.prose-muted,.drawer-body,.detail-panel p,.figure-card p,.pt li,.btn,.select-input,.num-input,.toc-link,.chapter-link-name,.meter-head,.rxn-formula,.aa-pill,.step-chip-title,table.data-table,.data-table,button){font-size:1rem!important}
+body :is(small,th,.dossier-pill,.dossier-meta,.figure-subtitle,.index-num,.toc-code,.chapter-link-code,.stat-label,.stat-note,.chip,.tag,.field-label,.control-label,.detail-meta-key,.step-chip-num){font-size:var(--label-size)!important}
+/* 圖解：固定縮放比例，讓圖中文字與內文相近；窄螢幕改為左右滑動 */
+body svg.dg{width:calc(var(--vw) * .074rem)!important;min-width:calc(var(--vw) * .074rem);max-width:none!important;height:auto!important;display:block;margin-inline:auto}
+body :has(> svg.dg){display:block;overflow-x:auto;max-width:100%}
+</style>
+<style id="layout-fix">
+/* 章節說明文字與下方區塊同寬 */
+body :is(.standfirst,p.section-deck,.hero-standfirst,.section-standfirst,.prose,.prose-muted,.plain,.keys){max-width:none!important}
+/* 圖表與說明改為上下排列，圖表完整縮放、不需橫向拖拉 */
+body :is(.split-grid,.split-lab){grid-template-columns:minmax(0,1fr)!important}
+body .svg-stage svg.dg,body svg.dg{width:100%!important;min-width:0!important;max-width:calc(var(--vw) * .085rem)!important;height:auto!important}
+</style>
 </head>
 <body>
   <div class="topbar"><nav aria-label="快速導覽"><a href="#sec-overview">開頭</a><a href="#sec-hub">總覽</a><a href="#sec-catabolism">脂肪分解</a><a href="#sec-biosynthesis">脂質合成</a><a href="#sec-cholesterol">膽固醇</a><a href="#sec-nitrogen">尿素循環</a><a href="#sec-coenzymes">輔酶</a></nav><div class="fs" role="group" aria-label="字級"><button type="button" data-fs="100%">小</button><button type="button" data-fs="112.5%" aria-pressed="true">中</button><button type="button" data-fs="131.25%">大</button></div></div>
@@ -788,7 +808,7 @@ section{padding-top:1rem}
           </div>
 
           <div class="svg-stage">
-            <svg viewBox="0 0 680 420" role="img" aria-label="細胞隔室代謝樞紐互動圖">
+            <svg class="dg" style="--vw:680;" viewBox="0 0 680 420" role="img" aria-label="細胞隔室代謝樞紐互動圖">
               <defs>
                 <marker id="arrow-pine" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                   <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--data-3)"/>
@@ -897,7 +917,7 @@ section{padding-top:1rem}
             <span class="tag tag-gold">雙向開關：PDH 磷酸化／檸檬酸輸出</span>
           </div>
           <div style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--hairline-rule);">
-            <strong style="font-size: 0.9rem;">當前荷爾蒙效應（進食高胰島素）：</strong>
+            <strong style="font-size: 1rem;">當前荷爾蒙效應（進食高胰島素）：</strong>
             <p class="prose-muted" id="hub-hormone-effect" style="margin: var(--space-xs) 0 0 0;">
               胰島素活化 PDH 磷酸酶與乙醯輔酶 A 羧化酶（ACC），細胞質累積的 Malonyl-CoA 直接抑制 CPT-I，確保新合成的脂肪酸不會立即進入粒線體被燒毀。
             </p>
@@ -950,7 +970,7 @@ section{padding-top:1rem}
 
         <div class="split-grid" style="align-items: center;">
           <div>
-            <h4 id="mob-title" style="margin: 0 0 var(--space-xs) 0; font-size: 1.15rem;">膽鹽乳化、胰脂解酶水解與乳糜微粒配送</h4>
+            <h4 id="mob-title" style="margin: 0 0 var(--space-xs) 0; font-size: 1.125rem;">膽鹽乳化、胰脂解酶水解與乳糜微粒配送</h4>
             <p id="mob-desc" class="prose-muted">
               膽囊釋放的膽鹽在十二指腸將不溶於水的膳食脂肪乳化為混合微胞（mixed micelles），胰脂解酶將三酸甘油酯水解為脂肪酸與單酸甘油酯。小腸黏膜細胞吸收後重新組裝為 TAG，與膽固醇及 ApoB-48 包裹成乳糜微粒，經淋巴管進入血液後再自 HDL 取得 ApoC-II；微血管壁的脂蛋白脂解酶（LPL）受 ApoC-II 活化釋出游離脂肪酸供肌細胞氧化或脂肪細胞儲存。
             </p>
@@ -965,7 +985,7 @@ section{padding-top:1rem}
 
           <div class="aside-box" id="mob-callout">
             <div class="dossier-meta">關鍵調節與臨床聯繫</div>
-            <p id="mob-clinical" style="margin: var(--space-xs) 0 0 0; font-size: 0.9375rem;">
+            <p id="mob-clinical" style="margin: var(--space-xs) 0 0 0; font-size: 1rem;">
               腎上腺素傳達「我們現在就需要能量」，升糖素傳達「我們缺乏葡萄糖」。在脂肪細胞內，ATGL 需輔助蛋白 <strong>CGI-58（ABHD5）</strong> 才能有效將 TG 水解為 DG；CGI-58 突變會導致魚鱗癬（Ichthyosis）。游離脂肪酸在血液中需結合<strong>血清白蛋白（Serum albumin）</strong>才能運輸。
             </p>
           </div>
@@ -1050,7 +1070,7 @@ section{padding-top:1rem}
             <div class="dossier-meta">能量產出帳本（1 NADH = 2.5 ATP；1 FADH₂ = 1.5 ATP）</div>
             <div style="display: flex; align-items: baseline; justify-content: space-between; margin: var(--space-sm) 0 var(--space-md) 0;">
               <span style="font-weight: 700;">總計可用能量</span>
-              <span id="sim-total-atp" style="font-family: var(--font-headline); font-size: 2.25rem; font-weight: 700; color: var(--data-1); font-variant-numeric: tabular-nums;">106 ATP</span>
+              <span id="sim-total-atp" style="font-family: var(--font-headline); font-size: 1.125rem; font-weight: 700; color: var(--data-1); font-variant-numeric: tabular-nums;">106 ATP</span>
             </div>
 
             <div class="meter-row">
@@ -1077,7 +1097,7 @@ section{padding-top:1rem}
               <div class="meter-track"><div class="meter-fill fill-3" id="bar-prop" style="width: 8%;"></div></div>
             </div>
 
-            <div style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--hairline-rule); font-size: 0.875rem;">
+            <div style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--hairline-rule); font-size: 1rem;">
               <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
                 <span>輔酶耗用／輔助酵素：</span>
                 <strong id="sim-aux-enzymes" style="font-family: var(--font-label); color: var(--secondary);">無需額外異構酶</strong>
@@ -1300,7 +1320,7 @@ section{padding-top:1rem}
           <div class="aa-pill-grid" id="lsd-buttons" style="margin-bottom: var(--space-md);"></div>
           <div class="aside-box" id="lsd-detail" aria-live="polite">
             <div class="dossier-meta" id="lsd-kicker">LYSOSOMAL STORAGE DISORDER</div>
-            <strong id="lsd-name" style="font-size: 1.05rem;">泰-薩克斯病（Tay-Sachs disease）</strong>
+            <strong id="lsd-name" style="font-size: 1.125rem;">泰-薩克斯病（Tay-Sachs disease）</strong>
             <p class="prose-muted" id="lsd-info" style="margin: var(--space-xs) 0 0 0;">
               缺陷酵素：<strong>β-N-乙醯己糖胺酶 A（Hexosaminidase A）</strong>｜累積中間物：<strong>GM₂ 神經節苷脂</strong>。
             </p>
@@ -1353,7 +1373,7 @@ section{padding-top:1rem}
 
         <div class="split-grid">
           <div>
-            <h4 id="chol-title" style="margin: 0 0 var(--space-xs) 0; font-size: 1.15rem;">第一階段：HMG-CoA 還原酶生成甲羥戊酸（Mevalonate, C₆）</h4>
+            <h4 id="chol-title" style="margin: 0 0 var(--space-xs) 0; font-size: 1.125rem;">第一階段：HMG-CoA 還原酶生成甲羥戊酸（Mevalonate, C₆）</h4>
             <p id="chol-desc" class="prose-muted">
               兩分子 Acetyl-CoA 縮合為 Acetoacetyl-CoA，再經 HMG-CoA 合成酶結合第三分子 Acetyl-CoA 生成 HMG-CoA。位於平滑內質網膜上的 <strong>HMG-CoA 還原酶</strong>消耗 2 分子 NADPH 將其還原為甲羥戊酸——這是膽固醇合成最關鍵的調控點與限速步驟。
             </p>
@@ -1444,7 +1464,7 @@ section{padding-top:1rem}
 
         <div class="split-grid">
           <div class="svg-stage">
-            <svg viewBox="0 0 640 310" role="img" aria-label="脂蛋白運輸路徑示意圖">
+            <svg class="dg" style="--vw:640;" viewBox="0 0 640 310" role="img" aria-label="脂蛋白運輸路徑示意圖">
               <!-- Organs -->
               <rect x="20" y="24" width="136" height="68" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
               <text x="88" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">小腸絨毛細胞</text>
@@ -1499,7 +1519,7 @@ section{padding-top:1rem}
 
           <div class="aside-box" id="lp-detail-panel" aria-live="polite">
             <div class="dossier-meta" id="lp-detail-kicker">PATHWAY 01 · EXOGENOUS</div>
-            <h4 id="lp-detail-title" style="margin: var(--space-xs) 0; font-size: 1.1rem;">外源性路徑：膳食三酸甘油酯的乳糜微粒旅程</h4>
+            <h4 id="lp-detail-title" style="margin: var(--space-xs) 0; font-size: 1.125rem;">外源性路徑：膳食三酸甘油酯的乳糜微粒旅程</h4>
             <p class="prose-muted" id="lp-detail-desc">
               小腸上皮細胞在內質網組裝富含膳食 TAG 與 ApoB-48 的新生乳糜微粒，經胞吐進入淋巴管（胸導管）並匯入血液。循環中自 HDL 獲得 ApoC-II 與 ApoE 後成熟；微血管壁的內皮細胞透過 <strong>GPIHBP1</strong> 將脂肪細胞/肌細胞分泌的 <strong>LPL</strong> 錨定於管腔表面，ApoC-II 隨即活化 LPL 水解 TAG 釋出 FFA。失去 TAG 的乳糜微粒殘骸藉 ApoE 與肝臟 LDLR/LRP1 結合回收。
             </p>
@@ -1620,7 +1640,7 @@ section{padding-top:1rem}
           <div class="split-grid">
             <div class="aside-box" aria-live="polite">
               <div class="dossier-meta" id="urea-step-loc">步驟 1 · 粒線體基質（第一次獲得氮原子）</div>
-              <h4 id="urea-step-title" style="margin: var(--space-xs) 0; font-size: 1.1rem;">胺甲醯磷酸合成酶 I（CPS I）</h4>
+              <h4 id="urea-step-title" style="margin: var(--space-xs) 0; font-size: 1.125rem;">胺甲醯磷酸合成酶 I（CPS I）</h4>
               <p id="urea-step-desc" class="prose-muted">
                 碳酸氫根先被 1 分子 ATP 磷酸化為羧基磷酸酐，氨親核取代生成胺甲酸（Carbamate），再消耗第 2 分子 ATP 生成高能的<strong>胺甲醯磷酸（Carbamoyl phosphate）</strong>。CPS I 必須依賴異位活化劑 <strong>N-乙醯麩胺酸（NAG）</strong>才能運作；而 NAGS 受到高濃度精胺酸活化，確保蛋白分解旺盛時尿素循環同步加速。
               </p>
@@ -1630,7 +1650,7 @@ section{padding-top:1rem}
             </div>
 
             <div>
-              <h4 style="margin: 0 0 var(--space-xs) 0; font-size: 1.05rem;">組織間氨的安全快遞：兩大穿梭系統</h4>
+              <h4 style="margin: 0 0 var(--space-xs) 0; font-size: 1.125rem;">組織間氨的安全快遞：兩大穿梭系統</h4>
               <p class="prose-muted">
                 游離氨對腦與神經具高度毒性，周邊組織不直接將 NH₄⁺ 釋入血液：
               </p>
@@ -1696,14 +1716,14 @@ section{padding-top:1rem}
 
           <div class="aside-box" id="aa-detail-box" aria-live="polite">
             <div class="dossier-meta" id="aa-detail-type">生酮與生糖兼具 · KETOGENIC + GLUCOGENIC</div>
-            <h4 id="aa-detail-name" style="margin: var(--space-xs) 0; font-size: 1.15rem;">苯丙胺酸（Phenylalanine, Phe）</h4>
+            <h4 id="aa-detail-name" style="margin: var(--space-xs) 0; font-size: 1.125rem;">苯丙胺酸（Phenylalanine, Phe）</h4>
             <p class="prose-muted" id="aa-detail-pathway">
               先經 <strong>苯丙胺酸羥化酶（Phenylalanine hydroxylase）</strong>與輔因子四氫生物蝶呤（BH₄）及 O₂ 轉化為酪胺酸（Tyr），後續經 NIH shift 形成尿黑酸，最終裂解為 <strong>延胡索酸（Fumarate，生糖）</strong> 與 <strong>乙醯乙酸（Acetoacetate，生酮）</strong>。
             </p>
             <div class="rxn-formula" id="aa-detail-entry">
               產物入口：Fumarate ＋ Acetoacetate
             </div>
-            <p id="aa-detail-clinical" style="margin: var(--space-sm) 0 0 0; font-size: 0.9rem; color: var(--data-4); font-weight: 600;">
+            <p id="aa-detail-clinical" style="margin: var(--space-sm) 0 0 0; font-size: 1rem; color: var(--data-4); font-weight: 600;">
               臨床缺陷：苯丙酮尿症（PKU）— 缺損導致高苯丙胺酸血症，轉胺產生大量苯丙酮酸（Phenylpyruvate）、苯乳酸與苯乙酸隨尿排出（1–2 g/日）。
             </p>
           </div>
@@ -1735,7 +1755,7 @@ section{padding-top:1rem}
           <div class="control-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
             <div>
               <h3 class="card-title" style="margin: 0;">惡性貧血（Pernicious Anemia）中的「葉酸陷阱（Folate Trap）」</h3>
-              <p class="dossier-muted" style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">切換維生素 B₁₂ 狀態，觀察為何 5-methyl-THF 無法逆轉而導致全身其他葉酸輔酶枯竭</p>
+              <p class="dossier-muted" style="margin: 0; font-size: 1rem; color: var(--on-surface-variant);">切換維生素 B₁₂ 狀態，觀察為何 5-methyl-THF 無法逆轉而導致全身其他葉酸輔酶枯竭</p>
             </div>
             <div class="btn-row" role="group" aria-label="維生素 B12 狀態模擬">
               <button type="button" class="btn btn-pine is-active" id="btn-b12-normal" onclick="setB12State('normal')">B₁₂ 充足（正常運轉）</button>
@@ -1745,7 +1765,7 @@ section{padding-top:1rem}
 
           <div class="split-grid">
             <div class="svg-stage">
-              <svg viewBox="0 0 600 265" role="img" aria-label="葉酸陷阱與 SAM 循環機制圖">
+              <svg class="dg" style="--vw:600;" viewBox="0 0 600 265" role="img" aria-label="葉酸陷阱與 SAM 循環機制圖">
                 <!-- Methylene-THF -->
                 <rect x="24" y="24" width="175" height="58" rx="6" fill="var(--tint-pine)" stroke="var(--data-3)" stroke-width="1.8" id="trap-box-ch2"/>
                 <text x="111" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">N⁵,N¹⁰-亞甲基-THF</text>
@@ -1757,7 +1777,7 @@ section{padding-top:1rem}
 
                 <!-- 5-Methyl-THF -->
                 <rect x="24" y="158" width="175" height="64" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8" id="trap-box-ch3"/>
-                <text x="111" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">N⁵-甲基-THF（5-methyl-THF）</text>
+                <text x="111" y="185" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-surface)">N⁵-甲基-THF（5-methyl-THF）</text>
                 <text x="111" y="206" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" id="trap-txt-ch3">正常流量：穩定釋出甲基</text>
 
                 <!-- Methionine Synthase (B12) Bridge -->
@@ -2570,7 +2590,7 @@ section{padding-top:1rem}
       grid.innerHTML = filtered.map(function(a) {
         var selClass = a.code === selectedAaCode ? ' is-selected' : '';
         var tagDot = a.cat === 'keto' ? '生酮' : (a.cat === 'both' ? '雙向' : '生糖');
-        return `<button type="button" class="aa-pill${selClass}" onclick="selectAA('${a.code}')"><span>${a.name}</span><span style="opacity:0.75;font-size:0.75rem;">(${tagDot})</span></button>`;
+        return `<button type="button" class="aa-pill${selClass}" onclick="selectAA('${a.code}')"><span>${a.name}</span><span style="opacity:0.75;font-size:.9375rem;">(${tagDot})</span></button>`;
       }).join('');
       renderAaDetail();
     }
