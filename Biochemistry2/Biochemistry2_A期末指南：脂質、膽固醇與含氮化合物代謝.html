@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="narrative">
   <meta name="design-style" content="briefing">
-  <title>生物化學互動式指南：脂質、膽固醇與含氮化合物代謝</title>
+  <title>生物化學互動式視覺指南：脂質、膽固醇與含氮化合物代謝</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
   <style>
@@ -1085,10 +1085,10 @@ body .svg-stage svg.dg,body svg.dg{width:100%!important;min-width:0!important;ma
 
             <div class="meter-row">
               <div class="meter-head">
-                <span>檸檬酸循環（<span id="sim-TCA cycle-acetyl">8 Acetyl-CoA</span>）</span>
-                <span class="meter-val" id="sim-TCA cycle-atp">80.0 ATP</span>
+                <span>檸檬酸循環（<span id="sim-cac-acetyl">8 Acetyl-CoA</span>）</span>
+                <span class="meter-val" id="sim-cac-atp">80.0 ATP</span>
               </div>
-              <div class="meter-track"><div class="meter-fill fill-1" id="bar-TCA cycle" style="width: 74%;"></div></div>
+              <div class="meter-track"><div class="meter-fill fill-1" id="bar-cac" style="width: 74%;"></div></div>
             </div>
 
             <div class="meter-row" id="sim-prop-row" style="display: none;">
@@ -2210,14 +2210,14 @@ body .svg-stage svg.dg,body svg.dg{width:100%!important;min-width:0!important;ma
       var isNet = act.value === 'net';
 
       var betaAtp = m.fadh2 * 1.5 + m.nadh * 2.5;
-      var TCA cycleAtp = m.acetyl * 10.0;
-      var total = betaAtp + TCA cycleAtp + m.propAdj - (isNet ? 2.0 : 0);
+      var cacAtp = m.acetyl * 10.0;
+      var total = betaAtp + cacAtp + m.propAdj - (isNet ? 2.0 : 0);
 
       var totalEl = document.getElementById('sim-total-atp');
       var carriersEl = document.getElementById('sim-beta-carriers');
       var betaAtpEl = document.getElementById('sim-beta-atp');
-      var TCA cycleAcetylEl = document.getElementById('sim-TCA cycle-acetyl');
-      var TCA cycleAtpEl = document.getElementById('sim-TCA cycle-atp');
+      var cacAcetylEl = document.getElementById('sim-cac-acetyl');
+      var cacAtpEl = document.getElementById('sim-cac-atp');
       var propRow = document.getElementById('sim-prop-row');
       var propAtpEl = document.getElementById('sim-prop-atp');
       var auxEl = document.getElementById('sim-aux-enzymes');
@@ -2227,14 +2227,14 @@ body .svg-stage svg.dg,body svg.dg{width:100%!important;min-width:0!important;ma
       if (totalEl) totalEl.textContent = `${total.toFixed(1).replace(/\.0$/, '')} ATP`;
       if (carriersEl) carriersEl.textContent = `${m.fadh2} FADH₂ + ${m.nadh} NADH`;
       if (betaAtpEl) betaAtpEl.textContent = `${betaAtp.toFixed(1)} ATP`;
-      if (TCA cycleAcetylEl) TCA cycleAcetylEl.textContent = `${m.acetyl} Acetyl-CoA`;
-      if (TCA cycleAtpEl) TCA cycleAtpEl.textContent = `${TCA cycleAtp.toFixed(1)} ATP`;
+      if (cacAcetylEl) cacAcetylEl.textContent = `${m.acetyl} Acetyl-CoA`;
+      if (cacAtpEl) cacAtpEl.textContent = `${cacAtp.toFixed(1)} ATP`;
 
-      var maxBase = Math.max(betaAtp + TCA cycleAtp, 1);
+      var maxBase = Math.max(betaAtp + cacAtp, 1);
       var barBeta = document.getElementById('bar-beta');
-      var barTCA cycle = document.getElementById('bar-TCA cycle');
+      var barCac = document.getElementById('bar-cac');
       if (barBeta) barBeta.style.width = `${Math.round((betaAtp / maxBase) * 100)}%`;
-      if (barTCA cycle) barTCA cycle.style.width = `${Math.round((TCA cycleAtp / maxBase) * 100)}%`;
+      if (barCac) barCac.style.width = `${Math.round((cacAtp / maxBase) * 100)}%`;
 
       if (propRow && propAtpEl) {
         if (m.propAdj !== 0) {
