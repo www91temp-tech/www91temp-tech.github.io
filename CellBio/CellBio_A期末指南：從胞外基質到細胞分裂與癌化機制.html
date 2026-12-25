@@ -722,7 +722,7 @@ section,header{scroll-margin-top:80px}
 </style><style id="type-scale">
 /* 統一字級：內文與互動區 1、輔助 .9375、小標 1.125、大標 1.3、頁首 1.6 (rem) */
 :root{--display-size:1.6rem;--headline-size:1.3rem;--subhead-size:1.125rem;--body-size:1rem;--label-size:.9375rem;--pill-size:.9375rem}
-html{font-size:106.25%}
+html{font-size:100%}
 html body{font-size:1rem;line-height:1.8}
 body :is(.title,.hero-title){font-size:var(--display-size)!important;line-height:1.4}
 body :is(.section-title){font-size:var(--headline-size)!important;line-height:1.45}
@@ -740,6 +740,8 @@ body :is(.standfirst,p.section-deck,.hero-standfirst,.section-standfirst,.prose,
 body :is(.split-grid,.split-lab){grid-template-columns:minmax(0,1fr)!important}
 body .svg-stage svg.dg,body svg.dg{width:100%!important;min-width:0!important;max-width:calc(var(--vw) * .085rem)!important;height:auto!important}
 </style>
+<meta name="color-scheme" content="only light">
+<style id="light-only">:root{color-scheme:only light!important}</style>
 </head>
 <body>
 <main class="page-grid">
@@ -2332,7 +2334,8 @@ function btn(p,t,f){const b=document.createElement('button');b.textContent=t;b.o
 const map=document.getElementById('map-heading');
 const T=[['開頭',document.querySelector('main header')],['總覽',map&&map.closest('section')],...['細胞連接','分子技術','神經訊號','訊息傳遞','細胞分裂','癌症'].map((n,i)=>[n,document.getElementById(['ch15','ch21','ch22','ch23','ch24','ch26'][i])])].filter(x=>x[1]);
 const B=T.map(([n,e])=>btn(L,n,()=>e.scrollIntoView({behavior:'smooth'})));
-const Z=['小','中','大'].map((n,i)=>btn(R,n,()=>{document.documentElement.style.fontSize=['100%','106.25%','118.75%'][i];Z.forEach((z,j)=>z.setAttribute('aria-pressed',i==j))}));
+const Z=['小','中','大'].map((n,i)=>btn(R,n,()=>{document.documentElement.style.fontSize=['100%','112.5%','125%'][i];Z.forEach((z,j)=>z.setAttribute('aria-pressed',i==j))}));
+    Z[0].setAttribute('aria-pressed','true');
 Z[0].setAttribute('aria-pressed',true);
 let last=-1;function spy(){let c=0;T.forEach(([n,e],i)=>{if(e.getBoundingClientRect().top<120)c=i});if(c==last)return;last=c;B.forEach((b,i)=>b.setAttribute('aria-pressed',i==c));L.scrollTo({left:B[c].offsetLeft-L.offsetLeft-60})}
 addEventListener('scroll',spy,{passive:true});spy();document.body.prepend(bar);
