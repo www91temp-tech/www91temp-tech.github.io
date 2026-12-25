@@ -719,7 +719,28 @@ section,header{scroll-margin-top:80px}
 .topbar button{flex:none;min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:8px;background:none;font:1rem var(--font-body);color:#17181a;cursor:pointer}
 .topbar button[aria-pressed=true]{background:#17181a;color:#fff;font-weight:700}
 .chapter-nav{display:none!important}
-</style></head>
+</style><style id="type-scale">
+/* 統一字級：內文與互動區 1、輔助 .9375、小標 1.125、大標 1.3、頁首 1.6 (rem) */
+:root{--display-size:1.6rem;--headline-size:1.3rem;--subhead-size:1.125rem;--body-size:1rem;--label-size:.9375rem;--pill-size:.9375rem}
+html{font-size:106.25%}
+html body{font-size:1rem;line-height:1.8}
+body :is(.title,.hero-title){font-size:var(--display-size)!important;line-height:1.4}
+body :is(.section-title){font-size:var(--headline-size)!important;line-height:1.45}
+body :is(h3,.card-title,.figure-title,.detail-panel h4,.figure-card .value,.stat-value){font-size:var(--subhead-size)!important;line-height:1.5}
+body :is(h4:not(.detail-panel h4),h5,.aside-box-title,.standfirst,.hero-standfirst,.section-deck,.section-standfirst,p,li,td,.prose-muted,.drawer-body,.detail-panel p,.figure-card p,.pt li,.btn,.select-input,.num-input,.toc-link,.chapter-link-name,.meter-head,.rxn-formula,.aa-pill,.step-chip-title,table.data-table,.data-table,button){font-size:1rem!important}
+body :is(small,th,.dossier-pill,.dossier-meta,.figure-subtitle,.index-num,.toc-code,.chapter-link-code,.stat-label,.stat-note,.chip,.tag,.field-label,.control-label,.detail-meta-key,.step-chip-num){font-size:var(--label-size)!important}
+/* 圖解：固定縮放比例，讓圖中文字與內文相近；窄螢幕改為左右滑動 */
+body svg.dg{width:calc(var(--vw) * .074rem)!important;min-width:calc(var(--vw) * .074rem);max-width:none!important;height:auto!important;display:block;margin-inline:auto}
+body :has(> svg.dg){display:block;overflow-x:auto;max-width:100%}
+</style>
+<style id="layout-fix">
+/* 章節說明文字與下方區塊同寬 */
+body :is(.standfirst,p.section-deck,.hero-standfirst,.section-standfirst,.prose,.prose-muted,.plain,.keys){max-width:none!important}
+/* 圖表與說明改為上下排列，圖表完整縮放、不需橫向拖拉 */
+body :is(.split-grid,.split-lab){grid-template-columns:minmax(0,1fr)!important}
+body .svg-stage svg.dg,body svg.dg{width:100%!important;min-width:0!important;max-width:calc(var(--vw) * .085rem)!important;height:auto!important}
+</style>
+</head>
 <body>
 <main class="page-grid">
 
@@ -795,7 +816,7 @@ section,header{scroll-margin-top:80px}
       </div>
       <div class="split-lab">
         <div class="svg-stage">
-          <svg viewBox="0 0 640 330" role="img" aria-label="細胞生物學六大主題因果關聯圖">
+          <svg class="dg" style="--vw:640;" viewBox="0 0 640 330" role="img" aria-label="細胞生物學六大主題因果關聯圖">
             <defs>
               <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-1)"/>
@@ -835,7 +856,7 @@ section,header{scroll-margin-top:80px}
               <rect id="node-rect-ch22" x="475" y="35" width="150" height="80" rx="6" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="2"/>
               <text x="487" y="57" font-size="11" fill="var(--data-3)" font-family="var(--font-label)" font-weight="600">CH.22 快速通訊</text>
               <text x="487" y="79" font-size="14" fill="var(--on-surface)" font-family="var(--font-headline)" font-weight="700">動作電位與突觸</text>
-              <text x="487" y="99" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-body)">離子通道 / SNARE / 神經傳遞</text>
+              <text x="487" y="99" font-size="10" fill="var(--on-surface-variant)" font-family="var(--font-body)">離子通道 / SNARE / 神經傳遞</text>
             </g>
 
             <!-- Node Ch21 -->
@@ -912,7 +933,7 @@ section,header{scroll-margin-top:80px}
 
       <div class="split-lab">
         <div class="svg-stage">
-          <svg viewBox="0 0 560 390" role="img" aria-label="上皮細胞極性與六大細胞連接示意圖">
+          <svg class="dg" style="--vw:560;" viewBox="0 0 560 390" role="img" aria-label="上皮細胞極性與六大細胞連接示意圖">
             <!-- Apical lumen -->
             <rect x="10" y="10" width="540" height="42" fill="var(--surface-container)" rx="4"/>
             <text x="280" y="36" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-weight="600">頂端腔面 Apical Region（吸收／屏障面）</text>
@@ -1064,7 +1085,7 @@ section,header{scroll-margin-top:80px}
       <div id="mol-panel-vectors">
         <div class="split-lab">
           <div class="svg-stage">
-            <svg viewBox="0 0 560 270" role="img" aria-label="分子選殖載體插入 DNA 容量對數比較圖">
+            <svg class="dg" style="--vw:560;" viewBox="0 0 560 270" role="img" aria-label="分子選殖載體插入 DNA 容量對數比較圖">
               <text x="15" y="24" font-size="12" fill="var(--on-surface)" font-weight="700">各類選殖載體可容納外源 DNA 片段上限（對數尺度，kb）</text>
               <line x1="140" y1="45" x2="140" y2="230" stroke="var(--outline)" stroke-width="1"/>
               <!-- Gridlines for 10, 100, 1000, 2000 kb -->
@@ -1147,7 +1168,7 @@ section,header{scroll-margin-top:80px}
         </div>
         <div class="aside-box" style="margin-top: var(--space-md);">
           <p class="aside-box-title">轉錄體與定量比較：微陣列 vs RNA-seq vs TaqMan qPCR</p>
-          <p style="margin: 0; font-size: 0.9375rem;"><strong>DNA 微陣列（Microarray）</strong>利用兩組織（如腦與肝）mRNA 反轉錄並標記不同螢光之 cDNA 雜交晶片比較表現；<strong>RNA-seq</strong> 不經選殖直接將 cDNA 進行高通量定序並以生資拼接；<strong>TaqMan qPCR</strong> 利用 5'→3' 外切酶切割探針釋放 Reporter 脫離 Quencher，以螢光達閾值之循環數 <strong>Ct（Cq）</strong> 反推起始模板量。</p>
+          <p style="margin: 0; font-size: 1rem;"><strong>DNA 微陣列（Microarray）</strong>利用兩組織（如腦與肝）mRNA 反轉錄並標記不同螢光之 cDNA 雜交晶片比較表現；<strong>RNA-seq</strong> 不經選殖直接將 cDNA 進行高通量定序並以生資拼接；<strong>TaqMan qPCR</strong> 利用 5'→3' 外切酶切割探針釋放 Reporter 脫離 Quencher，以螢光達閾值之循環數 <strong>Ct（Cq）</strong> 反推起始模板量。</p>
         </div>
       </div>
 
@@ -1176,15 +1197,15 @@ section,header{scroll-margin-top:80px}
       <div class="card-grid" style="margin-top: var(--space-sm);">
         <div>
           <strong style="color: var(--secondary);">凝膠電泳、限制酶圖譜與墨點法</strong>
-          <p style="margin: var(--space-xs) 0 0; font-size: 0.92rem;">帶負電 DNA 朝陽極移動（聚丙烯醯胺凝膠分離 1–1,000 bp；瓊脂糖凝膠分離 200–20,000 bp），可繪製 RFLP 限制酶圖譜。<strong>Southern blot</strong> 為 DNA–DNA 雜交；<strong>Northern blot</strong> 為 RNA–DNA 雜交。</p>
+          <p style="margin: var(--space-xs) 0 0; font-size: 1rem;">帶負電 DNA 朝陽極移動（聚丙烯醯胺凝膠分離 1–1,000 bp；瓊脂糖凝膠分離 200–20,000 bp），可繪製 RFLP 限制酶圖譜。<strong>Southern blot</strong> 為 DNA–DNA 雜交；<strong>Northern blot</strong> 為 RNA–DNA 雜交。</p>
         </div>
         <div>
           <strong style="color: var(--secondary);">蛋白質交互作用三大生化技術</strong>
-          <p style="margin: var(--space-xs) 0 0; font-size: 0.92rem;"><strong>GST Pull-down</strong>（麩胱甘肽親和樹脂固定誘餌蛋白捕獲結合蛋白）、<strong>Co-IP 共免疫沉澱</strong>（抗體珠拉下複合體後以 LC-MS 質譜鑑定）、<strong>酵母菌雙雜合系統</strong>（誘餌融合 Gal4 DNA 結合域 BD，獵物融合活化域 AD，交互作用即啟動 UAS 下游 <em>lacZ</em> 呈色）。</p>
+          <p style="margin: var(--space-xs) 0 0; font-size: 1rem;"><strong>GST Pull-down</strong>（麩胱甘肽親和樹脂固定誘餌蛋白捕獲結合蛋白）、<strong>Co-IP 共免疫沉澱</strong>（抗體珠拉下複合體後以 LC-MS 質譜鑑定）、<strong>酵母菌雙雜合系統</strong>（誘餌融合 Gal4 DNA 結合域 BD，獵物融合活化域 AD，交互作用即啟動 UAS 下游 <em>lacZ</em> 呈色）。</p>
         </div>
         <div>
           <strong style="color: var(--secondary);">體外定點突變 (SDM)</strong>
-          <p style="margin: var(--space-xs) 0 0; font-size: 0.92rem;">以含預期置換/缺失/插入之突變引子配合 <em>PfuUltra</em> 聚合酶熱循環延伸後，加入 <strong>DpnI 限制酶</strong>專一性消化帶有甲基化的親代模板 DNA，再轉型至勝任細胞修補缺口。</p>
+          <p style="margin: var(--space-xs) 0 0; font-size: 1rem;">以含預期置換/缺失/插入之突變引子配合 <em>PfuUltra</em> 聚合酶熱循環延伸後，加入 <strong>DpnI 限制酶</strong>專一性消化帶有甲基化的親代模板 DNA，再轉型至勝任細胞修補缺口。</p>
         </div>
       </div>
     </details>
@@ -1260,7 +1281,7 @@ section,header{scroll-margin-top:80px}
 
       <div class="split-lab">
         <div class="svg-stage">
-          <svg viewBox="0 0 540 290" role="img" aria-label="烏賊軸突動作電位膜電位變化曲線">
+          <svg class="dg" style="--vw:540;" viewBox="0 0 540 290" role="img" aria-label="烏賊軸突動作電位膜電位變化曲線">
             <!-- Refractory shading -->
             <rect id="ap-abs-band" x="122" y="25" width="76" height="225" fill="var(--error-wash)" opacity="0.7"/>
             <rect id="ap-rel-band" x="198" y="25" width="128" height="225" fill="var(--tertiary-wash)" opacity="0.55"/>
@@ -1303,24 +1324,24 @@ section,header{scroll-margin-top:80px}
         <div class="detail-panel">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
             <span class="chip chip-gold" id="ap-phase-badge">2. 去極化相（Depolarizing）</span>
-            <span class="mono-en" id="ap-mv-readout" style="font-weight: 700; font-size: 1.15rem; color: var(--secondary);">+12 mV</span>
+            <span class="mono-en" id="ap-mv-readout" style="font-weight: 700; font-size: 1.125rem; color: var(--secondary);">+12 mV</span>
           </div>
           <h4 id="ap-phase-title" style="margin-top: var(--space-sm);">Na⁺ 通道大量開啟，正電荷湧入胞內</h4>
-          <p id="ap-phase-desc" style="margin: var(--space-xs) 0 var(--space-sm); font-size: 0.9375rem;">膜電位跨越約 -40 mV 閾值後觸發正回饋，電壓門控 Na⁺ 通道急速開啟，Na⁺ 順濃度梯度湧入，電位衝上 +40 mV 峰值。</p>
+          <p id="ap-phase-desc" style="margin: var(--space-xs) 0 var(--space-sm); font-size: 1rem;">膜電位跨越約 -40 mV 閾值後觸發正回饋，電壓門控 Na⁺ 通道急速開啟，Na⁺ 順濃度梯度湧入，電位衝上 +40 mV 峰值。</p>
 
           <!-- Live Gate Diagram -->
           <div style="display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--space-sm); margin-top: var(--space-sm);">
             <div style="background: var(--surface-container-low); border: var(--card-border); border-radius: var(--rounded); padding: var(--space-sm);">
               <span class="detail-meta-key">Na⁺ 通道（單體 4 域 × 6 螺旋）</span>
-              <strong id="ap-na-state" style="color: var(--data-1); font-size: 0.95rem;">活化門開啟 / 失活門開放</strong>
+              <strong id="ap-na-state" style="color: var(--data-1); font-size: 1rem;">活化門開啟 / 失活門開放</strong>
             </div>
             <div style="background: var(--surface-container-low); border: var(--card-border); border-radius: var(--rounded); padding: var(--space-sm);">
               <span class="detail-meta-key">K⁺ 通道（四聚體 × 6 螺旋）</span>
-              <strong id="ap-k-state" style="color: var(--on-surface-variant); font-size: 0.95rem;">延遲開啟中（即將外流）</strong>
+              <strong id="ap-k-state" style="color: var(--on-surface-variant); font-size: 1rem;">延遲開啟中（即將外流）</strong>
             </div>
           </div>
 
-          <p class="prose-muted" style="margin: var(--space-sm) 0 0; font-size: 0.875rem;">研究方法：<strong>膜片鉗（Patch-clamping）</strong>以約 1 μm 火焰拋光微吸管形成緊密封口，可於全細胞、內向外（Inside-out）或外向外（Outside-out）模式下量測單一離子通道之皮安培（pA）電流。</p>
+          <p class="prose-muted" style="margin: var(--space-sm) 0 0; font-size: 1rem;">研究方法：<strong>膜片鉗（Patch-clamping）</strong>以約 1 μm 火焰拋光微吸管形成緊密封口，可於全細胞、內向外（Inside-out）或外向外（Outside-out）模式下量測單一離子通道之皮安培（pA）電流。</p>
         </div>
       </div>
     </div>
@@ -1366,35 +1387,35 @@ section,header{scroll-margin-top:80px}
         <div class="split-lab">
           <div class="figure-card figure-card-tight" style="background: var(--background);">
             <h4 style="margin: 0 0 var(--space-sm); font-family: var(--font-headline);">腎上腺素刺激肝醣分解之幾何放大級聯</h4>
-            <p class="prose-muted" style="font-size: 0.875rem; margin: 0 0 var(--space-sm);">每一層催化酶皆同時活化大量下游分子（單位：活化分子數／對數比例尺）：</p>
+            <p class="prose-muted" style="font-size: 1rem; margin: 0 0 var(--space-sm);">每一層催化酶皆同時活化大量下游分子（單位：活化分子數／對數比例尺）：</p>
             <div>
               <div class="cascade-row">
-                <span style="font-size: 0.9rem; font-weight: 600;">1. 結合腎上腺素受體</span>
+                <span style="font-size: 1rem; font-weight: 600;">1. 結合腎上腺素受體</span>
                 <div class="cascade-track"><div class="cascade-fill" style="width: 12%;"></div></div>
                 <span class="num-cell">1 分子</span>
               </div>
               <div class="cascade-row">
-                <span style="font-size: 0.9rem; font-weight: 600;">2. 活化 Gsα 與腺苷酸環化酶</span>
+                <span style="font-size: 1rem; font-weight: 600;">2. 活化 Gsα 與腺苷酸環化酶</span>
                 <div class="cascade-track"><div class="cascade-fill" style="width: 28%;"></div></div>
                 <span class="num-cell">10² 分子</span>
               </div>
               <div class="cascade-row">
-                <span style="font-size: 0.9rem; font-weight: 600;">3. cAMP 與蛋白激酶 A (PKA)</span>
+                <span style="font-size: 1rem; font-weight: 600;">3. cAMP 與蛋白激酶 A (PKA)</span>
                 <div class="cascade-track"><div class="cascade-fill" style="width: 52%;"></div></div>
                 <span class="num-cell">10⁴ 分子</span>
               </div>
               <div class="cascade-row">
-                <span style="font-size: 0.9rem; font-weight: 600;">4. 活化磷酸化酶激酶</span>
+                <span style="font-size: 1rem; font-weight: 600;">4. 活化磷酸化酶激酶</span>
                 <div class="cascade-track"><div class="cascade-fill" style="width: 66%;"></div></div>
                 <span class="num-cell">10⁵ 分子</span>
               </div>
               <div class="cascade-row">
-                <span style="font-size: 0.9rem; font-weight: 600;">5. 肝醣磷酸化酶 a</span>
+                <span style="font-size: 1rem; font-weight: 600;">5. 肝醣磷酸化酶 a</span>
                 <div class="cascade-track"><div class="cascade-fill" style="width: 80%;"></div></div>
                 <span class="num-cell">10⁶ 分子</span>
               </div>
               <div class="cascade-row">
-                <span style="font-size: 0.9rem; font-weight: 700; color: var(--tertiary);">6. 釋出葡萄糖-1-磷酸</span>
+                <span style="font-size: 1rem; font-weight: 700; color: var(--tertiary);">6. 釋出葡萄糖-1-磷酸</span>
                 <div class="cascade-track"><div class="cascade-fill focal" style="width: 100%;"></div></div>
                 <span class="num-cell" style="color: var(--tertiary); font-weight: 700;">10⁸ 分子</span>
               </div>
@@ -1418,8 +1439,8 @@ section,header{scroll-margin-top:80px}
           <div class="detail-panel">
             <span class="chip chip-slate">Gq → Phospholipase Cβ → PIP₂ 切割</span>
             <h4 style="margin-top: var(--space-sm);">雙叉第二信使：IP₃ 動員鈣庫 &amp; DAG 活化 PKC</h4>
-            <p style="margin: var(--space-xs) 0; font-size: 0.9375rem;">活化之 <strong>PLCβ</strong>（RTK 路徑則為 PLCγ）將細胞膜磷脂質 <strong>PIP₂</strong> 切割為兩者：水溶性 <strong>IP₃</strong> 擴散至內質網開啟 IP₃ 受體鈣通道釋放 Ca²⁺；脂溶性 <strong>DAG</strong> 留於膜上與 Ca²⁺ 共同活化蛋白激酶 C（PKC）。</p>
-            <p style="margin: 0; font-size: 0.9375rem;">細胞質靜止鈣濃度極低，仰賴內質網與細胞膜上的 <strong>Ca²⁺ ATPase</strong> 及 Na⁺/Ca²⁺ 交換器維持。當 Ca²⁺ 上升時，結合具 4 個 EF-hand 模體的酸性蛋白<strong>鈣調蛋白（Calmodulin, CaM）</strong>，構形改變進而調控下游激酶。</p>
+            <p style="margin: var(--space-xs) 0; font-size: 1rem;">活化之 <strong>PLCβ</strong>（RTK 路徑則為 PLCγ）將細胞膜磷脂質 <strong>PIP₂</strong> 切割為兩者：水溶性 <strong>IP₃</strong> 擴散至內質網開啟 IP₃ 受體鈣通道釋放 Ca²⁺；脂溶性 <strong>DAG</strong> 留於膜上與 Ca²⁺ 共同活化蛋白激酶 C（PKC）。</p>
+            <p style="margin: 0; font-size: 1rem;">細胞質靜止鈣濃度極低，仰賴內質網與細胞膜上的 <strong>Ca²⁺ ATPase</strong> 及 Na⁺/Ca²⁺ 交換器維持。當 Ca²⁺ 上升時，結合具 4 個 EF-hand 模體的酸性蛋白<strong>鈣調蛋白（Calmodulin, CaM）</strong>，構形改變進而調控下游激酶。</p>
           </div>
           <div class="figure-card figure-card-tight">
             <h4 style="margin: 0 0 var(--space-xs); font-family: var(--font-headline);">受精瞬間的 Ca²⁺ 波與腎上腺素受體分型</h4><ul class="pt"><li>受精引發 Ca²⁺ 波，啟動卵並阻擋多精入卵。</li><li>α₁（Gq）：血管收縮。α₂（Gi）：降低 cAMP。</li><li>β₁（Gs）：心跳加強。β₂：支氣管舒張。</li></ul></div>
@@ -1447,7 +1468,7 @@ section,header{scroll-margin-top:80px}
           <div class="detail-panel">
             <span class="chip chip-slate">絲胺酸－蘇胺酸激酶受體</span>
             <h4 style="margin-top: var(--space-sm);">TGF-β / Smad 直接入核路徑</h4>
-            <p style="margin: var(--space-xs) 0 0; font-size: 0.9375rem;">TGF-β 配體促成第 I 型與第 II 型受體聚集，第 II 型磷酸化第 I 型受體；活化後之第 I 型受體藉錨定蛋白（SARA）磷酸化胞質內的 <strong>R-Smad</strong>，使其與共效因子 <strong>Smad4</strong> 結合進入細胞核，協同共活化或共抑制蛋白直接調控目標基因轉錄（隨後 R-Smad 降解、Smad4 返回胞質）。</p>
+            <p style="margin: var(--space-xs) 0 0; font-size: 1rem;">TGF-β 配體促成第 I 型與第 II 型受體聚集，第 II 型磷酸化第 I 型受體；活化後之第 I 型受體藉錨定蛋白（SARA）磷酸化胞質內的 <strong>R-Smad</strong>，使其與共效因子 <strong>Smad4</strong> 結合進入細胞核，協同共活化或共抑制蛋白直接調控目標基因轉錄（隨後 R-Smad 降解、Smad4 返回胞質）。</p>
           </div>
           <div class="figure-card figure-card-tight">
             <h4 style="margin: 0 0 var(--space-xs); font-family: var(--font-headline);">疏水性類固醇荷爾蒙與核受體</h4><ul class="pt"><li>類固醇可直接穿過細胞膜。</li><li>GR 在胞質結合後入核；雌激素、黃體素受體多在核內。</li><li>受體直接調控基因轉錄。</li></ul></div>
@@ -1485,7 +1506,7 @@ section,header{scroll-margin-top:80px}
 
       <div class="split-lab">
         <div class="svg-stage">
-          <svg viewBox="0 0 520 310" role="img" aria-label="細胞週期階段、Cyclin-CDK 複合物與三大檢查點圓環圖">
+          <svg class="dg" style="--vw:520;" viewBox="0 0 520 310" role="img" aria-label="細胞週期階段、Cyclin-CDK 複合物與三大檢查點圓環圖">
             <!-- Outer cycle ring -->
             <circle cx="200" cy="155" r="102" fill="none" stroke="var(--surface-container-high)" stroke-width="24"/>
             <!-- Phase arcs -->
@@ -1557,7 +1578,7 @@ section,header{scroll-margin-top:80px}
       <span class="dossier-meta">減數分裂 I/II · 聯會複合體 · 雙霍利迪連接</span>
     </div>
 
-    <h3 class="section-title" style="font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);">減數分裂與同源重組：從 2n/4C 到基因重組的單套配子</h3>
+    <h3 class="section-title" style="font-size: 1.125rem;">減數分裂與同源重組：從 2n/4C 到基因重組的單套配子</h3>
     <p class="prose">有性生殖藉由減數分裂將雙套染色體（2n, 4C）經<strong>第一次減數分裂（Reduction division，分離同源染色體 → n, 2C）</strong>與<strong>第二次分離分裂（Separation division，不經 DNA 複製直接分離姊妹染色分體 → n, 1C）</strong>產生四個單倍體細胞（真菌行孢子減數分裂、苔蘚植物具世代交替、動物行配子減數分裂）。</p>
 
     <div class="table-wrap" style="margin-bottom: var(--space-lg);">
@@ -1615,7 +1636,7 @@ section,header{scroll-margin-top:80px}
 
       <div class="split-lab">
         <div class="svg-stage">
-          <svg viewBox="0 0 540 240" role="img" aria-label="同源重組 D-loop 與雙霍利迪連接切割示意圖">
+          <svg class="dg" style="--vw:540;" viewBox="0 0 540 240" role="img" aria-label="同源重組 D-loop 與雙霍利迪連接切割示意圖">
             <!-- Maternal duplex (blue/slate) & Paternal duplex (brick red) -->
             <g id="hr-svg-dsb">
               <text x="20" y="26" font-size="12" font-weight="700" fill="var(--secondary)">Spo11 切割母系染色分體並由 RAD51 包覆 3' 單股入侵父系互補鏈（形成 D-loop）</text>
@@ -1743,16 +1764,11 @@ section,header{scroll-margin-top:80px}
 
       <div class="aside-box" style="margin-top: var(--space-md);">
         <p class="aside-box-title">免疫監視、免疫逃脫與表觀遺傳沉寂</p>
-        <p style="margin: 0; font-size: 0.92rem;">缺乏淋巴球的 <em>Rag2</em> 剔除鼠與服用免疫抑制劑之器官移植患者癌症風險顯著提高。癌細胞藉降低表面辨識分子、分泌抑制 T 細胞因子（包含利用 <strong>TGF-β</strong> 抑制周遭正常競爭細胞並使自身對 TGF-β 免疫）、築起緻密基質屏障達成免疫逃脫。此外，啟動子 CpG 島過度甲基化及 <strong>miRNA</strong> 異常表現亦能在不改變 DNA 序列下關閉抑癌基因。</p>
+        <p style="margin: 0; font-size: 1rem;">缺乏淋巴球的 <em>Rag2</em> 剔除鼠與服用免疫抑制劑之器官移植患者癌症風險顯著提高。癌細胞藉降低表面辨識分子、分泌抑制 T 細胞因子（包含利用 <strong>TGF-β</strong> 抑制周遭正常競爭細胞並使自身對 TGF-β 免疫）、築起緻密基質屏障達成免疫逃脫。此外，啟動子 CpG 島過度甲基化及 <strong>miRNA</strong> 異常表現亦能在不改變 DNA 序列下關閉抑癌基因。</p>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER & SOURCE CREDITS -->
-  <footer style="border-top: var(--section-rule); padding-top: var(--space-md); color: var(--on-surface-variant); font-size: 0.875rem;">
-    <p style="margin: 0 0 var(--space-xs);"><strong>資料來源說明：</strong>本視覺指南內容整理自 <em>Becker's World of the Cell</em>（Tenth Edition, Global Edition，Jeff Hardin 與 James P. Lodolce 著）第 15 章〈細胞黏附、細胞連接與胞外結構〉、第 21 章〈細胞生物學的分子生物學技術〉、第 22 章〈神經元電訊號與突觸傳導〉、第 23 章〈訊息傳遞機制：信使與受體〉、第 24 章〈細胞週期與有絲分裂〉、第 25 章〈有性生殖、減數分裂與遺傳重組〉與第 26 章〈癌細胞〉課程講義。</p>
-    <p style="margin: 0;" class="mono-en">INTERACTIVE CELL BIOLOGY GUIDE · ALL MOLECULAR MECHANISMS GROUNDED IN PROVIDED SOURCE MATERIAL</p>
-  </footer>
 
 </main>
 
@@ -2276,8 +2292,8 @@ function filterCancerGenes(filter) {
     else if (g.cat === 'care') chipClass = 'chip chip-pine';
     return `<article class="figure-card figure-card-tight">
       <span class="${chipClass}">${g.tag}</span>
-      <h4 style="margin: var(--space-xs) 0; font-family: var(--font-headline); font-size: 1.08rem;">${g.name}</h4>
-      <p style="margin: 0; font-size: 0.915rem;">${g.desc}</p>
+      <h4 style="margin: var(--space-xs) 0; font-family: var(--font-headline); font-size: 1.125rem;">${g.name}</h4>
+      <p style="margin: 0; font-size: 1rem;">${g.desc}</p>
     </article>`;
   }).join('');
 }
@@ -2318,7 +2334,7 @@ function btn(p,t,f){const b=document.createElement('button');b.textContent=t;b.o
 const map=document.getElementById('map-heading');
 const T=[['開頭',document.querySelector('main header')],['總覽',map&&map.closest('section')],...['細胞連接','分子技術','神經訊號','訊息傳遞','細胞分裂','癌症'].map((n,i)=>[n,document.getElementById(['ch15','ch21','ch22','ch23','ch24','ch26'][i])])].filter(x=>x[1]);
 const B=T.map(([n,e])=>btn(L,n,()=>e.scrollIntoView({behavior:'smooth'})));
-const Z=['小','中','大'].map((n,i)=>btn(R,n,()=>{document.documentElement.style.fontSize=['100%','112%','125%'][i];Z.forEach((z,j)=>z.setAttribute('aria-pressed',i==j))}));
+const Z=['小','中','大'].map((n,i)=>btn(R,n,()=>{document.documentElement.style.fontSize=['100%','106.25%','118.75%'][i];Z.forEach((z,j)=>z.setAttribute('aria-pressed',i==j))}));
 Z[0].setAttribute('aria-pressed',true);
 let last=-1;function spy(){let c=0;T.forEach(([n,e],i)=>{if(e.getBoundingClientRect().top<120)c=i});if(c==last)return;last=c;B.forEach((b,i)=>b.setAttribute('aria-pressed',i==c));L.scrollTo({left:B[c].offsetLeft-L.offsetLeft-60})}
 addEventListener('scroll',spy,{passive:true});spy();document.body.prepend(bar);
