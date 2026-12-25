@@ -692,7 +692,7 @@
   
 :root{color-scheme:light;--background:#f5f7f8;--surface-container:#eaeff1;--outline-variant:#d5dde0;--on-surface-variant:#424a4f;--font-headline:'Noto Sans TC',system-ui,sans-serif;--font-body:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;--font-label:'Noto Sans TC',system-ui,sans-serif;--body-size:1rem;--label-size:.875rem;--rounded:8px;--rounded-lg:14px;--label-tracking:.02em;--heading-tracking:0}
 @media not all{:root{--background:#111619;--surface-container-low:#1a2126;--surface-container:#232c32;--surface-container-high:#2e3940;--on-surface:#eef1f2;--on-surface-variant:#bcc6cb;--outline:#a9b6bc;--outline-variant:#37434a;--border-muted:#55636b;--primary:#eef1f2;--on-primary:#111619;--secondary:#8fd0e3;--tertiary:#f0c566;--data-1:#7cc3d8;--data-2:#efb23a;--data-3:#74c79d;--data-4:#f0917f;--data-context:#66706f;--tint-gold:#453815;--tint-slate:#17323d;--tint-pine:#173428;--tint-brick:#43221d;--focus:#8fd0e3;}}
-html{font-size:112.5%;scroll-padding-top:5rem}
+html{font-size:100%;scroll-padding-top:5rem}
 body{font-size:1rem;line-height:1.8}
 .topbar{position:sticky;top:0;z-index:20;display:flex;gap:.5rem;align-items:center;justify-content:space-between;padding:.4rem 1rem;background:var(--surface-container-low);border-bottom:1px solid var(--outline-variant)}
 .topbar nav{display:flex;overflow-x:auto;gap:.25rem;min-width:0}
@@ -732,9 +732,11 @@ body :is(.standfirst,p.section-deck,.hero-standfirst,.section-standfirst,.prose,
 body :is(.split-grid,.split-lab){grid-template-columns:minmax(0,1fr)!important}
 body .svg-stage svg.dg,body svg.dg{width:100%!important;min-width:0!important;max-width:calc(var(--vw) * .085rem)!important;height:auto!important}
 </style>
+<meta name="color-scheme" content="only light">
+<style id="light-only">:root{color-scheme:only light!important}</style>
 </head>
 <body>
-  <div class="topbar"><nav aria-label="快速導覽"><a href="#sec-overview">開頭</a><a href="#sec-hub">總覽</a><a href="#sec-catabolism">脂肪分解</a><a href="#sec-biosynthesis">脂質合成</a><a href="#sec-cholesterol">膽固醇</a><a href="#sec-nitrogen">尿素循環</a><a href="#sec-coenzymes">輔酶</a></nav><div class="fs" role="group" aria-label="字級"><button type="button" data-fs="100%">小</button><button type="button" data-fs="112.5%" aria-pressed="true">中</button><button type="button" data-fs="131.25%">大</button></div></div>
+  <div class="topbar"><nav aria-label="快速導覽"><a href="#sec-overview">開頭</a><a href="#sec-hub">總覽</a><a href="#sec-catabolism">脂肪分解</a><a href="#sec-biosynthesis">脂質合成</a><a href="#sec-cholesterol">膽固醇</a><a href="#sec-nitrogen">尿素循環</a><a href="#sec-coenzymes">輔酶</a></nav><div class="fs" role="group" aria-label="字級"><button type="button" data-fs="100%" aria-pressed="true">小</button><button type="button" data-fs="112.5%" aria-pressed="false">中</button><button type="button" data-fs="125%">大</button></div></div>
 <main class="page-grid">
 
     <!-- HERO / OPENING DOSSIER -->
