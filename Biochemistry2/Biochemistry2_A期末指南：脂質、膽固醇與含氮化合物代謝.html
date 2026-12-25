@@ -839,7 +839,7 @@ body .svg-stage svg.dg,body svg.dg{width:100%!important;min-width:0!important;ma
               <path id="flux-glycolysis" d="M 110 102 L 155 204" stroke="var(--data-3)" stroke-width="3" fill="none" marker-end="url(#arrow-pine)"/>
               <!-- Citrate shuttle Mito -> Cytosol (fed) -->
               <path id="flux-citrate" d="M 270 206 C 300 140, 320 120, 340 104" stroke="var(--data-3)" stroke-width="3" fill="none" stroke-dasharray="5 3" marker-end="url(#arrow-pine)"/>
-              <!-- Malonyl-CoA inhibits CPT-I -->
+              <!-- Malonyl-CoA inhibits CAT-I -->
               <path id="flux-cpt1-block" d="M 330 102 L 145 278" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="4 4" fill="none" marker-end="url(#arrow-brick)"/>
               <!-- Lipolysis -> Beta-oxidation (fasted) -->
               <path id="flux-lipolysis" d="M 90 104 L 90 276" stroke="var(--data-4)" stroke-width="3" fill="none" marker-end="url(#arrow-brick)"/>
@@ -860,12 +860,12 @@ body .svg-stage svg.dg,body svg.dg{width:100%!important;min-width:0!important;ma
               <g class="svg-node" id="hub-node-betaox" tabindex="0" onclick="selectHubNode('betaox')" onkeydown="if(event.key==='Enter'||event.key===' ')selectHubNode('betaox')">
                 <rect class="node-box" x="42" y="280" width="136" height="52" rx="6" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="1.5"/>
                 <text x="110" y="303" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--on-surface)">β-氧化螺旋</text>
-                <text x="110" y="321" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--data-1)">CPT-I 肉鹼穿梭</text>
+                <text x="110" y="321" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--data-1)">CAT-I 肉鹼穿梭</text>
               </g>
 
               <g class="svg-node" id="hub-node-ketone" tabindex="0" onclick="selectHubNode('ketone')" onkeydown="if(event.key==='Enter'||event.key===' ')selectHubNode('ketone')">
                 <rect class="node-box" x="192" y="324" width="128" height="52" rx="6" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="1.5"/>
-                <text x="256" y="347" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--on-surface)">酮體生成與 CAC</text>
+                <text x="256" y="347" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--on-surface)">酮體生成與 TCA cycle</text>
                 <text x="256" y="365" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">OAA 耗竭轉向酮體</text>
               </g>
 
@@ -909,10 +909,10 @@ body .svg-stage svg.dg,body svg.dg{width:100%!important;min-width:0!important;ma
           <div class="dossier-meta" id="hub-detail-kicker">節點解析 · MITOCHONDRIA</div>
           <h3 class="card-title" id="hub-detail-title" style="margin-top: var(--space-xs);">乙醯輔酶 A（Acetyl-CoA）</h3>
           <p class="prose-muted" id="hub-detail-desc">
-            來自糖解丙酮酸脫氫酶（PDH）、脂肪酸 β-氧化與生酮胺基酸分解的共同雙碳單元。在粒線體內可進入檸檬酸循環（CAC）完全氧化為 CO₂，或於飢餓時在肝臟合成酮體；於進食飽足時，則必須先縮合為檸檬酸（Citrate）才能穿越粒線體膜進入細胞質進行脂質合成。
+            來自糖解丙酮酸脫氫酶（PDH）、脂肪酸 β-氧化與生酮胺基酸分解的共同雙碳單元。在粒線體內可進入檸檬酸循環（TCA cycle）完全氧化為 CO₂，或於飢餓時在肝臟合成酮體；於進食飽足時，則必須先縮合為檸檬酸（Citrate）才能穿越粒線體膜進入細胞質進行脂質合成。
           </p>
           <div class="rxn-formula" id="hub-detail-rxn">
-            丙酮酸 / 脂肪酸 / 胺基酸 → Acetyl-CoA → CAC (2 CO₂ + 3 NADH + 1 FADH₂ + 1 GTP)
+            丙酮酸 / 脂肪酸 / 胺基酸 → Acetyl-CoA → TCA cycle (2 CO₂ + 3 NADH + 1 FADH₂ + 1 GTP)
           </div>
           <div id="hub-detail-tags" class="btn-row" style="margin-top: var(--space-sm);">
             <span class="tag tag-slate">載體：CoA-SH（含泛酸 Vit B₅）</span>
@@ -921,7 +921,7 @@ body .svg-stage svg.dg,body svg.dg{width:100%!important;min-width:0!important;ma
           <div style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--hairline-rule);">
             <strong style="font-size: 1rem;">當前荷爾蒙效應（進食高胰島素）：</strong>
             <p class="prose-muted" id="hub-hormone-effect" style="margin: var(--space-xs) 0 0 0;">
-              胰島素活化 PDH 磷酸酶與乙醯輔酶 A 羧化酶（ACC），細胞質累積的 Malonyl-CoA 直接抑制 CPT-I，確保新合成的脂肪酸不會立即進入粒線體被燒毀。
+              胰島素活化 PDH 磷酸酶與乙醯輔酶 A 羧化酶（ACC），細胞質累積的 Malonyl-CoA 直接抑制 CAT-I，確保新合成的脂肪酸不會立即進入粒線體被燒毀。
             </p>
           </div>
         </aside>
@@ -966,7 +966,7 @@ body .svg-stage svg.dg,body svg.dg{width:100%!important;min-width:0!important;ma
           </button>
           <button type="button" class="step-chip" onclick="setMobStep(4)" id="mob-btn-4">
             <span class="step-chip-num">05 · 跨膜運輸</span>
-            <span class="step-chip-title">CPT-I / 肉鹼 / CPT-II</span>
+            <span class="step-chip-title">CAT-I / 肉鹼 / CAT-II</span>
           </button>
         </div>
 
@@ -1032,7 +1032,7 @@ body .svg-stage svg.dg,body svg.dg{width:100%!important;min-width:0!important;ma
                     <th>步驟</th>
                     <th>酵素與輔酶</th>
                     <th>化學變化與產物</th>
-                    <th>CAC 類比反應</th>
+                    <th>TCA cycle 類比反應</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1085,10 +1085,10 @@ body .svg-stage svg.dg,body svg.dg{width:100%!important;min-width:0!important;ma
 
             <div class="meter-row">
               <div class="meter-head">
-                <span>檸檬酸循環（<span id="sim-cac-acetyl">8 Acetyl-CoA</span>）</span>
-                <span class="meter-val" id="sim-cac-atp">80.0 ATP</span>
+                <span>檸檬酸循環（<span id="sim-TCA cycle-acetyl">8 Acetyl-CoA</span>）</span>
+                <span class="meter-val" id="sim-TCA cycle-atp">80.0 ATP</span>
               </div>
-              <div class="meter-track"><div class="meter-fill fill-1" id="bar-cac" style="width: 74%;"></div></div>
+              <div class="meter-track"><div class="meter-fill fill-1" id="bar-TCA cycle" style="width: 74%;"></div></div>
             </div>
 
             <div class="meter-row" id="sim-prop-row" style="display: none;">
@@ -1918,25 +1918,25 @@ body .svg-stage svg.dg,body svg.dg{width:100%!important;min-width:0!important;ma
       acetyl: {
         kicker: `節點解析 · MITOCHONDRIA HUB`,
         title: `乙醯輔酶 A（Acetyl-CoA）`,
-        desc: `來自糖解丙酮酸脫氫酶（PDH）、脂肪酸 β-氧化與生酮胺基酸分解的共同雙碳單元。在粒線體內可進入檸檬酸循環（CAC）完全氧化為 CO₂，或於飢餓時在肝臟合成酮體；於進食飽足時，則必須先縮合為檸檬酸（Citrate）才能穿越粒線體膜進入細胞質進行脂質合成。`,
-        rxn: `丙酮酸 / 脂肪酸 / 胺基酸 → Acetyl-CoA → CAC (2 CO₂ + 3 NADH + 1 FADH₂ + 1 GTP)`,
+        desc: `來自糖解丙酮酸脫氫酶（PDH）、脂肪酸 β-氧化與生酮胺基酸分解的共同雙碳單元。在粒線體內可進入檸檬酸循環（TCA cycle）完全氧化為 CO₂，或於飢餓時在肝臟合成酮體；於進食飽足時，則必須先縮合為檸檬酸（Citrate）才能穿越粒線體膜進入細胞質進行脂質合成。`,
+        rxn: `丙酮酸 / 脂肪酸 / 胺基酸 → Acetyl-CoA → TCA cycle (2 CO₂ + 3 NADH + 1 FADH₂ + 1 GTP)`,
         tags: [`載體：CoA-SH（含泛酸 Vit B₅）`, `雙向開關：PDH 磷酸化／檸檬酸輸出`],
-        fedEffect: `胰島素活化 PDH 磷酸酶與乙醯輔酶 A 羧化酶（ACC），細胞質累積的 Malonyl-CoA 直接抑制 CPT-I，確保新合成的脂肪酸不會立即進入粒線體被燒毀。`,
+        fedEffect: `胰島素活化 PDH 磷酸酶與乙醯輔酶 A 羧化酶（ACC），細胞質累積的 Malonyl-CoA 直接抑制 CAT-I，確保新合成的脂肪酸不會立即進入粒線體被燒毀。`,
         fastedEffect: `升糖素與腎上腺素促進脂肪組織脂解，大量游離脂肪酸湧入肝臟與肌肉粒線體氧化，產出高量 Acetyl-CoA 與 NADH（抑制 PDH），並活化丙酮酸羧化酶驅動糖質新生。`
       },
       betaox: {
         kicker: `節點解析 · MITOCHONDRIAL MATRIX`,
-        title: `β-氧化螺旋與 CPT-I 肉鹼穿梭`,
-        desc: `長鏈脂肪酸（≥14 碳）需在細胞質耗費 2 個 ATP 當量活化為 Acyl-CoA，經由肉鹼醯基轉移酶 I（CPT-I）置換為肉鹼才得以進入粒線體基質。每輪四步反應產生 1 FADH₂、1 NADH 與 1 Acetyl-CoA。`,
+        title: `β-氧化螺旋與 CAT-I 肉鹼穿梭`,
+        desc: `長鏈脂肪酸（≥14 碳）需在細胞質耗費 2 個 ATP 當量活化為 Acyl-CoA，經由肉鹼醯基轉移酶 I（CAT-I）置換為肉鹼才得以進入粒線體基質。每輪四步反應產生 1 FADH₂、1 NADH 與 1 Acetyl-CoA。`,
         rxn: `Acyl(Cₙ)-CoA + FAD + NAD⁺ + H₂O + CoA → Acyl(Cₙ₋₂)-CoA + Acetyl-CoA + FADH₂ + NADH + H⁺`,
-        tags: [`電子載體：FADH₂ (ETF) / NADH`, `限速抑制物：Malonyl-CoA 抑制 CPT-I`],
-        fedEffect: `細胞質 Malonyl-CoA 濃度高，強力關閉 CPT-I 大門，長鏈脂肪酸被導向三酸甘油酯儲存而非氧化。`,
-        fastedEffect: `AMPK 與 PKA 抑制 ACC 使 Malonyl-CoA 驟降，CPT-I 全面解鎖，心臟與肝臟高達 80% 能量改由 β-氧化供應。`
+        tags: [`電子載體：FADH₂ (ETF) / NADH`, `限速抑制物：Malonyl-CoA 抑制 CAT-I`],
+        fedEffect: `細胞質 Malonyl-CoA 濃度高，強力關閉 CAT-I 大門，長鏈脂肪酸被導向三酸甘油酯儲存而非氧化。`,
+        fastedEffect: `AMPK 與 PKA 抑制 ACC 使 Malonyl-CoA 驟降，CAT-I 全面解鎖，心臟與肝臟高達 80% 能量改由 β-氧化供應。`
       },
       ketone: {
         kicker: `節點解析 · LIVER MITOCHONDRIA`,
-        title: `酮體生成（Ketogenesis）與 CAC`,
-        desc: `當肝臟全力進行糖質新生時，檸檬酸循環的草醯乙酸（OAA）被抽走轉為蘋果酸與 PEP，致使過剩的 Acetyl-CoA 無法進入 CAC，轉而縮合生成乙醯乙酸、D-β-羥丁酸與丙酮輸出血液。`,
+        title: `酮體生成（Ketogenesis）與 TCA cycle`,
+        desc: `當肝臟全力進行糖質新生時，檸檬酸循環的草醯乙酸（OAA）被抽走轉為蘋果酸與 PEP，致使過剩的 Acetyl-CoA 無法進入 TCA cycle，轉而縮合生成乙醯乙酸、D-β-羥丁酸與丙酮輸出血液。`,
         rxn: `2 Acetyl-CoA → Acetoacetyl-CoA —(+Acetyl-CoA)→ HMG-CoA —[Lyase]→ Acetoacetate ↔ D-β-Hydroxybutyrate`,
         tags: [`核心酵素：HMG-CoA synthase & lyase`, `肝臟不具 Thiophorase，僅產不耗`],
         fedEffect: `OAA 充足且脂解受抑，乙醯輔酶 A 優先進入檸檬酸循環或以檸檬酸形式送出合成脂肪酸，血酮極低。`,
@@ -2091,9 +2091,9 @@ body .svg-stage svg.dg,body svg.dg{width:100%!important;min-width:0!important;ma
       },
       {
         title: `肉鹼穿梭系統（Carnitine Shuttle）：長鏈脂肪酸跨過粒線體內膜`,
-        desc: `碳數 12 以下的短中鏈脂肪酸可直接擴散進入粒線體；然而 ≥14 碳的長鏈脂肪酸無法穿透內膜，必須由粒線體外膜的肉鹼醯基轉移酶 I（CPT-I）將醯基轉移至肉鹼形成醯基肉鹼（Acyl-carnitine），經肉鹼轉運蛋白進入基質後，再由內膜內側的 CPT-II 換回 CoA-SH 進入 β-氧化。`,
-        rxn: `Acyl-CoA (胞質) + Carnitine —[CPT-I]→ Acyl-carnitine —[Transporter]→ 進入基質 —[CPT-II]→ Acyl-CoA (基質)`,
-        clinical: `CPT-I 是脂肪酸氧化的總閘門：脂質合成的中間物 Malonyl-CoA 會強烈抑制 CPT-I，徹底避免「邊合成脂肪、邊氧化分解」的無效循環。`
+        desc: `碳數 12 以下的短中鏈脂肪酸可直接擴散進入粒線體；然而 ≥14 碳的長鏈脂肪酸無法穿透內膜，必須由粒線體外膜的肉鹼醯基轉移酶 I（CAT-I）將醯基轉移至肉鹼形成醯基肉鹼（Acyl-carnitine），經肉鹼轉運蛋白進入基質後，再由內膜內側的 CAT-II 換回 CoA-SH 進入 β-氧化。`,
+        rxn: `Acyl-CoA (胞質) + Carnitine —[CAT-I]→ Acyl-carnitine —[Transporter]→ 進入基質 —[CAT-II]→ Acyl-CoA (基質)`,
+        clinical: `CAT-I 是脂肪酸氧化的總閘門：脂質合成的中間物 Malonyl-CoA 會強烈抑制 CAT-I，徹底避免「邊合成脂肪、邊氧化分解」的無效循環。`
       }
     ];
     var currentMobStep = 0;
@@ -2198,7 +2198,7 @@ body .svg-stage svg.dg,body svg.dg{width:100%!important;min-width:0!important;ma
         o2: 21.5,
         h2o: 21,
         aux: `丙醯-CoA 羧化酶（Biotin, -1 ATP）＋ 甲基丙二醯-CoA 變位酶（Vit B₁₂）`,
-        note: `奇數碳脂肪酸於第 6 輪最後切出 Acetyl-CoA 與 3 碳的 Propionyl-CoA。Propionyl-CoA 耗 1 ATP 羧化並經 Vit B₁₂ 自由基重排為 Succinyl-CoA 進入 CAC（額外貢獻 1 GTP + 1 FADH₂ + 1 NADH = 5 ATP，扣除羧化 1 ATP 淨得 +4 ATP）。此為教科書簡化算法；若要把琥珀醯-CoA 完全氧化，還需經蘋果酸酶轉回乙醯-CoA，ATP 會更高。`
+        note: `奇數碳脂肪酸於第 6 輪最後切出 Acetyl-CoA 與 3 碳的 Propionyl-CoA。Propionyl-CoA 耗 1 ATP 羧化並經 Vit B₁₂ 自由基重排為 Succinyl-CoA 進入 TCA cycle（額外貢獻 1 GTP + 1 FADH₂ + 1 NADH = 5 ATP，扣除羧化 1 ATP 淨得 +4 ATP）。此為教科書簡化算法；若要把琥珀醯-CoA 完全氧化，還需經蘋果酸酶轉回乙醯-CoA，ATP 會更高。`
       }
     };
 
@@ -2210,14 +2210,14 @@ body .svg-stage svg.dg,body svg.dg{width:100%!important;min-width:0!important;ma
       var isNet = act.value === 'net';
 
       var betaAtp = m.fadh2 * 1.5 + m.nadh * 2.5;
-      var cacAtp = m.acetyl * 10.0;
-      var total = betaAtp + cacAtp + m.propAdj - (isNet ? 2.0 : 0);
+      var TCA cycleAtp = m.acetyl * 10.0;
+      var total = betaAtp + TCA cycleAtp + m.propAdj - (isNet ? 2.0 : 0);
 
       var totalEl = document.getElementById('sim-total-atp');
       var carriersEl = document.getElementById('sim-beta-carriers');
       var betaAtpEl = document.getElementById('sim-beta-atp');
-      var cacAcetylEl = document.getElementById('sim-cac-acetyl');
-      var cacAtpEl = document.getElementById('sim-cac-atp');
+      var TCA cycleAcetylEl = document.getElementById('sim-TCA cycle-acetyl');
+      var TCA cycleAtpEl = document.getElementById('sim-TCA cycle-atp');
       var propRow = document.getElementById('sim-prop-row');
       var propAtpEl = document.getElementById('sim-prop-atp');
       var auxEl = document.getElementById('sim-aux-enzymes');
@@ -2227,14 +2227,14 @@ body .svg-stage svg.dg,body svg.dg{width:100%!important;min-width:0!important;ma
       if (totalEl) totalEl.textContent = `${total.toFixed(1).replace(/\.0$/, '')} ATP`;
       if (carriersEl) carriersEl.textContent = `${m.fadh2} FADH₂ + ${m.nadh} NADH`;
       if (betaAtpEl) betaAtpEl.textContent = `${betaAtp.toFixed(1)} ATP`;
-      if (cacAcetylEl) cacAcetylEl.textContent = `${m.acetyl} Acetyl-CoA`;
-      if (cacAtpEl) cacAtpEl.textContent = `${cacAtp.toFixed(1)} ATP`;
+      if (TCA cycleAcetylEl) TCA cycleAcetylEl.textContent = `${m.acetyl} Acetyl-CoA`;
+      if (TCA cycleAtpEl) TCA cycleAtpEl.textContent = `${TCA cycleAtp.toFixed(1)} ATP`;
 
-      var maxBase = Math.max(betaAtp + cacAtp, 1);
+      var maxBase = Math.max(betaAtp + TCA cycleAtp, 1);
       var barBeta = document.getElementById('bar-beta');
-      var barCac = document.getElementById('bar-cac');
+      var barTCA cycle = document.getElementById('bar-TCA cycle');
       if (barBeta) barBeta.style.width = `${Math.round((betaAtp / maxBase) * 100)}%`;
-      if (barCac) barCac.style.width = `${Math.round((cacAtp / maxBase) * 100)}%`;
+      if (barTCA cycle) barTCA cycle.style.width = `${Math.round((TCA cycleAtp / maxBase) * 100)}%`;
 
       if (propRow && propAtpEl) {
         if (m.propAdj !== 0) {
