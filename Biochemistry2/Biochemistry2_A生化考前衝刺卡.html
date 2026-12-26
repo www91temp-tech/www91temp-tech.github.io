@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>生化代謝考前衝刺卡</title>
+<meta name="claude:search" content="生物化學代謝章節的考前複習卡，涵蓋脂肪酸、脂質合成、膽固醇、脂蛋白與氮代謝。可依章節或細胞位置篩選、搜尋、遮答案自測並標記已熟，附必考陷阱整理。">
+<style>
+:root{--bg:#eef2f3;--card:#fff;--ink:#152a33;--sub:#56707a;--line:#cfdadd;--hi:#ffe36e;--acc:#0d6b72}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1c21;--card:#172a31;--ink:#e6f0f2;--sub:#9bb3bb;--line:#2d464f;--hi:#665400;--acc:#67c7cc;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1c21;--card:#172a31;--ink:#e6f0f2;--sub:#9bb3bb;--line:#2d464f;--hi:#665400;--acc:#67c7cc;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"Noto Sans TC",sans-serif}
+main{max-width:1080px;margin:auto;padding:20px 14px}
+h1{font-size:1.7rem;margin:0 0 4px}
+p{margin:4px 0}
+.sub{color:var(--sub)}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 12px}
+button{cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--card)}
+input{flex:1;min-width:180px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px}
+article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+article.ok{opacity:.55}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.top button{font-size:.75rem;line-height:1.4;padding:2px 8px;flex:none}
+h2{font-size:1.25rem;margin:0;color:var(--acc)}
+.full{font-size:.85rem;color:var(--sub)}
+.loc{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:4px 4px 4px 0;font-size:.82rem}
+.memo{background:var(--hi);border-radius:4px;padding:4px 8px;margin:8px 0}
+.hide .ans{display:none}
+.hide .show .ans{display:block}
+.peek{display:none;width:100%;margin-top:8px}
+.hide .peek{display:block}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+li{margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>生化代謝考前衝刺卡</h1>
+<p class="sub">先遮答案回想位置與功能，再翻開核對。會了就標「已熟」。</p>
+<details>
+<summary>考前 5 分鐘：最容易混淆的陷阱</summary>
+<ul>
+<li><b>合成與分解</b>：脂肪酸合成在細胞質，用 ACP、NADPH；β-氧化在粒線體，用 CoA，產 NADH、FADH₂。</li>
+<li><b>兩種 HMG-CoA 合成酶</b>：粒線體做酮體，細胞質做膽固醇。</li>
+<li><b>兩種 CPS</b>：CPS I 在粒線體做尿素；CPS II 在細胞質做嘧啶。</li>
+<li><b>三種脂肪酶</b>：LPL 在血管壁、HSL 在脂肪細胞、HL 在肝。胰島素活化脂肪組織 LPL，抑制 HSL。</li>
+<li><b>ACAT 與 LCAT</b>：ACAT 在細胞內用醯基-CoA；LCAT 在血漿 HDL 上用卵磷脂。</li>
+<li><b>ApoB-48 與 B-100</b>：48 屬小腸 CM；100 屬肝的 VLDL、IDL、LDL。CM 殘粒主要靠 ApoE 被肝回收。</li>
+<li><b>純生酮胺基酸</b>：只有白胺酸 (Leu)、離胺酸 (Lys)。</li>
+<li><b>尿素循環能量</b>：用 3 個 ATP，相當於 4 個高能磷酸鍵。</li>
+<li><b>抗葉酸藥</b>：MTX 主要抗癌、抗發炎；抗菌的 DHFR 抑制劑是 trimethoprim。</li>
+<li><b>乙醯乙酸</b>：組胺酸、天冬醯胺分解不會產生。</li>
+<li><b>代謝水</b>：雙鍵越多，FADH₂ 與代謝水越少。</li>
+<li><b>脂肪變糖</b>：脂肪酸部分只有丙醯-CoA 能淨生成葡萄糖。</li>
+<li><b>心智圖勘誤</b>：VLDL1 是 VLDL2 再獲得脂質而成，不是「與 MTP 融合」。「高胱胺尿症」應為高同半胱胺酸尿症。</li>
+</ul>
+</details>
+<div class="row" id="ch" aria-label="章節"></div>
+<div class="row" id="lo" aria-label="位置"></div>
+<div class="row">
+<input id="q" type="search" placeholder="搜尋名詞、功能，如 ACC、尿素" aria-label="搜尋">
+<button id="quiz" aria-pressed="false">遮答案自測</button>
+<button id="todo" aria-pressed="false">只看未熟</button>
+<button id="mix">洗牌</button>
+</div>
+<p class="sub" id="count" aria-live="polite"></p>
+<div id="grid"></div>
+</main>
+<script>
+const CH={17:"Ch17 脂肪酸分解",20:"Ch20 氮代謝",21:"Ch21 脂質合成",c:"Ch21-4 膽固醇",25:"Ch25 脂質運輸"};
+const LO={M:"粒線體",C:"細胞質",E:"內質網/高基氏體",P:"過氧化體/溶酶體",N:"細胞核",B:"血液/細胞膜",X:"細菌/植物/腸道"};
+// 章|位置|縮寫|全名|中文|詳細位置|功能|口訣
+const D=`17|CB|HSL|Hormone-Sensitive Lipase|激素敏感性脂肪酶|脂肪細胞胞質→脂滴表面|主要水解 DAG→MAG；PKA 活化；胰島素經 PDE 降 cAMP 而抑制|ATGL 切第一刀，HSL 切第二刀
+17|C|ACS|Acyl-CoA Synthetase|醯基輔酶A合成酶|粒線體外膜（胞質側）|脂肪酸＋CoA 活化；ATP→AMP＋PPi|進爐前先掛 CoA，花 2 個高能鍵
+17|M|CPT I|Carnitine Palmitoyltransferase I|肉鹼棕櫚醯轉移酶 I|粒線體外膜|脂醯基接上肉鹼；β-氧化限速步驟，受 malonyl-CoA 抑制|正在蓋油（malonyl），大門就不開
+17|M|CPT II|Carnitine Palmitoyltransferase II|肉鹼棕櫚醯轉移酶 II|粒線體內膜基質側|把脂醯基交回 CoA|I 在外接客，II 在內卸貨
+17|M|ACAD|Acyl-CoA Dehydrogenase|醯輔酶A去氫酶|粒線體基質／內膜|β-氧化第 1 步，產 FADH₂|四步：氧、水、氧、切
+17|M|ECH|Enoyl-CoA Hydratase|烯醯輔酶A水合酶|粒線體基質|第 2 步加水，生成 L-3-羥醯-CoA|烯遇水變羥
+17|M|HADH|3-Hydroxyacyl-CoA Dehydrogenase|羥醯輔酶A去氫酶|粒線體基質|第 3 步，產 NADH|羥變酮，拿 NADH
+17|M|Thiolase|β-Ketoacyl-CoA Thiolase|硫解酶|粒線體基質|第 4 步切下 acetyl-CoA|16C 切 7 刀得 8 個乙醯
+17|M|MCM|Methylmalonyl-CoA Mutase|甲基丙二醯輔酶A變位酶|粒線體|奇數碳：轉成 succinyl-CoA，需 B12|丙醯三步：生物素羧化、轉向、B12 搬家
+17|M|mHMGCS|Mitochondrial HMG-CoA Synthase|粒線體 HMG-CoA 合成酶|肝臟粒線體|酮體生成限速酶|肝做酮體但自己不用
+17|P|α-ox|Alpha Oxidation|α-氧化|過氧化體|處理 β 位有甲基的植烷酸；缺陷為 Refsum 病|β 被擋住，先從 α 剪
+20|X|Nitrogenase|Nitrogenase Complex|固氮酶|固氮菌|N₂→2NH₃＋H₂，耗 16 ATP、8 e⁻；怕氧|8 電子、16 ATP、2 氨
+20|X|NR / NiR|Nitrate / Nitrite Reductase|硝酸鹽／亞硝酸鹽還原酶|植物：NR 胞質、NiR 葉綠體|NO₃⁻→NO₂⁻→NH₄⁺|先 2 電子，再 6 電子
+20|MC|GDH|Glutamate Dehydrogenase|麩胺酸去氫酶|哺乳類肝粒線體（微生物可在胞質）|α-KG 與 NH₄⁺ 可逆互換；ADP 活化、GTP 抑制|缺能量（ADP）就拆麩胺酸
+20|C|GS|Glutamine Synthetase|麩醯胺酸合成酶|細胞質|Glu＋NH₃＋ATP→Gln；無毒運氨|GS 把氨「裝箱」
+20|X|GOGAT|Glutamine Oxoglutarate Aminotransferase|麩胺酸合成酶|細菌、植物|Gln＋α-KG→2 Glu；與 GS 用於低氨環境|氨少靠 GS-GOGAT 精打細算
+20|CM|ALT|Alanine Aminotransferase (SGPT)|丙胺酸轉胺酶|肝細胞質為主|Ala＋α-KG⇌丙酮酸＋Glu；肝損傷指標|L 代表 Liver
+20|CM|AST|Aspartate Aminotransferase (SGOT)|天冬胺酸轉胺酶|胞質與粒線體；肝、心|Asp＋α-KG⇌OAA＋Glu|AST 心肝都有
+20|CM|PLP|Pyridoxal Phosphate|磷酸吡哆醛（B6）|胞質與粒線體的酵素上|轉胺、脫羧、脫胺的輔酶|胺基酸有事找 B6
+20|CN|Ub|Ubiquitin|泛素|細胞質、細胞核|76 胺基酸；經 E1→E2→E3 標記待分解蛋白|E1 活化、E2 攜帶、E3 認人
+20|CN|26S|26S Proteasome|26S 蛋白酶體|細胞質、細胞核|20S 切割＋19S 辨認，耗 ATP|19 認、20 切
+20|M|CPS I|Carbamoyl Phosphate Synthetase I|胺甲醯磷酸合成酶 I|肝粒線體基質|尿素循環限速酶；需 NAG 活化，用 2 ATP|I 在粒線體，NAG 開機
+20|M|OTC|Ornithine Transcarbamylase|鳥胺酸胺甲醯轉移酶|肝粒線體基質|鳥胺酸→瓜胺酸|鳥進粒，瓜出粒
+20|C|ASS|Argininosuccinate Synthetase|精胺琥珀酸合成酶|肝細胞質|瓜胺酸＋天冬胺酸；ATP→AMP|第二個氮來自 Asp
+20|C|ASL|Argininosuccinate Lyase|精胺琥珀酸裂解酶|肝細胞質|生成精胺酸＋延胡索酸|延胡索酸連到 TCA
+20|C|ARG1|Arginase 1|精胺酸酶|肝細胞質|精胺酸→尿素＋鳥胺酸|瓜、琥、精、尿（循環順序）
+20|C|THF|Tetrahydrofolate|四氫葉酸|細胞質（也在粒線體、核）|攜帶一碳單位|葉酸是一碳的計程車
+20|C|DHFR|Dihydrofolate Reductase|二氫葉酸還原酶|細胞質|DHF→THF，用 NADPH；MTX 抑制|MTX 卡住葉酸回收
+20|C|MS|Methionine Synthase|甲硫胺酸合成酶|細胞質|同半胱胺酸→Met；需 B12 與 5-甲基 THF|缺 B12，葉酸卡在甲基型
+20|C|SAM|S-Adenosylmethionine|S-腺苷甲硫胺酸|細胞質|主要甲基供體|SAM 到處送甲基
+20|C|CBS|Cystathionine β-Synthase|胱硫醚 β-合成酶|細胞質|同半胱胺酸＋Ser；需 B6；缺乏致高同半胱胺酸尿症|出路堵住，Hcy 堆積
+20|C|PAH|Phenylalanine Hydroxylase|苯丙胺酸羥化酶|肝細胞質|Phe→Tyr，需 BH₄；缺乏為 PKU|PKU：Phe 過不去，Tyr 變必需
+20|M|BCKDH|Branched-Chain α-Ketoacid Dehydrogenase|支鏈 α-酮酸去氫酶|粒線體（肌肉多）|分解 Val、Leu、Ile；缺乏為楓糖尿症|楓糖 VIL（纈、異白、白）
+21|C|CL|ATP-Citrate Lyase|ATP-檸檬酸裂解酶|細胞質|檸檬酸→acetyl-CoA＋OAA|檸檬酸把乙醯偷渡出粒線體
+21|C|ACC|Acetyl-CoA Carboxylase|乙醯輔酶A羧化酶|細胞質|生成 malonyl-CoA，限速；生物素；檸檬酸活化、AMPK 磷酸化抑制|ABC：ATP、Biotin、CO₂
+21|C|FAS|Fatty Acid Synthase|脂肪酸合成酶|細胞質|縮合、還原、脫水、還原；產物棕櫚酸|縮還脫還，一輪加 2 碳
+21|C|ACP|Acyl Carrier Protein|醯基載體蛋白|細胞質（植物在葉綠體）|以磷酸泛醯巰基乙胺臂攜帶脂醯基|合成用 ACP，分解用 CoA
+21|E|SCD|Stearoyl-CoA Desaturase|硬脂醯輔酶A去飽和酶|內質網膜|18:0→18:1 Δ9；需 O₂、NAD(P)H、cyt b5 還原酶、cyt b5，不需 ATP|人最遠只到 Δ9
+21|CM|PEPCK|Phosphoenolpyruvate Carboxykinase|磷酸烯醇丙酮酸羧激酶|胞質與粒線體|甘油新生：供應 glycerol-3-P|脂肪細胞沒甘油激酶，靠它造骨架
+21|E|PA|Phosphatidic Acid|磷脂酸|內質網|TAG 與磷脂的分支點|去磷酸成 DAG；接 CTP 成 CDP-DAG
+21|E|SPT|Serine Palmitoyltransferase|絲胺酸棕櫚醯轉移酶|內質網胞質面|Ser＋palmitoyl-CoA，神經醯胺合成限速|鞘脂起手式：絲＋棕
+21|BC|PLA₂|Phospholipase A2|磷脂酶 A2|胞質、膜、分泌液|切 sn-2，釋出花生四烯酸|A2 切 2 號位
+21|P|HexA|Hexosaminidase A|己醣胺酶 A|溶酶體|分解 GM2；缺乏為 Tay-Sachs 病|Tay-Sachs：GM2＋HexA
+21|P|GCase|Glucocerebrosidase|葡萄糖腦苷脂酶|溶酶體|缺乏為高雪氏症|高雪＝葡萄糖（雪白的糖）
+c|E|HMGCR|HMG-CoA Reductase|HMG-CoA 還原酶|內質網膜|HMG-CoA→甲羥戊酸，用 2 NADPH；限速；statin 標靶|胰島素開、升糖素與 AMPK 關
+c|C|IPP|Isopentenyl Pyrophosphate|異戊烯焦磷酸|細胞質（過氧化體也參與）|5 碳活化單元|5→10→15→30→27
+c|E|SQS|Squalene Synthase|角鯊烯合成酶|內質網|2 個 FPP(15C) 頭對頭→角鯊烯|15＋15＝30
+c|EN|SREBP|Sterol Regulatory Element-Binding Protein|固醇調節元件結合蛋白|內質網→高基氏體→核|缺固醇時活化 HMGCR、LDLR 基因|缺油才進核開工
+c|E|SCAP|SREBP Cleavage-Activating Protein|SREBP 裂解活化蛋白|內質網膜|感應固醇並護送 SREBP；固醇高時被 INSIG 扣住|SCAP 是護衛，INSIG 是門鎖
+c|E|ACAT|Acyl-CoA:Cholesterol Acyltransferase|醯基輔酶A膽固醇醯基轉移酶|內質網|膽固醇酯化後儲存|A＝細胞內 A 倉庫
+c|E|CYP7A1|Cholesterol 7α-Hydroxylase|膽固醇 7α-羥化酶|肝內質網|膽酸合成限速酶|7α 開啟膽汁路
+c|N|LXR / FXR|Liver X / Farnesoid X Receptor|肝 X／法尼醇 X 受體|細胞核|LXR 感氧固醇，促排出；FXR 感膽酸，抑制 CYP7A1|L 清膽固醇，F 煞住膽酸
+c|P|NPC1/2|Niemann-Pick Type C Proteins|尼曼匹克 C 型蛋白|晚期內體／溶酶體|把膽固醇運出|NPC2 接球，NPC1 出門
+25|B|LPL|Lipoprotein Lipase|脂蛋白脂酶|微血管內皮表面（GPIHBP1 錨定）|水解 CM、VLDL 的 TAG|C-II 開，C-III 關
+25|B|ApoC-II|Apolipoprotein C-II|載脂蛋白 C-II|CM、VLDL、HDL|活化 LPL|C-II＝see to eat 開吃
+25|B|ApoE|Apolipoprotein E|載脂蛋白 E|CM 殘粒、VLDL、HDL|受體配體，肝回收殘粒|E＝Exit 回肝出口
+25|B|CM|Chylomicron|乳糜微粒|小腸製造，經淋巴入血|運飲食 TAG；密度最低、最大|外源油，B-48
+25|B|VLDL|Very-Low-Density Lipoprotein|極低密度脂蛋白|肝製造|運肝合成的 TAG→IDL→LDL|內源油，B-100
+25|B|LDL|Low-Density Lipoprotein|低密度脂蛋白|血漿|把膽固醇送到組織|L＝Lousy 壞
+25|B|HDL|High-Density Lipoprotein|高密度脂蛋白|肝、小腸生成|膽固醇逆向運輸；ApoA-I|H＝Healthy 好
+25|E|MTP|Microsomal Triglyceride Transfer Protein|微粒體三酸甘油酯轉移蛋白|肝、小腸內質網腔|組裝 CM、VLDL|沒 MTP 就出不了貨
+25|B|LDLR|LDL Receptor|LDL 受體|細胞膜（肝為主）|認 B-100、E 並內吞；缺陷致 FH|受體回收，LDL 進溶酶體
+25|B|PCSK9|Proprotein Convertase Subtilisin/Kexin Type 9|前蛋白轉化酶 9 型|肝分泌至血漿|促 LDLR 降解|抑 PCSK9 → 受體多 → LDL 降
+25|B|LCAT|Lecithin-Cholesterol Acyltransferase|卵磷脂膽固醇醯基轉移酶|血漿 HDL 上|酯化膽固醇，使 HDL 成熟；A-I 活化|L＝卵磷脂，在血裡
+25|B|CETP|Cholesteryl Ester Transfer Protein|膽固醇酯轉移蛋白|血漿|HDL 的 CE 換 VLDL/LDL 的 TAG|以酯換油
+25|B|ABCA1|ATP-Binding Cassette A1|ATP 結合匣轉運蛋白 A1|細胞膜|膽固醇外排給 ApoA-I；缺陷為 Tangier 病|A1 配 A-I
+25|M|UCP1|Uncoupling Protein 1|解偶聯蛋白 1|棕色脂肪粒線體內膜|質子回流產熱不產 ATP|棕脂＝暖爐
+17|C|ATGL|Adipose Triglyceride Lipase|脂肪組織三酸甘油酯脂肪酶|脂滴表面|TAG→DAG，需 CGI-58 活化|A 是第一步
+17|C|CGI-58|Comparative Gene Identification-58 (ABHD5)|ATGL 共活化蛋白|脂滴|Perilipin 磷酸化後被釋放，活化 ATGL|放人才開工
+17|C|Perilipin|Perilipin|脂滴包被蛋白|脂滴表面|保護脂滴；被 PKA 磷酸化後允許脂解|磷酸化＝開門
+17|C|MGL|Monoacylglycerol Lipase|單酸甘油酯脂肪酶|脂肪細胞胞質|MAG→甘油＋脂肪酸|TG、DG、MG：ATGL、HSL、MGL
+17|C|GK|Glycerol Kinase|甘油激酶|肝、腎細胞質（脂肪細胞缺乏）|甘油→甘油-3-磷酸，耗 ATP|脂肪細胞沒有 GK
+17|CE|ω-ox|Omega Oxidation|ω-氧化|內質網起始，醇、醛去氫在胞質|CYP450 用 O₂、NADPH，產二羧酸；β-氧化缺陷時增加|尾端加氧，尿中二羧酸
+17|P|ACOX|Acyl-CoA Oxidase|醯輔酶A氧化酶|過氧化體|極長鏈第一步，電子給 O₂ 生 H₂O₂，ATP 較少|過氧化體產過氧化氫
+17|M|PCC|Propionyl-CoA Carboxylase|丙醯輔酶A羧化酶|粒線體|丙醯-CoA→甲基丙二醯-CoA，需生物素|羧化用生物素，重排用 B12
+17|M|HMGCL|HMG-CoA Lyase|HMG-CoA 裂解酶|肝粒線體|HMG-CoA→乙醯乙酸＋acetyl-CoA|合成酶接，裂解酶切
+17|M|SCOT|β-Ketoacyl-CoA Transferase|β-酮醯輔酶A轉移酶|肝外組織粒線體|活化乙醯乙酸以利用酮體；肝臟沒有|肝只做不吃
+21|C|ME|Malic Enzyme|蘋果酸酶|細胞質|蘋果酸→丙酮酸＋CO₂＋NADPH|脫羧送 NADPH
+21|C|cMDH|Cytosolic Malate Dehydrogenase|胞質蘋果酸去氫酶|細胞質|OAA＋NADH→蘋果酸|先 MDH 後 ME
+21|C|TE|Thioesterase|硫酯酶（FAS 結構域）|細胞質|水解釋出 palmitate|滿 16 碳就放手
+21|CX|PKS|Polyketide Synthase|聚酮合成酶|細菌等|丙醯與甲基丙二醯單位合成紅黴素前驅物|像不完全的脂肪酸合成
+21|N|PPARγ|Peroxisome Proliferator-Activated Receptor γ|過氧化體增殖物活化受體 γ|脂肪細胞核|TZD 活化→PEPCK 增加→脂肪酸再酯化，血中 FFA 降|TZD 把油鎖回脂肪
+21|EM|CDP-DAG|Cytidine Diphosphate-Diacylglycerol|CDP-二醯甘油|內質網、粒線體|生成 PI、PG、心磷脂；細菌與酵母的 PS 也由此來|活化尾巴接頭基
+21|E|CDP-Cho|CDP-Choline (Kennedy Pathway)|CDP-膽鹼|內質網／胞質|與 DAG 合成 PC（補救途徑）|活化頭基接 DAG
+21|PE|Ether lipid|Ether Lipids / Plasmalogen|醚脂／縮醛磷脂|過氧化體起始、內質網完成|需 DHAP、醯基-CoA、脂肪醇、NADPH；不需絲胺酸|醚脂不要 Ser
+c|C|PPI-1|Protein Phosphatase Inhibitor-1|蛋白磷酸酶抑制物-1|肝細胞質|PKA 磷酸化後抑制 PP1，HMGCR 維持失活|抑制去磷酸，合成停
+c|E|INSIG|Insulin-Induced Gene Protein|胰島素誘導基因蛋白|內質網膜|固醇多時扣住 SCAP-SREBP|固醇在，門鎖上
+c|C|AMPK|AMP-Activated Protein Kinase|AMP 活化蛋白激酶|細胞質|磷酸化抑制 ACC、HMGCR（及 HSL）|沒能量就停止合成
+25|B|ApoB-48|Apolipoprotein B-48|載脂蛋白 B-48|CM（小腸）|CM 結構蛋白|48 在腸
+25|B|ApoB-100|Apolipoprotein B-100|載脂蛋白 B-100|VLDL、IDL、LDL（肝）|結構蛋白、LDLR 配體|100 在肝
+25|B|SR-B1|Scavenger Receptor Class B Type 1|清除受體 B1|肝等細胞膜|選擇性攝取 HDL 的 CE；也可外排|只拿油、不吞整顆
+25|B|ABCG1|ATP-Binding Cassette G1|ATP 結合匣轉運蛋白 G1|巨噬細胞等細胞膜|膽固醇外排給成熟 HDL|A1 給幼年，G1 給成熟
+25|B|oxLDL|Oxidized LDL / Foam Cell|氧化 LDL／泡沫細胞|動脈內膜|巨噬細胞經清除受體吞噬→泡沫細胞→斑塊|氧化、吞噬、泡沫、斑塊
+20|CM|SHMT|Serine Hydroxymethyltransferase|絲胺酸羥甲基轉移酶|細胞質、粒線體|Ser→Gly，一碳交給 THF；非轉胺|Gly 不靠轉胺
+20|C|BH4|Tetrahydrobiopterin|四氫生物蝶呤|肝細胞質|PAH 輔因子；不足也致 PKU|PKU 查酵素也查 BH4
+20|M|Saccharopine|Saccharopine|醣胺酸（酵母胺酸）|肝粒線體|Lys 去 ε-胺基的中間物，胺基交給 Glu|Lys 先黏 α-KG
+20|M|NAG|N-Acetylglutamate|N-乙醯麩胺酸|肝粒線體|活化 CPS I|NAG 開 CPS I
+20|C|ASNS|Asparagine Synthetase|天冬醯胺合成酶|哺乳類在細胞質|Asp→Asn，哺乳類用 Gln 供氮|氨同化四酶：GDH、GS、CPS、ASNS
+20|C|Calpain|Calpain|鈣蛋白酶|細胞質|依賴 Ca²⁺ 切蛋白，不需泛素|鈣刀不用貼標
+20|C|Trp→NAD+|Tryptophan de novo NAD+ Synthesis|色胺酸合成 NAD+|肝細胞質|NAD+ 新生合成原料是 Trp|色胺酸變 NAD`.split("\n").map((l,i)=>[...l.split("|"),i]);
+let ch="",lo="",known=new Set;
+try{known=new Set(JSON.parse(localStorage.getItem("known")||"[]"))}catch{}
+const $=id=>document.getElementById(id),on=id=>$(id).getAttribute("aria-pressed")=="true";
+function chips(el,map,set){[["","全部"],...Object.entries(map)].forEach(([k,v])=>{const b=document.createElement("button");b.textContent=v;b.setAttribute("aria-pressed",k=="");b.onclick=()=>{set(k);[...el.children].forEach(x=>x.setAttribute("aria-pressed",x==b));draw()};el.append(b)})}
+function draw(){
+const q=$("q").value.trim().toLowerCase();
+const L=D.filter(d=>(!ch||d[0]==ch)&&(!lo||d[1].includes(lo))&&(!on("todo")||!known.has(d[2]))&&d.join(" ").toLowerCase().includes(q));
+$("count").textContent=L.length?`顯示 ${L.length} 張，全部已熟 ${known.size}／${D.length}`:"沒有符合的卡片，請改用「全部」或清除搜尋。";
+$("grid").innerHTML=L.map(d=>`<article class="${known.has(d[2])?"ok":""}"><div class="top"><h2>${d[2]}</h2><button data-k="${d[2]}" aria-pressed="${known.has(d[2])}">已熟</button></div><div class="full">${d[3]}</div><b>${d[4]}</b><div class="ans"><span class="loc">${d[5]}</span><p>${d[6]}</p><div class="memo">口訣：${d[7]}</div></div><button class="peek">翻開／遮住</button></article>`).join("");
+}
+$("grid").onclick=e=>{const b=e.target;if(b.className=="peek")b.parentNode.classList.toggle("show");else if(b.dataset.k){const k=b.dataset.k;known.has(k)?known.delete(k):known.add(k);try{localStorage.setItem("known",JSON.stringify([...known]))}catch{}draw()}};
+["quiz","todo"].forEach(id=>$(id).onclick=()=>{$(id).setAttribute("aria-pressed",!on(id));$("grid").classList.toggle("hide",on("quiz"));draw()});
+$("mix").onclick=()=>{D.sort(()=>Math.random()-.5);draw()};
+$("q").oninput=draw;
+chips($("ch"),CH,k=>ch=k);chips($("lo"),LO,k=>lo=k);draw();
+</script>
+</body>
+</html>
