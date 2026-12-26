@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>細胞生物學簡稱地圖</title>
+<meta name="claude:search" content="細胞生物學簡稱記憶表，列出全名、中文、細胞位置、功能與口訣。可點細胞圖或章節篩選、搜尋，並用自我測驗模式遮住答案。">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#17233f;--sub:#53607a;--line:#c9d3e6;--hi:#c2185b;--cyto:#dcebf7;--nuc:#d9d3f3;--er:#f6dfa9;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101828;--card:#19233a;--ink:#e8edf8;--sub:#a9b5ce;--line:#34425f;--hi:#ff6fa5;--cyto:#1d3450;--nuc:#352d60;--er:#5c4718;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101828;--card:#19233a;--ink:#e8edf8;--sub:#a9b5ce;--line:#34425f;--hi:#ff6fa5;--cyto:#1d3450;--nuc:#352d60;--er:#5c4718;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Noto Sans TC",sans-serif}
+main{max-width:1000px;margin:auto;padding:16px}h1{margin:.2em 0;font-size:1.7rem}
+svg{width:100%;max-width:620px;display:block;margin:auto}
+[data-l]{cursor:pointer}[data-l] .s{stroke:var(--line);stroke-width:2}
+[data-l].on .s{stroke:var(--hi);stroke-width:5}
+svg text{fill:var(--ink);font-size:15px;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 11px}
+button{cursor:pointer}button.on{background:var(--hi);border-color:var(--hi);color:var(--bg)}
+input{flex:1;min-width:180px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:10px}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+h2{margin:0;font-size:1.45rem;color:var(--hi)}article p{margin:4px 0}small{color:var(--sub)}
+.m{border-top:2px dashed var(--line);padding-top:6px;font-weight:600}
+.quiz article:not(.show) .a{display:none}.quiz article{cursor:pointer}
+</style>
+</head>
+<body><main>
+<h1>細胞生物學簡稱地圖</h1>
+<small>點細胞上的區域，看那裡有哪些角色。再點一次取消。</small>
+<svg viewBox="0 0 620 340" role="group" aria-label="依細胞位置篩選">
+<g data-l="x"><rect class="s" x="2" y="2" width="616" height="336" rx="16" fill="var(--card)"/><text x="18" y="28">胞外／血液／突觸間隙</text></g>
+<g data-l="m"><ellipse class="s" cx="310" cy="185" rx="285" ry="140" fill="var(--er)"/><text x="270" y="63">細胞膜</text></g>
+<g data-l="c"><ellipse class="s" cx="310" cy="185" rx="262" ry="117" fill="var(--cyto)"/><text x="80" y="190">細胞質</text></g>
+<g data-l="e"><rect class="s" x="420" y="150" width="105" height="70" rx="30" fill="var(--er)"/><text x="450" y="190">內質網</text></g>
+<g data-l="n"><circle class="s" cx="270" cy="190" r="95" fill="var(--nuc)"/><text x="248" y="130">細胞核</text></g>
+<g data-l="s"><ellipse class="s" cx="270" cy="210" rx="70" ry="42" fill="var(--card)"/><text x="225" y="215">染色體／紡錘體</text></g>
+</svg>
+<div class="row"><button data-l="t">實驗室工具／單位</button></div>
+<div class="row" id="ch"></div>
+<div class="row"><input id="q" type="search" placeholder="搜尋簡稱、中文或功能" aria-label="搜尋"><button id="quiz">自我測驗（遮答案）</button><button id="mix">洗牌</button></div>
+<p id="n" aria-live="polite"></p>
+<div id="list"></div>
+</main>
+<script>
+// 章|簡稱|全名|中文|位置碼|位置說明|功能|口訣
+const D=`
+1|cDNA|complementary DNA|互補 DNA|t|由 mRNA 反轉錄|不含內含子，可讓細菌表現真核蛋白|c＝copy，抄回 mRNA
+1|MCS|multiple cloning site|多選殖位點|t|質體載體上|集中多個限制酶切位，方便插入基因|很多門，任選一扇插入
+1|BAC|bacterial artificial chromosome|細菌人工染色體|t|大腸桿菌內|攜帶約 100–300 kb 片段|B 細菌，裝大包
+1|YAC|yeast artificial chromosome|酵母人工染色體|t|酵母菌內|攜帶可達約 2 Mb 片段|Y 酵母，容量最大
+1|bp|base pair|鹼基對|t|DNA 長度單位|表示 DNA 片段大小|一對鹼基＝一格
+1|RFLP|restriction fragment length polymorphism|限制片段長度多型性|t|電泳分析|比較酶切片段長度以辨別個體|切完比長短
+1|PCR|polymerase chain reaction|聚合酶鏈鎖反應|t|試管、熱循環儀|體外擴增特定 DNA|變性、退火、延伸，三步翻倍
+1|dNTP|deoxyribonucleoside triphosphate|去氧核苷三磷酸|tn|PCR 反應液、細胞核|DNA 合成原料|d 去一個氧，蓋 DNA 的磚
+1|ddNTP|dideoxyribonucleoside triphosphate|雙去氧核苷三磷酸|t|Sanger 定序|缺 3′-OH，使合成終止|dd 兩個去，接不下去
+1|qPCR|quantitative PCR|定量 PCR|t|即時螢光偵測儀|定量起始模板|q＝quantity
+1|Ct|threshold cycle|閾值循環數|t|qPCR 曲線|螢光過閾值的循環；模板越多 Ct 越小|貨多早到，Ct 小
+1|NGS|next-generation sequencing|次世代定序|t|定序儀|大量平行定序|一次讀百萬條
+1|RNA-seq|RNA sequencing|RNA 定序|t|分析轉錄體|量測全部基因表現量|seq＝序列＋算數量
+1|GFP|green fluorescent protein|綠色螢光蛋白|tcn|融合於目標蛋白|追蹤蛋白位置與表現|G＝綠燈，亮給你看
+1|RFP|red fluorescent protein|紅色螢光蛋白|tcn|融合於目標蛋白|第二種顏色做共定位（如 mCherry）|紅配綠看重疊
+1|iPS|induced pluripotent stem cell|誘導多潛能幹細胞|t|由體細胞重編程|可分化成多種細胞|i 被誘導，回到年輕
+1|siRNA|small interfering RNA|小干擾 RNA|c|細胞質（RISC 內）|引導降解互補 mRNA|si＝silence 消音
+1|CRISPR|clustered regularly interspaced short palindromic repeats|常間回文重複序列叢集|n|源自細菌；編輯時在核內|嚮導 RNA 指定切割位置|CRISPR 是地圖
+1|Cas9|CRISPR-associated protein 9|CRISPR 相關蛋白 9|n|細胞核|依嚮導 RNA 造成雙股斷裂|Cas9 是剪刀
+2|ACh|acetylcholine|乙醯膽鹼|x|突觸間隙|神經肌肉接合處的傳導物質|A 神經叫肌肉
+2|nAChR|nicotinic acetylcholine receptor|尼古丁型乙醯膽鹼受器|m|突觸後膜|ACh 結合後開啟陽離子通道|n＝尼古丁，開門快
+2|AChE|acetylcholinesterase|乙醯膽鹼酯酶|x|突觸間隙|水解 ACh、終止訊號|E＝End 收尾
+2|GABA|gamma-aminobutyric acid|γ-胺基丁酸|x|突觸間隙|主要抑制性傳導物質（腦）|GABA：「別吵」
+2|CB1R|cannabinoid receptor type 1|第一型大麻素受器|m|突觸前膜|接收逆向訊號，減少傳導物質釋放|後面回頭喊「少放點」
+2|SNARE|soluble NSF attachment protein receptor|SNARE 蛋白|mc|囊泡膜與突觸前膜|拉近兩膜使囊泡融合|snare 套索，套住才融合
+2|SNAP-25|synaptosomal-associated protein, 25 kDa|突觸體相關蛋白 25|m|突觸前膜胞質面|SNARE 成員；肉毒桿菌素 A 切割它|肉毒 A「啪」剪 SNAP
+3|GPCR|G protein-coupled receptor|G 蛋白偶聯受體|m|跨膜七次|結合配體後活化 G 蛋白|七進七出找 G
+3|GTP|guanosine triphosphate|鳥苷三磷酸|c|細胞質|G 蛋白與 Ras 的「開」狀態|T 三磷酸開，D 二磷酸關
+3|Gs/Gi/Gq|stimulatory / inhibitory / q-class G protein|G 蛋白亞型|m|膜內側|Gs 增 cAMP；Gi 減 cAMP；Gq 活化 PLCβ|s 加、i 減、q 切脂
+3|cAMP|cyclic adenosine monophosphate|環磷酸腺苷|c|腺苷酸環化酶製造|第二信使，主要活化 PKA|c 成環，傳話給 A
+3|PKA|protein kinase A|蛋白激酶 A|cn|細胞質，催化次單元可入核|被 cAMP 活化，磷酸化目標|A 對 cAMP 的 A
+3|PLCβ|phospholipase C beta|磷脂酶 Cβ|m|膜內側|將 PIP2 切成 IP3 與 DAG|C 一刀兩半
+3|IP3|inositol 1,4,5-trisphosphate|肌醇三磷酸|ce|細胞質游向內質網|打開 ER 鈣通道|I 游走去開鈣庫
+3|DAG|diacylglycerol|二醯甘油|m|留在膜上|與 Ca²⁺ 活化 PKC|DAG 黏在膜
+3|PKC|protein kinase C|蛋白激酶 C|cm|由細胞質移到膜|磷酸化多種蛋白|C 要鈣 (Calcium)
+3|CaM|calmodulin|鈣調蛋白|c|細胞質|結合 Ca²⁺ 後調節目標蛋白|Ca＋Mod 鈣的調節器
+3|RTK|receptor tyrosine kinase|受體酪胺酸激酶|m|細胞膜|二聚化、自磷酸化、招募蛋白|兩兩牽手互蓋章
+3|GRB2|growth factor receptor-bound protein 2|生長因子受體結合蛋白 2|c|結合活化的 RTK|轉接蛋白，帶來 Sos|GRB「抓住」受體
+3|Sos|Son of sevenless|鳥苷酸交換因子 Sos|cm|被帶到膜內側|讓 Ras 換上 GTP|Sos 求救 Ras 開機
+3|GEF|guanine nucleotide exchange factor|鳥苷酸交換因子|cm|G 蛋白旁|GDP 換 GTP，開啟|E＝Exchange 換新
+3|Ras|rat sarcoma protein|Ras 小 G 蛋白|m|膜內側|活化 Raf；突變易致癌|Ras 開關在膜上
+3|Raf|rapidly accelerated fibrosarcoma kinase|Raf 激酶（MAPKKK）|cm|被 Ras 召到膜|磷酸化 MEK|順序 Ras→Raf→MEK→MAPK
+3|MEK|MAPK/ERK kinase|MAPK 激酶|c|細胞質|磷酸化 MAPK|中間接力棒
+3|MAPK|mitogen-activated protein kinase|絲裂原活化蛋白激酶|cn|活化後入核|調控轉錄與增殖|最後一棒衝進核
+3|TGF-β|transforming growth factor beta|轉化生長因子 β|x|胞外配體|結合絲胺酸／蘇胺酸激酶受體|外面的信，Smad 來送
+3|Smad|Sma + Mad homologs|Smad 蛋白|cn|細胞質→核|R-Smad 磷酸化後與 Smad4 入核調基因|4 號陪 R 進核
+3|IRS-1|insulin receptor substrate 1|胰島素受體受質 1|c|胰島素受體旁|磷酸化後招募 PI3K|胰島素第一個傳令兵
+3|PI3K|phosphoinositide 3-kinase|磷酸肌醇 3-激酶|m|膜內側|產生 PIP3，引來 Akt|在肌醇 3 號位蓋章
+3|Akt|Akt kinase (protein kinase B)|蛋白激酶 B|cm|由 PIP3 召到膜|促 GLUT4 上膜、肝醣合成、細胞存活|Akt：存糖、求生
+3|GLUT4|glucose transporter type 4|葡萄糖轉運蛋白 4|mc|囊泡→細胞膜（肌肉、脂肪）|胰島素刺激下攝取葡萄糖|胰島素來，4 號開門
+3|ADH|antidiuretic hormone|抗利尿激素|x|下視丘製造、血液運送|腎臟回收水分|Anti 利尿＝留水
+3|FGFR3|fibroblast growth factor receptor 3|纖維母細胞生長因子受體 3|m|軟骨細胞膜|抑制軟骨生長；持續活化致軟骨發育不全|3 號煞車卡住，長不高
+4|MPF|M-phase (maturation) promoting factor|M 期促進因子|cn|細胞質與核|Cyclin B＋CDK1，推進 M 期|M Phase Fire 開跑
+4|CDK|cyclin-dependent kinase|週期素依賴性激酶|cn|細胞核為主|需 cyclin 才有活性，推動週期|引擎要鑰匙 (cyclin)
+4|CKI|CDK inhibitor|CDK 抑制蛋白|n|細胞核|抑制 Cyclin–CDK（p21、p27）|I＝煞車
+4|CAK|CDK-activating kinase|CDK 活化激酶|n|細胞核|磷酸化 Thr161，活化 CDK|A＝Activate
+4|Wee1|Wee1 kinase (wee = small)|Wee1 激酶|n|細胞核|磷酸化 Tyr15，抑制 CDK|Wee 說「喂，等一下」
+4|Cdc25|cell division cycle 25|Cdc25 磷酸酶|cn|細胞質與核|移除 Tyr15 抑制磷酸，活化 CDK|25 歲去踩油門
+4|Sic1|substrate/subunit inhibitor of CDK 1|Sic1 抑制蛋白|n|酵母細胞核|G1 抑制 S-CDK，降解後進 S 期|Sic 生病不讓進 S
+4|p27|protein 27 kDa (Kip1)|p27 抑制蛋白|n|哺乳類細胞核|抑制 G1 的 CDK|27 歲先別急
+4|SCF|Skp1–Cullin–F-box complex|SCF 泛素連接酶|cn|細胞質與核|標記 CKI 降解，進入 S 期|SCF：S 期放行
+4|APC/C|anaphase-promoting complex / cyclosome|後期促進複合體|ns|核與紡錘體|降解 securin、cyclin B|A＝Anaphase 開始分家
+4|SAC|spindle assembly checkpoint|紡錘體組裝檢查點|s|動粒|未全部附著前抑制 APC/C|沒抓好不准分
+4|ATM|ataxia-telangiectasia mutated|ATM 激酶|n|DNA 損傷處|主要感應雙股斷裂，活化 p53|M 想成「斷成兩半的麻煩」
+4|ATR|ATM and Rad3-related|ATR 激酶|n|單股 DNA 暴露處|主要應對複製壓力|R＝Replication
+4|p53|protein 53 kDa|p53 腫瘤抑制蛋白|n|細胞核|停週期、修復或凋亡|基因體守護者
+4|p21|protein 21 kDa (Cip1)|p21 抑制蛋白|n|細胞核|p53 誘導，抑制 CDK|53 下令，21 執行
+4|SMC|structural maintenance of chromosomes|染色體結構維持蛋白|ns|染色體上|組成 cohesin 與 condensin|黏與捲都靠它
+4|Ndc80|nuclear division cycle 80|Ndc80 複合體|s|動粒|連接動粒與微管|動粒的手
+4|CENP-E|centromere protein E|著絲點蛋白 E|s|動粒|驅動蛋白，協助染色體排列|E 引擎，拉到中間
+4|RhoA|Ras homolog family member A|RhoA GTP 酶|mc|分裂溝皮層|組裝收縮環|Rho 繞一圈勒緊
+4|Caspase|cysteine-aspartic protease|半胱天冬酶|c|細胞質|級聯切割蛋白，執行凋亡|C 半胱胺酸，切在 Asp
+5|DSB|double-strand break|雙股斷裂|ns|減數分裂染色體|啟動同源重組|兩股全斷
+5|Spo11|sporulation protein 11|Spo11 蛋白|ns|前期 I 染色體|製造程式性 DSB|Spo 先下刀
+5|RAD51|radiation sensitive 51|RAD51 重組酶|ns|斷裂處單股 DNA|尋找同源序列、股入侵|51 勞動找夥伴
+5|CSF|cytostatic factor|細胞靜止因子|c|卵母細胞細胞質|使卵停在中期 II|static 靜止
+5|Emi2|early mitotic inhibitor 2|早期有絲分裂抑制蛋白 2|cs|卵母細胞紡錘體附近|抑制 APC/C，是 CSF 要角|Emi 說「先別分」
+6|N/C|nuclear-to-cytoplasmic ratio|核質比|nc|顯微鏡觀察|比值高常見於惡性細胞|癌細胞大頭
+6|VEGF|vascular endothelial growth factor|血管內皮生長因子|x|腫瘤分泌到胞外|誘發血管新生|V＝Vessel 鋪路要糧
+6|MMP|matrix metalloproteinase|基質金屬蛋白酶|xm|胞外基質、膜表面|分解基質，利侵襲|M 拆牆工
+6|E-cad|epithelial cadherin|上皮鈣黏蛋白|m|細胞間黏著連接|維持黏附；減少易轉移|E 掉了就跑了
+6|ABC|ATP-binding cassette transporter|ABC 轉運蛋白|m|細胞膜|耗 ATP 排出藥物，造成抗藥性|ABC 把藥趕出去
+6|PD-1|programmed cell death protein 1|程式性死亡受體 1|m|T 細胞膜|抑制 T 細胞；阻斷可恢復攻擊|PD＝T 細胞的煞車
+6|CAR-T|chimeric antigen receptor T cell|嵌合抗原受體 T 細胞|tm|改造受體位於 T 細胞膜|辨認並殺死癌細胞|幫 T 裝上導航車 (CAR)
+6|sis|simian sarcoma oncogene|sis 致癌基因|nx|基因在核；產物分泌|產生類 PDGF 生長因子，自我刺激|自己 (sis) 餵自己
+6|erbB|erythroblastosis oncogene B|erbB 基因（EGFR）|nm|基因在核；受體在膜|受體異常持續送生長訊號|erbB＝EGF 的收信箱
+6|SRC|sarcoma kinase|SRC 酪胺酸激酶|mc|膜內側|非受體激酶，促增殖與移動|SRC：沒受體也蓋章
+6|MYC|myelocytomatosis oncogene|MYC 轉錄因子|n|細胞核|開啟生長與增殖基因|MY Cell 快長大
+`.trim().split('\n').map(r=>r.split('|'));
+const C=['全部章節','分子技術','神經傳導','訊號傳導','細胞週期','減數分裂','癌細胞'],L={x:'胞外',m:'細胞膜',c:'細胞質',e:'內質網',n:'細胞核',s:'染色體／紡錘體',t:'工具／單位'};
+let ch=0,loc='';const $=i=>document.getElementById(i);
+C.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>{ch=i;draw()};$('ch').append(b)});
+function draw(){
+const q=$('q').value.toLowerCase(),r=D.filter(d=>(!ch||d[0]==ch)&&(!loc||d[4].includes(loc))&&d.join(' ').toLowerCase().includes(q));
+[...$('ch').children].forEach((b,i)=>b.classList.toggle('on',i==ch));
+document.querySelectorAll('[data-l]').forEach(g=>g.classList.toggle('on',g.dataset.l==loc));
+$('n').textContent=r.length?`顯示 ${r.length} 個名詞`+(loc?`，位置：${L[loc]}`:''):'沒有符合的名詞，請取消位置或章節篩選。';
+$('list').innerHTML=r.map(([c,a,f,z,l,w,u,m])=>`<article tabindex="0"><h2>${a}</h2><div class="a"><p><b>${z}</b><br><small>${f}</small></p><p>位置：${[...l].map(k=>L[k]).join('、')}（${w}）</p><p>功能：${u}</p><p class="m">口訣：${m}</p></div></article>`).join('')}
+document.querySelectorAll('[data-l]').forEach(g=>{g.setAttribute('tabindex',0);g.setAttribute('role','button');g.setAttribute('aria-label',L[g.dataset.l]);g.onclick=()=>{loc=loc==g.dataset.l?'':g.dataset.l;draw()};g.onkeydown=e=>{if(e.key=='Enter')g.onclick()}});
+$('q').oninput=draw;
+$('quiz').onclick=e=>{e.target.classList.toggle('on',$('list').classList.toggle('quiz'));draw()};
+$('mix').onclick=()=>{D.sort(()=>Math.random()-.5);draw()};
+$('list').onclick=e=>e.target.closest('article')?.classList.toggle('show');
+$('list').onkeydown=e=>{if(e.key=='Enter')e.target.classList.toggle('show')};
+draw();
+</script>
+</body>
+</html>
